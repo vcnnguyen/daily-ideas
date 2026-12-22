@@ -3795,6 +3795,362 @@
    "title": "Pretend play builds self-control",
    "topic": "Games and activities",
    "id": "research-parenting-2026-12-22-3"
+  },
+  {
+   "id": "research-ai-2026-12-23-1",
+   "deck": "ai",
+   "date": "2026-12-23",
+   "createdAt": 1797969641896,
+   "title": "Resume a cut-off response",
+   "topic": "Agent reliability",
+   "summary": "Anthropic launched Resumable Messages in beta on December 22, 2026. When a response stops at max_tokens, a server timeout or pause_turn, the API can return a resumption token. You send that token back and Claude continues the same turn, instead of starting over.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "Long jobs, such as writing a full catalog report, can get cut off partway. Before, you had to retry from zero or stitch text together yourself. With this feature, a finished block arrives whole, with its output from every request, so you never join two halves. Claude Opus 4.8 and Claude 5 and later models support it on the Claude API."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Search your agent logs for responses that stopped with max_tokens. Pick the agent where it happens most.",
+      "On that agent, add the beta header resumption-2026-10-08 and set resumption to {\"type\": \"enabled\"}. When stop_details.resumption.type is \"available\", add the complete blocks to one assistant message and resend with the token.",
+      "Or let the SDK do it: use BetaAutoResumeMiddleware(max_resumes=3), then have your orchestrator log how many resumes each job used."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Resuming without a limit. Every request is billed, and each resume counts the earlier output as input. Set a maximum number of resumes or a cost cap per turn.",
+      "Sending back incomplete_content. It is for information only. Send only the complete blocks in content, plus the token, which expires after 24 hours."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your report agent stops at max_tokens with a token available. What do you send next, and what do you leave out?",
+    "a": "Send the same request with the complete content blocks in one assistant message and the token. Leave out incomplete_content, because the API replays the unfinished block from its start."
+   },
+   "source": {
+    "name": "Claude Platform Docs, 'Resumable Messages'",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/resumption"
+   }
+  },
+  {
+   "id": "research-ai-2026-12-23-2",
+   "deck": "ai",
+   "date": "2026-12-23",
+   "createdAt": 1797969581896,
+   "title": "Score consistency, not lucky wins",
+   "topic": "Agent evaluation",
+   "summary": "Two scores tell very different stories about an agent. Pass@k is the chance it succeeds at least once in k tries. Pass^k is the chance it succeeds every time. For agents that run your store alone, the second one is what counts.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "Anthropic's example: an agent that succeeds 75% of the time has only about a 42% chance of passing three runs in a row. A single good demo hides that. Pass@k fits tools where one success is enough, such as drafting ideas. Pass^k fits agents where consistency is essential, such as ones that talk to customers."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Pull 20 real failures from one agent, such as wrong refunds or bad stock updates, and turn each into a test with a clear correct outcome. Anthropic says 20 to 50 simple tasks is a great start.",
+      "Run each test three times in a safe test setup. Report the share of tests that passed all three runs, next to the plain average.",
+      "Once a test set passes nearly every time, keep it as a regression suite and have your orchestrator run it after every prompt or model change."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Testing only when the agent should act. Add cases where it should do nothing, or you may train it to act on everything.",
+      "Trusting the score without reading transcripts. Sometimes the grader is rejecting a valid answer, not catching a real mistake."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "A refund agent passes 90% of single runs. Assuming independent runs, what is its chance of getting three in a row right?",
+    "a": "About 73%, because 0.9 x 0.9 x 0.9 = 0.729. That is why pass^k is the honest score for an agent that works without review."
+   },
+   "source": {
+    "name": "Anthropic Engineering, 'Demystifying evals for AI agents'",
+    "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+   }
+  },
+  {
+   "id": "research-ai-2026-12-23-3",
+   "deck": "ai",
+   "date": "2026-12-23",
+   "createdAt": 1797969521896,
+   "title": "Give tools a concise mode",
+   "topic": "Tool use and context",
+   "summary": "Tool results fill an agent's context fast. Anthropic suggests adding a response format setting, so the agent can ask for a concise or a detailed answer. In its Slack example, the detailed result used 206 tokens and the concise one used 72.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "This is a core skill, not a new feature. Your agents call the same order, stock and ad tools many times a day, so extra fields cost money and crowd out what matters. The same guide advises merging small tools into one that matches a real task. For example, three separate customer lookups can become one get_customer_context tool."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Find your most-called tool and measure the tokens in a typical result. Mark which fields the agent actually uses.",
+      "Add a response_format option with \"concise\" and \"detailed\". Make concise the default, and explain in the tool description when to use detailed, such as when the agent needs IDs for a follow-up call.",
+      "Rewrite one vague error message so it says how to fix the call, for example \"Date must be YYYY-MM-DD\". Then rerun your tests and compare accuracy, tokens and tool errors."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Wrapping every API endpoint as its own tool. Build fewer tools around whole tasks instead.",
+      "Cutting results off silently. Use paging or filters, and tell the agent the list was shortened and how to narrow its search."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your support agent calls get_customer, list_orders and list_tickets for every message. What two changes would help most?",
+    "a": "Merge them into one get_customer_context tool, and return a concise version by default with a detailed option. That means fewer calls and less context used per message."
+   },
+   "source": {
+    "name": "Anthropic Engineering, 'Writing effective tools for AI agents'",
+    "url": "https://www.anthropic.com/engineering/writing-tools-for-agents"
+   }
+  },
+  {
+   "id": "research-ideas-2026-12-23-1",
+   "deck": "ideas",
+   "date": "2026-12-23",
+   "createdAt": 1797969641896,
+   "title": "The cash conversion cycle",
+   "topic": "Money and cash flow",
+   "summary": "The cash conversion cycle counts the days between paying for inventory and getting that money back from customers. It is days inventory sits, plus days customers take to pay, minus days you take to pay suppliers. A long cycle means growth eats cash, even when the business is profitable.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "Amazon: its 2020 cycle was negative 53.1 days. It collected from customers well before it paid suppliers, so growth helped fund itself.",
+      "Tiffany & Co.: its cycle was 503 days in 2020, because jewelry sits a long time. The Yale authors estimate that cutting inventory 25% would free about $616 million.",
+      "Starc Systems: as sales grew from $5 million to $25 million, it cut the time customers took to pay from 60 to 40 days and stretched its own supplier payments from 30 to 40 days."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Work out your own number for one store: average days stock sits, plus days until payouts land, minus days until you pay suppliers.",
+      "List your slowest 10 products by days in stock. Pick one to discount, bundle or stop reordering.",
+      "Ask one supplier for longer terms, such as paying 15 days later, and offer something back, like a steadier order schedule."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Stock sits 60 days, payouts take 5 days, and you pay suppliers after 30 days. What is your cycle, and what happens when sales double?",
+    "a": "60 + 5 - 30 = 35 days. If sales double and the timing stays the same, you need roughly twice the cash tied up in those 35 days, so growth can cause a cash squeeze even with good profits."
+   },
+   "source": {
+    "name": "Yale School of Management, 'On the Nature of Working Capital'",
+    "url": "https://som.yale.edu/sites/default/files/2025-04/On%20the%20Nature%20of%20Working%20Capital%20Understanding%20its%20Mysteries%20and%20Complexities.pdf"
+   }
+  },
+  {
+   "id": "research-ideas-2026-12-23-2",
+   "deck": "ideas",
+   "date": "2026-12-23",
+   "createdAt": 1797969581896,
+   "title": "One alternative beats three",
+   "topic": "Business and ecommerce",
+   "summary": "Showing more products can lower sales. In a large Alibaba experiment, shoppers bought most when a follow-up message showed the item they asked about plus just one similar item. With three or four options in total, purchases dropped. The researchers point to fear of choosing wrong.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "Online marketplaces: the test covered more than 1.6 million shoppers on Tmall and Taobao in 2020. About two-thirds of the drop came from fewer people starting a new search at all.",
+      "Groceries: in the well-known jam study, a table of 24 jams drew more visitors, but a table of 6 led to about ten times more purchases.",
+      "The other side: a review of many choice studies led by Benjamin Scheibehenne found an average effect close to zero, with big effects in both directions. So test it, don't assume it."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "In one abandoned cart or product question email, show the original item plus one alternative. Compare it with your current version.",
+      "Start with your pricier items. The Alibaba penalty for extra choice was larger there, and also in beauty, electronics, and food and drink.",
+      "On one product page, cut the 'you may also like' row to a single strong pick for two weeks and track orders, not just clicks."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "A shopper asks about a $200 blender but does not buy. Your app wants to send four similar blenders. What does the study suggest instead?",
+    "a": "Send the blender they asked about plus one good alternative. Two options worked best, and the harm from extra choices was larger for pricier items."
+   },
+   "source": {
+    "name": "UCLA Anderson Review, 'As Few as Three Options Can Be Too Many for Online Shoppers'",
+    "url": "https://anderson-review.ucla.edu/as-few-as-three-options-can-be-too-many-for-online-shoppers"
+   }
+  },
+  {
+   "id": "research-ideas-2026-12-23-3",
+   "deck": "ideas",
+   "date": "2026-12-23",
+   "createdAt": 1797969521896,
+   "title": "The illusion of explanatory depth",
+   "topic": "Psychology and decision making",
+   "summary": "We think we understand how things work much better than we do. The gap shows up only when we try to explain the steps. Asking for a 'how' explanation is a quick way to find weak spots in a plan, a pitch or your own beliefs.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "Everyday objects: psychologists Rozenblit and Keil found that people overrated how well they understood things like sewing machines and toilets. Their ratings fell after they tried to explain them.",
+      "Bicycles: in a 2006 study by Lawson, most people, including many experts, could not correctly draw or place the pedals, chain and frame.",
+      "Public policy: Fernbach and colleagues found that explaining how a policy works lowered people's ratings of their own understanding. Listing reasons for it did not."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Before you invest in anything, write out step by step how it makes money and who pays. Where you get stuck is your research list.",
+      "When someone pitches you a tool or a deal, ask 'Walk me through how that works' instead of 'Why is it good?'",
+      "Pick one part of your business that runs without you, such as ad bidding or shipping rates. Explain it on paper in five steps and check it against reality."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "A partner is very sure about a new ad strategy. Which question tests their understanding better: 'Why do you like it?' or 'How does it lead to a sale, step by step?'",
+    "a": "The 'how' question. Giving reasons can leave confidence untouched, while explaining the steps shows what a person does not know."
+   },
+   "source": {
+    "name": "Journal of Cognition, 'Subjective Understanding is Reduced by Mechanistic Framing' (reviews the earlier studies)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11276545"
+   }
+  },
+  {
+   "id": "research-parenting-2026-12-23-1",
+   "deck": "parenting",
+   "date": "2026-12-23",
+   "createdAt": 1797969641896,
+   "title": "Mad is okay, hitting is not",
+   "topic": "Tantrums",
+   "summary": "Zero to Three suggests separating the feeling from the behavior. Every feeling is accepted, but actions like hitting get a calm, firm limit. Then you offer a safe way to let the anger out, so she learns what she can do, not just what she can't.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "Zero to Three says young children can often repeat a rule well before they can follow it. Acting on it in the moment often does not come until about 3 and a half to 4. Her words are still growing too, so frustration can come out through her body. She needs you to be the brakes for now, and to show her another outlet."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"I see that you are upset. I will stop you from hitting.\"",
+      "\"You can be mad. You can stomp your feet or punch this pillow.\"",
+      "\"I'm right here. Do you want a hug?\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Make a mad corner while everyone is calm. Put a pillow and some old paper in one spot. Take turns pretending to be mad: stomp, rip paper, punch the pillow, then take a big breath together. Let her pick which one is her favorite, so you can remind her of it next time."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of giving a long talk mid-tantrum, say the limit once in a low, steady voice.",
+      "Instead of telling her not to be mad, name the feeling and stop only the hitting.",
+      "Instead of pushing through when you are about to yell, make sure she is safe, say \"I'm taking a short break,\" and come back calm."
+     ]
+    },
+    {
+     "label": "When to check with her pediatrician",
+     "text": "The AAP says tantrums tend to improve after age 3, though they do not vanish. Talk with her pediatrician any time a behavior worries you, such as if she is hurting herself or others, or if it is not easing over time."
+    }
+   ],
+   "quiz": {
+    "q": "She hits you because you turned off the TV. What are the two parts of your response?",
+    "a": "Accept the feeling and stop the action: \"You're mad the show is over. I will stop you from hitting.\" Then offer an outlet, like stomping or a pillow. She learns that feelings are safe and hitting is not allowed."
+   },
+   "source": {
+    "name": "Zero to Three, 'Toddler Tantrums 101'",
+    "url": "https://www.zerotothree.org/resource/toddler-tantrums-101-why-they-happen-and-what-you-can-do/"
+   }
+  },
+  {
+   "id": "research-parenting-2026-12-23-2",
+   "deck": "parenting",
+   "date": "2026-12-23",
+   "createdAt": 1797969581896,
+   "title": "Snacks on a schedule",
+   "topic": "Healthy eating",
+   "summary": "The American Academy of Pediatrics suggests about 2 healthy snacks a day for preschoolers, at planned times and sitting down. It advises against all-day snacking and snacking in front of the TV. A child who arrives at dinner a little hungry has more reason to try what is there.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "The AAP says children are born able to regulate how much they eat, and will make up a small meal later. Constant nibbling can blur those hunger signals. Clear snack times also give her something predictable, so waiting is easier than hearing a plain no."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"Snack time is after your nap. What should we have, apple or cheese?\"",
+      "\"The kitchen is closed now. It opens again at dinner.\"",
+      "\"Your tummy is hungry! Dinner is soon. You can have some water.\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Make a food clock. Draw five circles on paper for breakfast, snack, lunch, snack and dinner. Let her color each one and draw a food in it. Tape it at her eye level and move a sticker or clip along as the day goes. When she asks for food, look at it together."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of handing over crackers to keep her busy, offer a small job, like carrying napkins to the table.",
+      "Instead of snacks in front of the TV, have her sit at the table, even for five minutes.",
+      "Instead of making a separate snack after a skipped dinner, stay relaxed and offer food at the next planned time."
+     ]
+    },
+    {
+     "label": "When to check with her pediatrician",
+     "text": "Ask her pediatrician or a registered dietitian if you are worried she is not eating enough, if she is losing weight, or if a medical condition affects how often she should eat."
+    }
+   ],
+   "quiz": {
+    "q": "It is 5 pm, dinner is at 5:45, and she wants crackers. What could you do?",
+    "a": "Offer water, show her the food clock, and give her a small dinner job. A short wait protects her appetite for dinner, and the schedule says no so you don't have to."
+   },
+   "source": {
+    "name": "American Academy of Pediatrics, 'Preschooler Food and Feeding'",
+    "url": "https://www.aap.org/en/patient-care/healthy-active-living-for-families/preschooler-food-and-feeding/"
+   }
+  },
+  {
+   "id": "research-parenting-2026-12-23-3",
+   "deck": "parenting",
+   "date": "2026-12-23",
+   "createdAt": 1797969521896,
+   "title": "Four toys beat sixteen",
+   "topic": "Too much TV time and play",
+   "summary": "University of Toledo researchers watched 36 toddlers play in a room with 4 toys and in a room with 16. With fewer toys, they played twice as long with each toy and in more creative ways. Putting most toys away may help her play well without a screen.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "The children in the study were 18 to 30 months old, a bit younger than your daughter, so treat this as a good experiment to try. With many toys out, children jumped from one to the next. Fewer choices left room to explore, such as hammering, feeding or hiding a toy. That kind of play is a good swap for some TV time."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"These four toys are out this week. The others are resting.\"",
+      "\"What else could this block be?\"",
+      "\"The TV is off now. Your animals are waiting for you.\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Set up a toy swap. Together, choose four toys that can be used in many ways, such as blocks, a doll, cups and animals. Put the rest in a box out of sight. Sit on the floor and play with just those four, following her ideas. Swap in different ones next week."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of putting out every holiday gift at once, save some and bring them out over the coming weeks.",
+      "Instead of turning on a show at the first \"I'm bored,\" sit with her for two minutes to get play started.",
+      "Instead of throwing toys away in front of her, tell her they are resting and will be back."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "She gets eight new toys this week and flits between them. What does the study suggest?",
+    "a": "Leave out about four and store the rest to rotate later. With fewer toys, children in the study played longer with each one and used it in more ways."
+   },
+   "source": {
+    "name": "University of Toledo News, 'Fewer toys lead to richer play experiences'",
+    "url": "https://news.utoledo.edu/?p=47830"
+   }
   }
  ]
 }
