@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daily Ideas</title>
+<meta name="description" content="A daily learning magazine with three decks: Ideas, Parenting and AI Building.">
+<meta name="theme-color" content="#f7ead0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Daily Ideas">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body{--bg:light-dark(#f7ead0,#23273a);--ink:light-dark(#2c3550,#eee9dc);--mute:light-dark(#5c6076,#b9b8c4);--paper:light-dark(#fdfcf8,#2f3449);--soft:light-dark(#efdcb6,#3e4460);--line:light-dark(#2c355026,#eee9dc2b);--acc:light-dark(#3f5687,#f0c98a);--onacc:light-dark(#fff,#23273a)}
+body[data-deck=parenting]{--bg:light-dark(#f6e0dc,#33262f);--ink:light-dark(#45323f,#f3e6e2);--mute:light-dark(#72596a,#c9b1b8);--paper:light-dark(#fdfcf8,#42323d);--soft:light-dark(#eccac6,#553f4c);--line:light-dark(#45323f26,#f3e6e22b);--acc:light-dark(#47705f,#eab3ae);--onacc:light-dark(#fff,#33262f)}
+body[data-deck=ai]{--bg:light-dark(#d9ebec,#1c2f37);--ink:light-dark(#20424f,#e2eff0);--mute:light-dark(#4b6871,#a8c2c7);--paper:light-dark(#fdfcf8,#284049);--soft:light-dark(#bcd9dc,#36545e);--line:light-dark(#20424f26,#e2eff02b);--acc:light-dark(#2c6976,#f0c3a4);--onacc:light-dark(#fff,#1c2f37)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:18px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+body.reading{overflow:hidden}
+main{max-width:1180px;margin:0 auto;padding-block:14px 60px;padding-left:max(3vw,14px,env(safe-area-inset-left,0px));padding-right:max(3vw,14px,env(safe-area-inset-right,0px))}
+h1,h2,h3,.tile strong,.key{font-family:Alegreya,Georgia,serif;font-weight:700;line-height:1;margin:0;text-wrap:balance}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);padding:0 16px;font-size:16px;font-weight:600}
+button:disabled{cursor:default;opacity:.6}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+input{width:100%;min-height:48px;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:var(--paper)}
+input::placeholder{color:var(--mute);opacity:1}
+img{display:block;width:100%;height:100%;object-fit:cover;background:#fdfcf8}
+.top{display:flex;align-items:end;justify-content:space-between;gap:12px;padding:6px 0 14px}
+.top h1{font-size:clamp(40px,9vw,64px);letter-spacing:-.02em}.top p{font-size:15px;color:var(--mute);text-align:right}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:10px}
+.tabs button{border:0;background:var(--soft);padding:0 4px;font-size:16px;font-weight:700}
+.tabs button[aria-selected=true]{background:var(--acc);color:var(--onacc)}
+.revbar{margin-bottom:10px}.revbar button{width:100%;background:none}.revbar button.due{background:var(--paper);border:2px solid var(--acc)}
+/* magazine wall */
+.wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;grid-auto-rows:210px;grid-auto-flow:dense}
+.tile{position:relative;overflow:hidden;padding:0;border:0;border-radius:12px;color:#fff;text-align:left;min-height:0;background:#2b2f45;display:block;width:100%;height:100%}
+.tile img{position:absolute;inset:0;transition:transform .6s}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 22%,#171a2be0 92%)}
+.tile div{position:absolute;z-index:1;inset:auto 0 0;padding:14px}
+.tile strong{display:block;font-size:23px}
+.tile span{display:block;margin-top:6px;font-size:14px;font-weight:500;line-height:1.3;color:#f1ead8}
+.wall .t0{grid-column:1/-1;grid-row:span 2}.wall .t3{grid-column:1/-1}
+.t0 div{padding:22px}.t0 strong{font-size:clamp(42px,8vw,68px);letter-spacing:-.02em}.t0 p{margin-top:10px;font-size:18px;font-weight:500;line-height:1.4;max-width:46ch}.t0 span{font-size:16px}
+.t3 strong{font-size:32px}
+@media(min-width:900px){.wall{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:230px}.wall .t0{grid-column:span 2}.wall .t3{grid-column:span 2}}
+@media(hover:hover){.tile:hover img{transform:scale(1.04)}}
+.more{width:100%;margin-top:8px}
+.empty{color:var(--mute);padding:36px 6px;grid-column:1/-1}
+.saved{margin-top:40px}.saved h2{font-size:36px;margin-bottom:12px}
+.list{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));grid-auto-rows:190px;gap:6px}
+.list .empty{padding:14px 0}
+.small{font-size:14px;color:var(--mute);margin-top:32px;max-width:65ch}
+/* reader */
+#lessonView{position:fixed;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.rbar{display:flex;align-items:center;gap:8px;padding:6px max(10px,env(safe-area-inset-right,0px)) 6px max(10px,env(safe-area-inset-left,0px))}
+.rbar>button{background:none;border:0;padding:0 10px;font-weight:700}
+#saveBtn.on{color:var(--acc)}
+.steps{flex:1;display:flex;gap:4px;max-width:520px;margin:auto}
+.steps button{flex:1;border:0;background:none;padding:0;min-height:46px;font-size:13px;line-height:1.1;color:var(--mute)}
+.steps button::before{content:"";display:block;height:5px;margin-bottom:5px;background:var(--soft)}
+.steps button.past::before{background:color-mix(in srgb,var(--acc) 50%,var(--soft))}
+.steps button[aria-current=step]{color:var(--ink)}.steps button[aria-current=step]::before{background:var(--acc)}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden}
+.sheet{position:absolute;inset:0;background:var(--bg)}
+.page,.page>.bg{position:absolute;inset:0}
+.scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column}
+.cover{color:#fff}
+.cover::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 12%,#171a2bb8 52%,#171a2bf2 86%)}
+.cover .scroll{z-index:2;padding:34vh max(5vw,20px) 26px}
+.cover .in{margin-top:auto;max-width:720px}
+.meta{font-size:15px;font-weight:600;display:flex;flex-wrap:wrap;gap:0 14px}
+.cover h2{font-size:clamp(46px,11vw,92px);line-height:.94;letter-spacing:-.02em;margin:8px 0 16px}
+.key{font-size:clamp(23px,3.4vw,30px);line-height:1.16;font-weight:500;text-wrap:pretty}
+.rest{margin-top:12px;font-size:17px;max-width:62ch}
+.text .bg{position:relative;inset:auto;flex:none;height:23vh;overflow:hidden}.text .bg img{transform:scale(1.35)}
+.text .in{padding:22px max(5vw,20px) 30px;max-width:760px;width:100%}
+@media(min-width:900px){.text .bg{position:sticky;top:0;float:none;height:100%}.text .scroll{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}.text .in{padding:44px 48px;align-self:center}}
+.sec+.sec,.block+.sec{margin-top:32px}
+.sec h3{font-size:clamp(34px,5vw,44px);margin-bottom:16px;letter-spacing:-.01em}.sec+.sec h3{font-size:30px}
+.sec ul{list-style:none;margin:0;padding:0}
+.sec li{padding:14px 0;border-top:1.5px solid var(--line)}.sec li:first-child{border:0;padding-top:0}
+.sec b{display:block;font-weight:700;font-size:19px;line-height:1.3;margin-bottom:3px}
+.say ul{display:grid;gap:8px}
+.say li,.say li:first-child{border:0;background:var(--paper);padding:13px 30px 13px 18px;font-size:20px;line-height:1.35;font-weight:600;width:fit-content;clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%)}
+.act{background:var(--soft);padding:20px 22px}
+.todo li{padding:0}.todo label{display:flex;gap:14px;padding:14px 0;cursor:pointer}.todo li:first-child label{padding-top:0}
+.todo input{appearance:none;width:27px;height:27px;min-height:0;flex:none;padding:0;margin:0;border:2px solid var(--acc);border-radius:50%;background:var(--paper);display:grid;place-items:center}
+.todo input:checked{background:var(--acc)}
+.todo input:checked::after{content:"";width:12px;height:6px;border:solid var(--onacc);border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
+.todo input:checked+span{color:var(--mute)}
+.quiz .key{font-size:clamp(28px,4.4vw,38px)}.quiz .muted{margin:14px 0;font-size:16px}
+.quiz .ans{margin-top:18px;padding-top:16px;border-top:3px solid var(--acc);font-size:19px}
+.src{margin-top:26px;font-size:15px;color:var(--mute);overflow-wrap:anywhere}.src a{color:inherit}
+/* the turning leaf */
+#turn{position:absolute;inset:0;z-index:4;perspective:2200px;pointer-events:none}
+.half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden}.half>.sheet{inset:0 auto;width:200%}
+.half.up{left:0}.half.up>.sheet{left:0}.half.dn{left:50%}.half.dn>.sheet{right:0}
+.half::after{content:"";position:absolute;inset:0;background:#10131f;opacity:var(--sh,0)}
+.leaf{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d}
+.leaf>.half{left:0;width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}.leaf>.back{transform:rotateY(180deg)}
+#stage{touch-action:pan-y}
+.hint{margin-top:16px;font-size:15px;font-weight:600;color:var(--mute)}
+/* bottom controls */
+.acts{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:6px;padding:8px max(10px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+.acts button{min-height:52px;font-size:17px;font-weight:700}
+.acts .pri{background:var(--acc);color:var(--onacc);border:0}.acts .pri:disabled{opacity:1}
+.deep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px 10px 0}
+.note{margin:8px 10px 0;background:var(--paper);padding:12px 16px}
+.panel{position:absolute;inset:auto 0 0;z-index:6;max-height:82%;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);padding:18px max(5vw,20px) max(20px,env(safe-area-inset-bottom,0px));box-shadow:0 -8px 40px #0005}
+.panel>*{max-width:720px;margin-inline:auto}
+.review{background:var(--paper);padding:20px;margin-bottom:12px}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.phead h3{font-size:32px}
+.out{white-space:pre-wrap;margin:8px 0}.muted,.rmeta{color:var(--mute)}.rmeta{font-size:15px}
+.qq{border-top:1.5px solid var(--line);padding-top:14px;margin-top:14px}.qq>p:first-child,.rq{font-weight:600;margin:6px 0 12px}
+.opts{display:grid;gap:8px}.opts button{text-align:left;padding:10px 14px;height:auto;font-weight:500}.opts button:disabled{opacity:1}
+.opts .ok{border-color:light-dark(#3f7d5a,#9bd3b1);background:light-dark(#e2f0e6,#2c5140)}
+.opts .no{border-color:light-dark(#b2554e,#eba9a3);background:light-dark(#f8e2df,#5c3436)}
+.why{margin-top:10px}
+.me{background:var(--soft);padding:9px 14px;margin:10px 0 4px;white-space:pre-wrap}
+#askf{display:flex;gap:8px;margin-top:12px}#askf input{flex:1}
+#askf button,.rnext{background:var(--acc);color:var(--onacc);border:0}
+.rnext{margin-top:14px;width:100%}.grade{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* watercolor: the painting dissolves into paper, with ink lettering on it */
+.tile{color:var(--ink);background:var(--paper)}
+.tile img,.cover .bg img{transform:scale(1.1)}
+.tile img{height:90%;top:-11%}
+.tile::after{background:linear-gradient(transparent 28%,color-mix(in srgb,var(--paper) 84%,transparent) 60%,var(--paper) 77%)}
+.tile span{color:var(--mute)}
+.cover{color:var(--ink);background:var(--paper)}
+.cover .bg{bottom:36%}
+.cover::before{background:linear-gradient(transparent 22%,color-mix(in srgb,var(--paper) 86%,transparent) 48%,var(--paper) 63%)}
+.cover .meta{color:var(--mute)}
+.half::after{background:#4a4660}
+.say li,.say li:first-child{clip-path:none;border-radius:18px 18px 18px 4px;padding-right:18px}
+.act{border-radius:16px}.review{border-radius:16px}.panel{border-radius:18px 18px 0 0}
+@media(hover:hover){.tile:hover img{transform:scale(1.14)}}
+@media(min-width:900px){.cover .bg{bottom:0}.cover::before{background:linear-gradient(90deg,var(--paper) 22%,color-mix(in srgb,var(--paper) 80%,transparent) 46%,transparent 74%)}.cover .bg{left:26%}.cover .in{max-width:560px;margin-block:auto}.cover .scroll{padding-top:26px}}
+.cover .bg img{transform:scale(1.1) translateY(-5%)}
+@media(min-width:900px){.cover .bg img{transform:scale(1.1)}}
+.deep{grid-template-columns:1fr}
+body{padding-top:env(safe-area-inset-top,0px)}
+</style>
+</head><body>
+<main>
+<header class="top"><h1>Daily Ideas</h1><p id="now"></p></header>
+<section class="review" id="review" hidden aria-live="polite">
+  <div class="phead"><h3>Review</h3><button type="button" id="revEnd">Done for now</button></div>
+  <div id="rbody"></div>
+</section>
+<div id="home">
+<nav class="tabs" id="tabs" role="tablist" aria-label="Decks"></nav>
+<div class="revbar" id="revbar" hidden><button id="revBtn" type="button">Review</button></div>
+<div class="wall" id="wall"><p class="empty" id="status">Loading your lessons…</p></div>
+<button type="button" class="more" id="more" hidden>Show older lessons</button>
+<section class="saved">
+  <h2>Saved ideas</h2>
+  <input id="q" type="search" placeholder="Search saved lessons" aria-label="Search saved lessons">
+  <ul class="list" id="list"></ul>
+</section>
+<p class="small">New lessons arrive each morning from your researcher. Your progress (saved, learned and reviews) is kept on this device.</p>
+</div>
+</main>
+<div id="lessonView" role="dialog" aria-modal="true" aria-label="Lesson" hidden>
+  <div class="rbar"><button type="button" id="closeBtn">Close</button><nav class="steps" id="steps" aria-label="Lesson pages"></nav><button id="saveBtn" type="button">Save</button></div>
+  <div id="stage"><article class="sheet" id="card"></article></div>
+  <p class="note" id="note" hidden></p>
+  <div class="deep" id="deep" hidden>
+    <button type="button" id="bAll">Show on one page</button>
+  </div>
+  <div class="acts" id="acts">
+    <button type="button" id="backBtn">Back</button>
+    <button type="button" id="helpBtn" aria-expanded="false">Help</button>
+    <button id="stepBtn" class="pri" type="button">Next</button>
+    <button id="doneBtn" class="pri" type="button">Next topic →</button>
+  </div>
+  <section class="panel" id="panel" hidden aria-live="polite">
+    <div class="phead"><h3 id="ptitle"></h3><button type="button" id="pclose">Close</button></div>
+    <div id="pbody"></div>
+    <form id="askf" hidden><input id="askq" autocomplete="off" placeholder="Ask about this lesson" aria-label="Your question"><button type="submit" id="askb">Ask</button></form>
+  </section>
+</div>
+
+<script>
+{
+const DECKS=[{id:'ideas',name:'Ideas'},{id:'parenting',name:'Parenting'},{id:'ai',name:'AI Building'}];
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ds(new Date());
+const nice=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})};
+let deck='ideas';try{deck=localStorage.getItem('deck')||'ideas'}catch(e){}
+if(!DECKS.some(d=>d.id===deck))deck='ideas';
+let curId=null,idx=0,lessons=[],saved=new Map(),db=null,loaded=false,busy=false,pendingId=null;
+/* Paintings: one watercolor scene per topic, two color moods. The path is built only from the names below. */
+/* Paintings: OWN gives each lesson its own picture. Newer lessons draw from the deck's spare paintings (w/<name>-1..3.webp), oldest lesson first, so none is used twice until all are. */
+const OWN={"ai-2026-12-11":"abacus","ai-2026-12-12":"easel","ideas-2026-12-11":"cups3","ideas-2026-12-12":"boots","parenting-2026-12-11":"clothesline","parenting-2026-12-12":"lion","research-ai-2026-12-13-1":"hourglass","research-ai-2026-12-13-2":"watermill","research-ai-2026-12-13-3":"gate","research-ai-2026-12-14-1":"foxsleep","research-ai-2026-12-14-2":"hummingbird","research-ai-2026-12-14-3":"toolbox","research-ai-2026-12-15-1":"birdcage","research-ai-2026-12-15-2":"wateringcan","research-ai-2026-12-15-3":"footprints","research-ai-2026-12-16-1":"door","research-ai-2026-12-16-2":"drawers","research-ai-2026-12-16-3":"scales","research-ai-2026-12-17-1":"ducks","research-ai-2026-12-17-2":"spools","research-ai-2026-12-17-3":"barrier","research-ai-2026-12-18-1":"owl","research-ai-2026-12-18-2":"suitcase","research-ai-2026-12-18-3":"tags","research-ai-2026-12-19-1":"paperplane","research-ai-2026-12-19-2":"lighthouse","research-ai-2026-12-19-3":"keys","research-ai-2026-12-20-1":"camera","research-ai-2026-12-20-2":"compass","research-ai-2026-12-20-3":"stonebridge","research-ai-2026-12-21-1":"openbook","research-ai-2026-12-21-2":"beehive","research-ai-2026-12-21-3":"bigwave","research-ideas-2026-12-13-1":"milkshake","research-ideas-2026-12-13-2":"telescope","research-ideas-2026-12-13-3":"waterfall","research-ideas-2026-12-14-1":"flagpeak","research-ideas-2026-12-14-2":"target","research-ideas-2026-12-14-3":"cliffs","research-ideas-2026-12-15-1":"chair","research-ideas-2026-12-15-2":"ferris","research-ideas-2026-12-15-3":"cottage","research-ideas-2026-12-16-1":"sunriseroad","research-ideas-2026-12-16-2":"stars","research-ideas-2026-12-16-3":"piggy","research-ideas-2026-12-17-1":"gift","research-ideas-2026-12-17-2":"signpost","research-ideas-2026-12-17-3":"vase","research-ideas-2026-12-18-1":"bread","research-ideas-2026-12-18-2":"jams","research-ideas-2026-12-18-3":"bags","research-ideas-2026-12-19-1":"pie","research-ideas-2026-12-19-2":"icecream","research-ideas-2026-12-19-3":"magnifier","research-ideas-2026-12-20-1":"clock","research-ideas-2026-12-20-2":"register","research-ideas-2026-12-20-3":"dominoes","research-ideas-2026-12-21-1":"trophy","research-ideas-2026-12-21-2":"cairn","research-ideas-2026-12-21-3":"whale","research-parenting-2026-12-13-1":"girlballoons","research-parenting-2026-12-13-2":"broccoli","research-parenting-2026-12-13-3":"plate","research-parenting-2026-12-14-1":"tvset","research-parenting-2026-12-14-2":"ballplay","research-parenting-2026-12-14-3":"blocks","research-parenting-2026-12-15-1":"lotus","research-parenting-2026-12-15-2":"mixing","research-parenting-2026-12-15-3":"jars","research-parenting-2026-12-16-1":"fruitbasket","research-parenting-2026-12-16-2":"slide","research-parenting-2026-12-16-3":"gramophone","research-parenting-2026-12-17-1":"butterfly","research-parenting-2026-12-17-2":"campfire","research-parenting-2026-12-17-3":"dinner","research-parenting-2026-12-18-1":"steppingstones","research-parenting-2026-12-18-2":"sofa","research-parenting-2026-12-18-3":"broom","research-parenting-2026-12-19-1":"turtle","research-parenting-2026-12-19-2":"kintsugi","research-parenting-2026-12-19-3":"train","research-parenting-2026-12-20-1":"penguins","research-parenting-2026-12-20-2":"peapod","research-parenting-2026-12-20-3":"bearsplay","research-parenting-2026-12-21-1":"umbrella","research-parenting-2026-12-21-2":"soup","research-parenting-2026-12-21-3":"kite"};
+const SPARE={"ideas":"waterfall dominoes piggy milkshake cottage ferris whale register stars bread cairn target signpost jams icecream telescope flagpeak boots cliffs gift cups3 vase pie trophy magnifier sunriseroad clock chair bags","parenting":"plate bearsplay gramophone girlballoons jars mixing kite peapod slide steppingstones soup ballplay campfire sofa kintsugi broccoli tvset lion blocks butterfly clothesline dinner turtle umbrella train fruitbasket penguins lotus broom","ai":"gate stonebridge scales hourglass footprints wateringcan bigwave compass drawers owl beehive hummingbird spools suitcase lighthouse watermill foxsleep easel toolbox ducks abacus barrier paperplane openbook keys door camera birdcage tags"};
+const KIND={money:'waterfall cliffs cottage piggy vase bags magnifier dominoes whale jars',mind:'boots telescope target ferris sunriseroad signpost jams icecream clock cairn',shop:'cups3 milkshake flagpeak chair stars gift bread pie register trophy',eat:'broccoli plate mixing fruitbasket dinner train peapod soup',tv:'tvset slide sofa kite',calm:'girlballoons lotus steppingstones turtle penguins umbrella clothesline butterfly'};
+const topicOf=l=>{const t=(l.topic||'').toLowerCase();return /money|invest|stock|financ/.test(t)?'money':/psych|decision/.test(t)?'mind':/business|ecom|pric/.test(t)?'shop':/eat|feed|food/.test(t)?'eat':/tv|screen/.test(t)?'tv':/tantrum|discipline/.test(t)?'calm':''};
+let artFor=new Map(),artSrc=null;
+function assignArt(){if(artSrc===lessons)return;artSrc=lessons;artFor=new Map();
+  for(const d of DECKS){const names=SPARE[d.id].split(' '),pool=[1,2,3].flatMap(v=>names.map(n=>n+'-'+v));let left=[...pool];
+    lessons.filter(l=>l.deck===d.id&&!OWN[l.id]).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)||a.id.localeCompare(b.id)).forEach(l=>{
+      if(!left.length)left=[...pool];const v=left[0].slice(-1),want=(KIND[topicOf(l)]||'').split(' ');let k=left.findIndex(n=>n.slice(-1)===v&&want.includes(n.slice(0,-2)));if(k<0)k=0;artFor.set(l.id,left.splice(k,1)[0])})}}
+const kind=s=>/words to say/i.test(s)?'say':/activity/i.test(s)?'act':/ways to use|try it/i.test(s)?'todo':/not to do|mistakes/i.test(s)?'avoid':'plain';
+const ticks={get(k){try{return localStorage.getItem('tick:'+k)==='1'}catch(e){return false}},set(k,v){try{v?localStorage.setItem('tick:'+k,'1'):localStorage.removeItem('tick:'+k)}catch(e){}}};
+const svgInto=(n,s)=>{n.insertAdjacentHTML('afterbegin',s);return n};
+/* Magazine: cover wall, full-screen reader, folding pages */
+let step=0,stepsN=1,shown=false,all=false,open=false,limit=10,wallKey='',turning=null;try{all=localStorage.getItem('all')==='1'}catch(e){}
+const split=t=>{const c=t.match(/^([^:.!?"]{2,42}):\s+(.+)$/s);if(c)return[c[1],c[2][0].toUpperCase()+c[2].slice(1)];const m=t.match(/^(.{14,}?[a-z0-9)"][.!?]["']?)\s+(?=["'A-Z0-9])(.+)$/s);return m?[m[1],m[2]]:['',t]};
+const rich=(n,t)=>{const [a,b]=split(t);if(a)n.append(el('b',null,a));n.append(b);return n};
+const lead=t=>{const m=(t||'').match(/^(.{25,}?[a-z0-9)"][.!?])\s+(?=["'A-Z0-9])(.+)$/s);return m?[m[1],m[2]]:[t||'','']};
+const art=(l,pos,lazy)=>{assignArt();return `<img src="w/${OWN[l.id]||artFor.get(l.id)||'lotus'}.webp" alt="" ${lazy?'loading="lazy"':''} style="object-position:${pos??50}% 50%">`};
+function tile(l,label,go,cls,sum){const b=el('button','tile'+(cls?' '+cls:''));b.type='button';svgInto(b,art(l,null,true));const d=el('div');d.append(el('strong',null,l.title));if(sum)d.append(el('p',null,sum));d.append(el('span',null,label));b.append(d);b.onclick=go;return b}
+function showWall(list){const key=deck+limit+list.map(l=>l.id+(l.learned?1:0)).join();if(key===wallKey)return;wallKey=key;
+  $('more').hidden=list.length<=limit;
+  $('wall').replaceChildren(...list.slice(0,limit).map((l,i)=>tile(l,[l.date===today()?'Today':nice(l.date),l.learned&&'Learned ✓'].filter(Boolean).join(' · '),()=>openLesson(l),i===0?'t0':i%5===3?'t3':'',i===0?lead(l.summary)[0]:'')))}
+$('more').onclick=()=>{limit+=12;show()};
+let opener=null;
+function openLesson(l){deck=l.deck;const n=deckList().findIndex(x=>x.id===l.id);idx=n<0?0:n;opener=document.activeElement;curId=null;open=true;$('lessonView').hidden=false;document.body.classList.add('reading');tabs();show();try{location.hash='read'}catch(e){};$('closeBtn').focus({preventScroll:true})}
+function closeLesson(){if(!open)return;open=false;closePanel();$('note').hidden=true;help(false);$('lessonView').hidden=true;document.body.classList.remove('reading');try{if(location.hash==='#read')location.hash='home'}catch(e){};show();if(opener?.isConnected)opener.focus({preventScroll:true})}
+$('closeBtn').onclick=closeLesson;
+addEventListener('hashchange',()=>{if(location.hash!=='#read')closeLesson()});
+const help=v=>{$('deep').hidden=!v;$('helpBtn').setAttribute('aria-expanded',v)};
+$('helpBtn').onclick=()=>help($('deep').hidden);
+/* page fold */
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const scr=n=>n.querySelector('.scroll');
+function snapPage(){const c=$('card').cloneNode(true);c.removeAttribute('id');for(const x of c.querySelectorAll('[id]'))x.removeAttribute('id');c.topPos=scr($('card'))?.scrollTop||0;return c}
+function startTurn(dir,fn){finishTurn();const old=snapPage();fn();const now=snapPage();
+  const half=(n,side,cls)=>{const h=el('div','half '+side+(cls?' '+cls:'')),c=n.cloneNode(true);c.topPos=n.topPos;h.append(c);h.sheet=c;return h};
+  const a=dir>0?'up':'dn',b=dir>0?'dn':'up',box=el('div'),still=half(old,a),leaf=el('div','leaf'),front=half(old,b),back=half(now,a,'back');
+  box.id='turn';box.setAttribute('aria-hidden','true');leaf.style.left=dir>0?'50%':'0';leaf.style.transformOrigin=dir>0?'0 50%':'100% 50%';
+  leaf.append(front,back);box.append(still,leaf);$('stage').append(box);for(const h of [still,front,back]){const s=scr(h.sheet);if(s)s.scrollTop=h.sheet.topPos}
+  const t={dir,p:0,set(p){t.p=p=Math.max(0,Math.min(1,p));leaf.style.transform='rotateY('+(-dir*180*p)+'deg)';front.style.setProperty('--sh',p*.5);back.style.setProperty('--sh',(1-p)*.5);still.style.setProperty('--sh',Math.max(0,p-.5)*.5)},end(){box.remove();if(turning===t)turning=null}};
+  t.set(0);turning=t;return t}
+function finishTurn(){turning?.end()}
+function glide(t,to,done){const from=t.p,t0=performance.now(),ms=Math.max(160,620*Math.abs(to-from));const f=n=>{if(turning!==t)return done?.();const k=Math.min(1,(n-t0)/ms),e=k<.5?2*k*k:1-(2-2*k)**2/2;t.set(from+(to-from)*e);if(k<1)requestAnimationFrame(f);else{t.end();done?.()}};requestAnimationFrame(f)}
+function turn(dir,fn){if(!open||calm())return fn();glide(startTurn(dir,fn),1)}
+const goStep=n=>{if(n===step||n<0||n>=stepsN)return;turn(n>step?1:-1,()=>{step=n;show()})};
+$('stepBtn').onclick=()=>goStep(step+1);$('backBtn').onclick=()=>goStep(step-1);
+$('bAll').onclick=()=>{all=!all;try{localStorage.setItem('all',all?'1':'')}catch(e){};step=0;help(false);show()};
+addEventListener('keydown',e=>{if(!open)return;if(e.key==='Escape'){if(!$('panel').hidden)closePanel();else closeLesson();return}
+  if(!$('panel').hidden||/INPUT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='checkbox')return;
+  const s=scr($('card')),d=['ArrowRight','PageDown'].includes(e.key)?1:['ArrowLeft','PageUp'].includes(e.key)?-1:0;if(d&&s){e.preventDefault();goStep(step+d)}});
+/* swipe sideways to turn a page; up and down always just scrolls (touch-action:pan-y) */
+let g=null,seenSwipe=false;try{seenSwipe=localStorage.getItem('swiped')==='1'}catch(e){};const stage=$('stage');
+stage.addEventListener('touchstart',e=>{if(e.touches.length>1||turning||!scr($('card'))){g=null;return}g={y:e.touches[0].clientY,x:e.touches[0].clientX,t:null,when:Date.now()};
+  /* listen on the touched element itself: redrawing the page detaches it, and its events then stop bubbling */
+  const n=e.target,off=()=>{n.removeEventListener('touchmove',drag);n.removeEventListener('touchend',up);n.removeEventListener('touchcancel',up)},up=()=>{off();drop()};n.addEventListener('touchmove',drag,{passive:false});n.addEventListener('touchend',up);n.addEventListener('touchcancel',up)},{passive:true});
+function drag(e){if(!g)return;const dx=e.touches[0].clientX-g.x,dy=e.touches[0].clientY-g.y;
+  if(!g.t){if(Math.abs(dx)<12&&Math.abs(dy)<12)return;if(Math.abs(dx)<Math.abs(dy)*1.2){g=null;return}
+    const d=dx<0?1:-1;if(step+d<0||step+d>=stepsN){g=null;return}if(e.cancelable)e.preventDefault();
+    if(calm()){goStep(step+d);g=null;return}g.from=step;g.x=e.touches[0].clientX;g.t=startTurn(d,()=>{step+=d;show()});return}
+  if(e.cancelable)e.preventDefault();g.t.set(-dx*g.t.dir/(stage.clientWidth*.8))}
+const drop=()=>{const q=g;g=null;if(!q?.t)return;const go=q.t.p>.3||(q.t.p>.06&&Date.now()-q.when<300);
+  if(go&&!seenSwipe){seenSwipe=true;try{localStorage.setItem('swiped','1')}catch(e){}}
+  glide(q.t,go?1:0,go?null:()=>{step=q.from;show()})};
+$('now').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+const byNew=(a,b)=>b.date.localeCompare(a.date)||(b.createdAt||0)-(a.createdAt||0);
+
+function tabs(){document.body.dataset.deck=deck;const t=$('tabs');t.replaceChildren(...DECKS.map(d=>{const b=el('button',null,d.name);b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',d.id===deck);b.onclick=()=>{deck=d.id;idx=0;limit=10;try{localStorage.setItem('deck',deck)}catch(e){};tabs();show()};return b}))}
+const deckList=()=>lessons.filter(l=>l.deck===deck&&l.date<=today()).sort(byNew);
+
+function show(){
+  if(!loaded)return;
+  const card=$('card'),list=deckList();
+  if(!list.length){wallKey='';$('more').hidden=true;$('wall').replaceChildren(el('p','empty','No lesson in this deck yet. Your morning researcher will add one here.'));if(open)closeLesson();return}
+  if(pendingId){const p=list.findIndex(l=>l.id===pendingId);if(p>=0){idx=p;pendingId=null;curId=null}}
+  showWall(list);
+  if(open&&curId){const p=list.findIndex(l=>l.id===curId);if(p>=0)idx=p}
+  idx=Math.min(idx,list.length-1);const L=list[idx];
+  if(L.id!==curId){curId=L.id;step=0;shown=false;closePanel()}
+  if(!open){card.dataset.id=L.id;return}
+  const groups=[];const put=(name,n)=>{let g=groups.find(x=>x.name===name);if(!g)groups.push(g={name,nodes:[]});g.nodes.push(n)};
+  put('Idea',null);
+  (L.sections||[]).forEach((s,si)=>{const k=kind(s.label),sec=el('section','sec '+k);sec.append(el('h3',null,s.label));
+    if(s.items){const ul=el('ul');s.items.forEach((i,n)=>{const li=el('li');
+      if(k==='todo'){const key=L.id+':'+si+':'+n,lb=el('label'),cb=el('input');cb.type='checkbox';cb.id='t'+si+'-'+n;cb.checked=ticks.get(key);cb.toggleAttribute('checked',cb.checked);cb.onchange=()=>{ticks.set(key,cb.checked);cb.toggleAttribute('checked',cb.checked)};lb.append(cb,rich(el('span'),i));li.append(lb)}else if(k==='say')li.textContent=i;else rich(li,i);
+      ul.append(li)});sec.append(ul)}else sec.append(rich(el('p','block'),s.text||''));
+    put(k==='say'||k==='act'||k==='todo'?'Try it':k==='avoid'||/pediatrician/i.test(s.label)?'Avoid':/example/i.test(s.label)?'Examples':'Why',sec)});
+  if(L.quiz){const qz=el('section','sec quiz');const a=el('p','ans',L.quiz.a);a.hidden=!shown;const b=el('button',null,shown?'Hide answer':'Show answer');b.type='button';b.onclick=()=>{shown=!shown;a.hidden=!shown;b.textContent=shown?'Hide answer':'Show answer'};qz.append(el('p','key',L.quiz.q),el('p','muted','Say your answer out loud first. Recalling it is what makes it stick.'),b,a);put('Check',qz)}
+  if(L.source){const p=el('p','src','Source: ');if(L.source.url&&/^https:\/\//.test(L.source.url)){const a=el('a',null,L.source.name);a.href=L.source.url;a.target='_blank';a.rel='noopener';p.append(a)}else p.append(L.source.name);put('Check',p)}
+  stepsN=all?2:groups.length;step=Math.min(step,stepsN-1);
+  const names=all?['Idea','Everything']:groups.map(g=>g.name);
+  $('steps').replaceChildren(...names.map((t,n)=>{const b=el('button',n<step?'past':null,t);b.type='button';if(n===step)b.setAttribute('aria-current','step');b.onclick=()=>goStep(n);return b}));
+  const page=el('div','page '+(step?'text':'cover')),sc=el('div','scroll'),inn=el('div','in');
+  if(!step){const bg=svgInto(el('div','bg'),art(L)),meta=el('div','meta'),[k,r]=lead(L.summary);
+    for(const x of [L.date===today()?'Today':nice(L.date),L.topic,L.sample&&'Sample lesson',L.onDemand&&'Written on demand',L.learned&&'Learned ✓'])if(x)meta.append(el('span',null,x));
+    inn.append(meta,el('h2',null,L.title));if(k)inn.append(el('p','key',k));if(r)inn.append(el('p','rest',r));if(!seenSwipe&&matchMedia('(pointer:coarse)').matches)inn.append(el('p','hint','Swipe left or right to turn the page. Scroll up and down to read.'));sc.append(inn);page.append(bg,sc)}
+  else{sc.append(svgInto(el('div','bg'),art(L,[50,38,58,46,54][step%5])));(all?groups.slice(1):[groups[step]]).forEach(g=>inn.append(...g.nodes));sc.append(inn);page.append(sc)}
+  const same=card.dataset.id===L.id&&card.dataset.step===step+''+all,top=scr(card)?.scrollTop||0;
+  card.replaceChildren(page);card.dataset.id=L.id;card.dataset.step=step+''+all;if(same)sc.scrollTop=top;
+  const last=step>=stepsN-1;$('stepBtn').hidden=last;$('doneBtn').hidden=!last;if(!last)$('stepBtn').textContent='Next: '+names[step+1];$('backBtn').disabled=!step;$('bAll').textContent=all?'Show in steps':'Show on one page';
+  const sv=$('saveBtn');const on=saved.has(L.id);sv.textContent=on?'Saved ✓':'Save';sv.classList.toggle('on',on);
+  const d=$('doneBtn');d.disabled=busy;d.textContent='Next topic →';
+}
+function showSaved(){
+  const q=$('q').value.trim().toLowerCase(),ul=$('list');
+  const items=[...saved.keys()].map(id=>lessons.find(l=>l.id===id)).filter(Boolean)
+    .filter(l=>!q||JSON.stringify([l.title,l.summary,l.topic,l.sections]).toLowerCase().includes(q))
+    .sort((a,b)=>b.date.localeCompare(a.date));
+  if(!items.length){ul.replaceChildren(el('li','empty',saved.size?'No saved lessons match.':'Tap Save on a lesson to keep it here.'));return}
+  ul.replaceChildren(...items.map(l=>{const li=el('li'),b=tile(l,DECKS.find(d=>d.id===l.deck)?.name||'',()=>openLesson(l));li.append(b);return li}));
+}
+$('q').addEventListener('input',showSaved);
+let sample=null,ctl=null,chat=[];
+const CTX={ideas:'an adult learning business, ecommerce, psychology and investing ideas',parenting:'a dad of a 3-year-old daughter. His current challenges: tantrums, not eating healthy food, too much TV time, and not yet feeding herself. Keep advice consistent with mainstream child development guidance (AAP, CDC, Zero to Three), age-appropriate for a 3-year-old, warm and never shaming, and suggest asking her pediatrician for any health or development concern',ai:'an intermediate builder who has already built AI agents that run his ecommerce business plus an orchestrator agent that oversees them, and wants to build better with Claude and other AI tools. Skip beginner basics'};
+const STYLE='Write plain text only: no markdown, no headings, no asterisks, no em dashes. Use short paragraphs.';
+const lessonText=L=>[L.title,L.summary,...(L.sections||[]).map(s=>s.label+': '+(s.items?s.items.join(' | '):s.text)),L.quiz?'Quiz: '+L.quiz.q+' Answer: '+L.quiz.a:''].filter(Boolean).join('\n');
+const sys=L=>'You are a friendly, expert tutor inside a personal learning app. The learner is '+CTX[L.deck]+'.\n\nToday\'s lesson:\n'+lessonText(L)+'\n\n';
+const cur=()=>lessons.find(l=>l.id===$('card').dataset.id);
+function closePanel(){ctl?.abort();ctl=null;$('panel').hidden=true}
+function openPanel(t){help(false);ctl?.abort();ctl=new AbortController();$('ptitle').textContent=t;$('pbody').replaceChildren();$('askf').hidden=true;$('panel').hidden=false;$('panel').scrollIntoView({block:'nearest'});return ctl.signal}
+function fail(e,out){if(e?.name==='AbortError'||e?.code==='aborted')return;const m=e?.code==='not_granted'?'This app is not allowed to ask Claude. Reopen the app and allow it when asked.':e?.code==='rate_limited'?'Claude is busy right now. Try again in a minute.':'Something went wrong. Try again.';out.textContent=(e?.text?e.text+'\n\n':'')+m}
+function ready(){if(sample)return true;note('Claude is not available in this view. Open the app on claude.ai.');return false}
+$('pclose').addEventListener('click',closePanel);
+$('saveBtn').addEventListener('click',async()=>{const id=$('card').dataset.id;if(!db||!id)return;const L=lessons.find(l=>l.id===id);try{if(saved.has(id))await db.doc('saved/'+id).delete();else await db.doc('saved/'+id).set({deck:L.deck,title:L.title,savedAt:Date.now()})}catch(e){note('Could not save. Try again in a moment.')}});
+$('doneBtn').addEventListener('click',()=>{const L=cur();if(!L)return;
+  /* finishing the last page counts as learned, so it still comes back in Review */
+  if(db&&!L.learned){db.doc('lessons/'+L.id).update({learned:true,learnedAt:Date.now()}).then(()=>db.doc('review/'+L.id).set({deck:L.deck,box:0,due:addDays(1),reviews:0,correct:0})).catch(()=>note('Could not save your progress. Try again in a moment.'))}
+  const list=deckList(),i=list.findIndex(x=>x.id===L.id),nx=list[(i+1)%list.length];
+  turn(1,()=>{closePanel();help(false);$('note').hidden=true;curId=nx.id;idx=list.indexOf(nx);step=0;shown=false;show()})});
+const FORMAT={
+  ideas:{topics:'business and ecommerce, psychology and decision making, money and investing',secs:'"3 real examples" (items: exactly 3 real companies, people, studies or events, from different industries or situations), then "3 ways to use it this week" (items: exactly 3 specific, doable actions)'},
+  parenting:{topics:'psychology and development, how to talk to her, games and activities, discipline and guidance, building character, family finances, and the dad growing as a parent. Rotate topics, but favor his current challenges (tantrums, healthy eating, TV time, feeding herself) most often',secs:'"Why it works at her age" (text), then "Exact words to say" (items: 2 or 3 exact phrases in quotes), then "10-minute activity for tonight" (text: uses things already at home), then "What not to do" (items: each says what to do instead). Add "When to check with her pediatrician" (text) only if the topic touches health or development'},
+  ai:{topics:'multi-agent orchestration, agent reliability and evaluation, tool use and MCP, context and memory management, cost and speed, new Claude features and tools, and advanced prompting for agents',secs:'"Why it matters" (text), then "Try it this week" (items: exactly 3 hands-on steps), then "Common mistakes" (items: 2)'}};
+function genPrompt(dk){const f=FORMAT[dk],past=lessons.filter(l=>l.deck===dk).map(l=>l.title);
+  return 'You write lessons for a personal learning app. The learner is '+CTX[dk]+'.\n\nWrite ONE new lesson. Topics to choose from: '+f.topics+'.\nPick a genuinely useful idea most people do not know yet, and avoid overused ones.\nDo not repeat or closely overlap any of these past lessons: '+(past.join('; ')||'none')+'.\nBase it on well-established, mainstream knowledge. Never invent studies, numbers, quotes or links.\n\nReturn only JSON in this shape: {"title":"idea name","topic":"short topic label","summary":"what it is, 2 or 3 plain sentences","sections":[{"label":"...","items":["..."]},{"label":"...","text":"..."}],"quiz":{"q":"question","a":"answer with a short explanation"},"source":{"name":"the real book, researcher or organization this idea comes from"}}\nSections, in this order: '+f.secs+'.\nUnder 400 words in total. No markdown, no em dashes.'}
+const str=v=>typeof v==='string'?v.trim():'';
+function clean(v){if(!v||!str(v.title)||!Array.isArray(v.sections))return null;
+  const sections=v.sections.filter(s=>s&&str(s.label)).map(s=>Array.isArray(s.items)?{label:str(s.label),items:s.items.map(str).filter(Boolean)}:{label:str(s.label),text:str(s.text)});
+  const o={title:str(v.title),topic:str(v.topic),summary:str(v.summary),sections};
+  if(v.quiz&&str(v.quiz.q))o.quiz={q:str(v.quiz.q),a:str(v.quiz.a)};
+  if(v.source&&str(v.source.name))o.source={name:str(v.source.name)};
+  return o}
+async function nextIdea(){
+  const t=today(),queue=lessons.filter(l=>l.deck===deck&&l.date===t&&!l.learned).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+  if(queue.length){turn(1,()=>{pendingId=queue[0].id;show()});return}
+  if(!ready())return;
+  busy=true;show();
+  try{const v=clean(await sample.json(genPrompt(deck),{cache:false}));
+    if(!v)throw{};
+    const id='gen-'+deck+'-'+Date.now();pendingId=id;
+    await db.doc('lessons/'+id).set({...v,deck,date:t,createdAt:Date.now(),onDemand:true});
+    
+  }catch(e){pendingId=null;note(e?.code==='rate_limited'?'Claude is busy right now. Try again in a minute.':e?.code==='not_granted'?'This app is not allowed to ask Claude. Reopen it and allow it when asked.':'Could not write a new idea. Try again.')}
+  busy=false;show()}
+
+/* Round 4: spaced-repetition review */
+let reviews=new Map(),rq=[],reviewing=false,rctl=null;
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ds(d)};
+const IV=[1,3,7,21,60];
+const learnedToday=l=>l.learnedAt&&ds(new Date(l.learnedAt))===today();
+const dueList=()=>lessons.filter(l=>l.learned).filter(l=>{const r=reviews.get(l.id);return r?r.due<=today():!learnedToday(l)})
+  .sort((a,b)=>((reviews.get(a.id)?.due)||'').localeCompare((reviews.get(b.id)?.due)||''));
+function showRev(){if(!loaded)return;const any=lessons.some(l=>l.learned),n=dueList().length,b=$('revBtn');$('revbar').hidden=!any||reviewing;
+  b.disabled=!n;b.classList.toggle('due',n>0);b.textContent=n?'Review '+n+' idea'+(n>1?'s':'')+' due':'No reviews due. Come back tomorrow.'}
+function startReview(){rq=dueList().map(l=>l.id);if(!rq.length)return;reviewing=true;closePanel();$('home').hidden=true;$('review').hidden=false;showRev();nextReview();$('review').scrollIntoView({block:'start'})}
+function endReview(){rctl?.abort();reviewing=false;$('review').hidden=true;$('home').hidden=false;showRev();show()}
+async function grade(L,ok){const r=reviews.get(L.id)||{box:0,reviews:0,correct:0};let box=ok?Math.min((r.box||0)+1,IV.length-1):0;
+  let iv=ok?IV[box]:1;if(ok&&saved.has(L.id))iv=Math.max(1,Math.round(iv/2));
+  try{await db.doc('review/'+L.id).set({deck:L.deck,box,due:addDays(iv),reviews:(r.reviews||0)+1,correct:(r.correct||0)+(ok?1:0),last:today()})}catch(e){}
+  return iv}
+function nextBtn(rb){const b=el('button','rnext',rq.length?'Next review →':'Finish');b.type='button';b.onclick=nextReview;rb.append(b)}
+const when=iv=>iv===1?'tomorrow':'in '+iv+' days';
+async function nextReview(){
+  const rb=$('rbody');rctl?.abort();rctl=new AbortController();
+  let L=null;while(rq.length&&!L){const id=rq.shift();L=lessons.find(l=>l.id===id)||null}
+  if(!L){const left=dueList().length;rb.replaceChildren(el('p','rq',left?'Nice work. '+left+' still due.':'All caught up. Nice work.'),el('p','muted','Ideas you got right come back later; ones you missed come back tomorrow.'));const b=el('button','rnext','Back to the magazine');b.type='button';b.onclick=endReview;rb.append(b);return}
+  const deckName=DECKS.find(d=>d.id===L.deck)?.name||'';
+  rb.replaceChildren(el('p','rmeta',deckName+' · from "'+L.title+'" · '+(rq.length+1)+' left'));
+  if(sample){const wait=el('p','muted','Writing a fresh question…');rb.append(wait);
+    try{const v=await sample.json(sys(L)+'Write ONE new multiple-choice review question that checks whether I still understand this idea and can apply it, set in a new everyday situation. Do not reuse the lesson\'s own quiz question. 4 options, exactly one correct, with the correct one at a random position. Return only JSON: {"q":"question","options":["A","B","C","D"],"answer":0,"why":"one sentence on why"}. No em dashes.',{signal:rctl.signal,cache:false});
+      if(!v||!v.q||!Array.isArray(v.options)||v.options.length<2)throw{};
+      wait.replaceWith(el('p','rq',String(v.q)));const opts=el('div','opts'),why=el('p','why');why.hidden=true;rb.append(opts,why);
+      v.options.forEach((o,i)=>{const b=el('button',null,String(o));b.type='button';b.onclick=async()=>{const ok=i===Number(v.answer);opts.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===Number(v.answer))x.classList.add('ok')});if(!ok)b.classList.add('no');
+        const iv=await grade(L,ok);why.textContent=(ok?'Correct. ':'Not quite. ')+(v.why||'')+' This idea comes back '+when(iv)+'.';why.hidden=false;nextBtn(rb)};opts.append(b)});
+      return}catch(e){if(e?.name==='AbortError'||e?.code==='aborted')return;wait.remove()}}
+  /* fallback: the lesson's own quiz, self-graded */
+  const q=L.quiz||{q:'In your own words, what is "'+L.title+'" and how would you use it?',a:L.summary||''};
+  rb.append(el('p','rq',q.q));const ans=el('p','why','Answer: '+q.a);ans.hidden=true;const show1=el('button',null,'Show answer');show1.type='button';rb.append(show1,ans);
+  const g=el('div','grade');g.hidden=true;const yes=el('button',null,'I got it'),no=el('button',null,'I missed it');yes.type=no.type='button';g.append(no,yes);rb.append(g);
+  show1.onclick=()=>{ans.hidden=false;show1.hidden=true;g.hidden=false};
+  const pick=async ok=>{yes.disabled=no.disabled=true;const iv=await grade(L,ok);rb.append(el('p','muted','This idea comes back '+when(iv)+'.'));nextBtn(rb)};
+  yes.onclick=()=>pick(true);no.onclick=()=>pick(false)}
+$('revBtn').addEventListener('click',startReview);
+$('revEnd').addEventListener('click',endReview);
+function note(t){const n=$('note');n.textContent=t;n.hidden=false}
+function status(t){if(!loaded)$('wall').replaceChildren(el('p','empty',t))}
+tabs();
+/* Local store: lessons come from lessons.json, your progress lives in this browser */
+const KEY='dailyideas:progress';
+let P=null;
+const saveP=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+let base=[];
+function refresh(){lessons=base.map(l=>P.learned[l.id]!=null?{...l,learned:true,learnedAt:P.learned[l.id]}:l);
+  saved=new Map(Object.entries(P.saved));reviews=new Map(Object.entries(P.review));show();showSaved();showRev()}
+db={doc(path){const [col,id]=path.split('/');return{
+  async set(v){if(col==='saved')P.saved[id]=v;else if(col==='review')P.review[id]=v;saveP();refresh()},
+  async update(v){if(col==='lessons'&&v.learned)P.learned[id]=v.learnedAt||Date.now();saveP();refresh()},
+  async delete(){if(col==='saved')delete P.saved[id];else if(col==='review')delete P.review[id];saveP();refresh()}}}};
+(async()=>{
+  const timer=setTimeout(()=>status('Still loading. Check your connection.'),10000);
+  try{P=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  if(!P){P={learned:{},saved:{},review:{}};try{const r=await fetch('progress-seed.json',{cache:'no-cache'});if(r.ok)P={...P,...await r.json()}}catch(e){}saveP()}
+  try{const r=await fetch('lessons.json',{cache:'no-cache'});if(!r.ok)throw 0;base=(await r.json()).lessons||[]}
+  catch(e){clearTimeout(timer);status('Could not load lessons. Check your connection and reload.');return}
+  clearTimeout(timer);loaded=true;refresh();
+})();
+addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{P=JSON.parse(e.newValue);refresh()}catch(x){}}});
+}
+</script>
+
+</body></html>
