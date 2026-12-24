@@ -4151,6 +4151,358 @@
     "name": "University of Toledo News, 'Fewer toys lead to richer play experiences'",
     "url": "https://news.utoledo.edu/?p=47830"
    }
+  },
+  {
+   "id": "research-ai-2026-12-24-1",
+   "deck": "ai",
+   "date": "2026-12-24",
+   "createdAt": 1798112807902,
+   "title": "Fold subagents back into one loop",
+   "topic": "Multi-agent orchestration",
+   "summary": "An October 2026 Anthropic article argues that many agent systems now do better as one main loop that loads skills and tools when needed, rather than an orchestrator with many specialists. It explains when to keep a subagent and how to merge the rest safely.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "Every handoff between your orchestrator and a specialist adds delay and can lose context. One customer found a single loop ran about twice as fast as its multi-agent setup. Subagents still earn their place when work must run in parallel, when a fresh context you can throw away helps, or when one agent struggles to pick the right tool. Trouble with tool choice tends to start above about 30 to 50 tool definitions, so load tools on demand."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Write about 10 end-to-end test tasks from real store work, such as a late order with a refund request. Grade the final answer, and run each task more than once.",
+      "List which agents usually call each other or pass results in a chain. Pick the most tightly linked pair and fold one in: turn its prompt into a skill and its API calls into tools.",
+      "Run the tests again and compare speed, cost and each task's result. Keep the merge only if quality holds, then try the next pair."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Merging everything at once. If quality drops, you cannot tell which merge caused it. Fold in one agent at a time.",
+      "Leaving hard rules in a prompt after the merge. In the article's sample support agent, folding in one specialist sometimes skipped a shipping-date check. Put must-pass checks inside the tool itself."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your refund agent always calls your order lookup agent first, then waits. Your research agent scans 40 competitor pages in parallel. Which should you fold in first?",
+    "a": "The order lookup agent. It is tightly linked to refunds, so the handoff mostly adds delay. The research agent does parallel work in a context you can discard, which is a good reason to keep a subagent."
+   },
+   "source": {
+    "name": "Claude by Anthropic, Building agents: When to fold subagents into your main agent loop (October 2026)",
+    "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop"
+   }
+  },
+  {
+   "id": "research-ai-2026-12-24-2",
+   "deck": "ai",
+   "date": "2026-12-24",
+   "createdAt": 1798112806902,
+   "title": "Agent warnings are things to check, not rules",
+   "topic": "Advanced prompting for agents",
+   "summary": "Anthropic's prompting guide for Claude Opus 5.6 says the model can be overcautious in agent work. It may treat another agent's warning as a rule and stop with the job unfinished. The guide offers a system prompt addition that reduces unnecessary check-ins.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "In your setup, agents read each other's notes all day. One line like \"be careful with this listing\" can stall a whole chain. The suggested prompt tells the model to check warnings, finish the task, report minor side effects, and ask first when a step could cause serious harm. There is a tradeoff: in testing, the model also became less likely to follow some system prompt and tool instructions, and slightly more likely to disrupt another agent's work."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Search a week of logs for runs that ended in a question or an early stop. Mark each one as a needed stop or a needless one.",
+      "Copy the check-in prompt from the guide to the end of one Opus 5.6 agent's system prompt. Start new conversations for it, since editing the system prompt midway can return a 400 error.",
+      "Test it on 10 tasks, including at least 3 where the agent should stop, such as a large refund or a bulk delete. Keep the prompt only if it still stops on those."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Relying on the prompt for hard limits. Enforce approvals for spending, refunds and deletes in your application code as well.",
+      "Testing only the tasks you want finished. You also need cases where stopping is the right answer, or you will miss new risky behavior."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "After adding the prompt, your pricing agent stops less often. What must you check before using it on every agent?",
+    "a": "That it still stops when it should. Test high-stakes cases and look for ignored instructions or clashes with other agents, since the guide reports both as side effects. Keep hard limits in code."
+   },
+   "source": {
+    "name": "Claude Platform Docs, Prompting Claude Opus 5.6",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6"
+   }
+  },
+  {
+   "id": "research-ai-2026-12-24-3",
+   "deck": "ai",
+   "date": "2026-12-24",
+   "createdAt": 1798112805902,
+   "title": "Keep file bytes out of the model",
+   "topic": "Tool use and MCP",
+   "summary": "A Model Context Protocol working group is drafting an optional extension for moving files between clients and tools. The client uploads or downloads the file directly, and the model never handles its contents. It is still experimental, but the pattern is useful today.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "Your store agents likely move product images, CSV exports and PDFs. Passing those bytes through the model is wasteful and risky. In the draft, the client first calls the tool with only the file's details. The server checks permission and quota, then returns an upload address. The client uploads the file and repeats the call to run the tool. As of the November post there was no reference implementation, and the design may change."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Find one tool where an agent passes file contents as text or base64. Record how many tokens a typical call uses.",
+      "Change that tool to accept a file ID or a short-lived signed URL. Have your own code do the upload, and return only a short result such as the row count and any errors.",
+      "Add checks outside the model: a size limit, a list of allowed storage addresses, and a refusal to follow redirects. Then compare tokens and failures with the old version."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Building production tools on the draft extension now. Use the pattern with your own storage, and wait for the spec to settle.",
+      "Trusting a file because its checksum matches. That shows the file was not altered, not that it is safe. Treat downloaded files as untrusted input."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your listing agent needs to send a 5 MB product CSV to an import tool. What should the model see?",
+    "a": "Only a reference, such as a file ID, and a short result. Your code moves the file directly to storage after checking size and destination. This saves tokens and avoids the model altering or leaking the data."
+   },
+   "source": {
+    "name": "Model Context Protocol Blog, Exploring File Uploads and Downloads in MCP (November 2026)",
+    "url": "https://blog.modelcontextprotocol.io/posts/exploring-file-uploads-and-downloads-in-mcp/"
+   }
+  },
+  {
+   "id": "research-ideas-2026-12-24-1",
+   "deck": "ideas",
+   "date": "2026-12-24",
+   "createdAt": 1798112807902,
+   "title": "The free shipping minimum",
+   "topic": "Business and ecommerce",
+   "summary": "Free shipping on everything can win orders and still lose profit. Harvard Business School research found that free shipping above a minimum order was more profitable for one fashion retailer. Shoppers add items to reach the line, so the minimum shapes how much they buy.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "Zalora, a fashion retailer studied in the Philippines: across more than two million orders, shoppers spent 9.4% more when they had to reach a minimum. Total purchases fell 6.4%, but merchandise profits were higher than with free shipping for all.",
+      "A large European online retailer: in simulations, a free shipping promotion raised order volume 11% but cut profit about 0.7%. Shoppers took more chances on items they were unsure about and sent more back.",
+      "Amazon in the early 2000s: Wharton reported that when its free shipping minimum dropped from $49 to $25, items per order fell from 3.31 to 2.53. A lower bar meant smaller baskets."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Look up your typical order value and test a free shipping minimum a little above it. Judge the test on profit per visitor, not on order count.",
+      "Pick two or three healthy-margin add-ons that help a cart reach the minimum, and show them in the cart. The study warns that orders landing just over the line tend to be low margin.",
+      "Check what you give repeat buyers. In this study they cared less about shipping fees, so try a product discount for them instead of free shipping."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "You add a free shipping minimum. Orders drop 5%, but the average order grows. Did the test fail?",
+    "a": "Not necessarily. Fewer but larger orders is the pattern the study found, and it was more profitable there. Compare total profit after shipping and returns. It was one fashion retailer, so your own test matters most."
+   },
+   "source": {
+    "name": "Harvard Business School Working Knowledge, How to Use Free Shipping as a Competitive Weapon",
+    "url": "https://www.library.hbs.edu/working-knowledge/how-to-use-free-shipping-as-a-competitive-weapon"
+   }
+  },
+  {
+   "id": "research-ideas-2026-12-24-2",
+   "deck": "ideas",
+   "date": "2026-12-24",
+   "createdAt": 1798112806902,
+   "title": "Projection bias",
+   "topic": "Psychology and decision making",
+   "summary": "We know our tastes and moods will change, but we underestimate by how much. So we make choices for our future self based on how we feel right now. Economists call this projection bias.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "Catalog shopping: a study of cold-weather orders in the American Economic Review found that people were overly swayed by the weather on the day they ordered. A 30 degree F drop on that day raised the chance of a return by 3.95 percent.",
+      "Office snacks: people picked a snack for a future time when they expected to be full. Of those hungry while choosing, 42% picked the unhealthy one, versus 26% of those who were already full.",
+      "Coffee mugs: people who were given a mug wanted $6.37 on average to sell it. They guessed buyers would pay $3.93. Buyers actually offered $1.85. Owners could not imagine how it felt not to own it."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Write down your state (tired, excited, stressed, hungry) before any big decision. If it is strong, decide again tomorrow in a different state.",
+      "Hold off on yearly plans and big stock orders made during a holiday sales high. Check them against last year's January and February numbers first.",
+      "Before pricing something you made, ask three people who do not own it what they would pay. Your own guess is likely to be too high."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Sales are booming this week and you want to order six months of stock. How could projection bias mislead you?",
+    "a": "You may be treating today's excitement and demand as if they will last. You know January will be slower, but you will probably underestimate how much. Use past monthly sales, not today's feeling, to set the order."
+   },
+   "source": {
+    "name": "Loewenstein, O'Donoghue and Rabin, Projection Bias in Predicting Future Utility (Carnegie Mellon)",
+    "url": "https://www.cmu.edu/dietrich/sds/docs/loewenstein/projectionbias.pdf"
+   }
+  },
+  {
+   "id": "research-ideas-2026-12-24-3",
+   "deck": "ideas",
+   "date": "2026-12-24",
+   "createdAt": 1798112805902,
+   "title": "The free dividend fallacy",
+   "topic": "Money and investing",
+   "summary": "Many investors treat dividends as a bonus on top of their stock. But when a company pays a $1 dividend, its share price drops by about $1 on average. Before taxes and trading costs, a dividend is much like selling a small piece of your shares.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "Everyday investors: Samuel Hartzmark and David Solomon found that people hold dividend-paying stocks longer, regardless of performance, as if the payout were separate from the price.",
+      "Professional funds: large mutual funds and institutions also rarely put dividends back into the company that paid them. They tend to use the cash to buy other stocks.",
+      "Low interest rate periods: income seekers crowd into dividend stocks and push prices up. The researchers estimate returns on those stocks were 2 to 4 percent a year lower than otherwise expected when demand was high."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Look up the total return (price change plus dividends) of one fund you own, instead of the price chart or the yield alone.",
+      "Check what happens to your dividends now: reinvested, or sitting in cash? Make it a choice, not a default you forgot about.",
+      "Before buying anything for its yield, compare its total return, fees and taxes with a broad index fund over the same period."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Stock A rose 2% and paid a 4% dividend. Stock B rose 6% and paid nothing. Ignoring taxes and costs, which did better?",
+    "a": "They did about the same: roughly 6% total return each. Stock A may feel better because cash arrived, but that is the fallacy. Taxes can change the comparison. This is general education, not personal financial advice."
+   },
+   "source": {
+    "name": "Chicago Booth Review, Dividends Are Not Free Money (Though Lots of Investors Seem to Think They Are)",
+    "url": "https://www.chicagobooth.edu/review/dividends-are-not-free-money-though-lots-investors-seem-think-they-are"
+   }
+  },
+  {
+   "id": "research-parenting-2026-12-24-1",
+   "deck": "parenting",
+   "date": "2026-12-24",
+   "createdAt": 1798112807902,
+   "title": "Spot the pattern, plan around it",
+   "topic": "Tantrums",
+   "summary": "Zero to Three suggests treating a tantrum as a message and looking for patterns in when it happens. Once you know her triggers, small changes can make tantrums less frequent and less intense. This is handy in a busy holiday week.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "At 3, she does not yet have all the words she needs, and she is not in charge of much of her day. Noise, bright lights, crowds or a tempting candy aisle can be more than she can handle. She may not be able to tell you that, but her behavior can. Changing the setting is often easier than asking her for self-control she is still building."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"It's loud in here. Let's find a quiet spot together.\"",
+      "\"You really wanted that candy. We're not buying it today. I'm right here.\"",
+      "\"We're going to Grandma's. Which book should come with us?\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "First, take three minutes to think back over her last three tantrums: where, what time, and what came just before? Circle anything that repeats. Then pack a small calm bag with her: one favorite book, one soft toy and one quiet thing to do. Let her choose what goes in, and keep it by the door for outings."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of squeezing in one more errand when she is fading, go at a calmer time of day.",
+      "Instead of asking \"Why are you acting like this?\", ask yourself what the moment might be telling you.",
+      "Instead of dropping the limit to stop the crying, keep it and stay warm. She can be upset and you can still say no."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "She has melted down at the last three big family gatherings, always after about an hour. What could you try next time?",
+    "a": "Plan around the pattern. Take her to a quiet room with a book before the hour is up, or plan a shorter visit. Changing the setting early is easier for her than calming down once she is overwhelmed."
+   },
+   "source": {
+    "name": "Zero to Three, Toddlers and Tantrums",
+    "url": "https://www.zerotothree.org/resource/toddlers-and-tantrums/"
+   }
+  },
+  {
+   "id": "research-parenting-2026-12-24-2",
+   "deck": "parenting",
+   "date": "2026-12-24",
+   "createdAt": 1798112806902,
+   "title": "Build a food bridge",
+   "topic": "Healthy eating",
+   "summary": "A food bridge starts with something she already likes and moves to a new food with a similar color, flavor or texture. The American Academy of Pediatrics gives this example: from pumpkin pie to mashed sweet potato, then to mashed carrots.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "Picky eating is usually a normal stage for toddlers, and it can take 10 or more tastes before she accepts a food. Young children often dislike bitter and sour flavors at first and prefer sweet and salty ones. A bridge makes the new food feel partly familiar. Pairing works in a similar way, such as broccoli with a little grated cheese."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"This is orange and soft, like the sweet potato you like.\"",
+      "\"You can dip it, smell it or just look at it.\"",
+      "\"You don't have to eat it. It's here if you want to try.\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Play Food Cousins. Put one food she likes on a plate next to a tiny piece of a food that looks or feels similar, such as banana and soft ripe pear. Ask her how they are the same: color, shape, squishy or crunchy? Add a dip like yogurt. Take a bite yourself. Tasting is up to her. Cut everything small enough to be safe from choking."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of jumping from noodles to salad, change one thing at a time, like a new noodle shape and then a mild sauce.",
+      "Instead of cooking a separate meal when she refuses, serve one family meal with at least one food she likes.",
+      "Instead of offering dessert as payment for a bite, stay relaxed and offer the food again in a week or two."
+     ]
+    },
+    {
+     "label": "When to check with her pediatrician",
+     "text": "Ask her pediatrician if you are worried about her diet, if her list of foods keeps shrinking, if she seems to be losing weight, or if she often gags, chokes or has pain when eating. They can check that she is getting what she needs to grow."
+    }
+   ],
+   "quiz": {
+    "q": "She loves mashed sweet potato but refuses cooked carrot sticks. What would be a good bridge?",
+    "a": "Try mashed carrots first. They share the color, soft texture and mild sweetness of a food she already likes. Once she accepts those, move toward soft carrot pieces, one small change at a time."
+   },
+   "source": {
+    "name": "HealthyChildren.org (American Academy of Pediatrics), Picky Eaters",
+    "url": "https://healthychildren.org/English/ages-stages/toddler/nutrition/Pages/Picky-Eaters.aspx"
+   }
+  },
+  {
+   "id": "research-parenting-2026-12-24-3",
+   "deck": "parenting",
+   "date": "2026-12-24",
+   "createdAt": 1798112805902,
+   "title": "Let her feel the joy of giving",
+   "topic": "Family finances and character",
+   "summary": "In a small study in PLOS ONE, toddlers just under age 2 looked happier when giving treats to a puppet than when getting treats themselves. They looked happiest when they gave away one of their own. Giving can be something she enjoys, not only a rule about sharing.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "The study had only 20 children, all younger than your daughter, and they were invited to give. So take it as a hopeful clue, not proof. At 3, giving is easiest to understand when it is concrete: she picks the thing, hands it over and sees a face light up. It is also a gentle first money lesson, because what we have can be kept, used or given."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"Would you like to pick something to give to Grandpa?\"",
+      "\"Look at his face! How do you think he feels?\"",
+      "\"You gave him one of your own stickers. How did that feel?\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Run a tiny gift shop. Gather paper, crayons, stickers and a small bag or box. Ask who she wants to make happy. Let her make a drawing or choose a few of her own stickers, then wrap it with lots of tape. If the person is home, let her hand it over herself. If not, make a video call or save it for the next visit."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of forcing her to give up a favorite toy, invite her to choose something she is ready to give.",
+      "Instead of paying her with a treat for giving, point out how the other person feels.",
+      "Instead of calling her selfish when she says no, say \"Maybe another time\" and let her see you give something."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "You want her to enjoy giving. Which is closer to the study: you hand over a gift with her name on it, or she chooses one of her own stickers to give?",
+    "a": "Her own sticker. Toddlers in the study looked happiest giving away a treat that belonged to them, and they did the giving themselves. Choosing it and handing it over makes the act hers."
+   },
+   "source": {
+    "name": "Aknin, Hamlin and Dunn, Giving Leads to Happiness in Young Children, PLOS ONE (2012)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3375233"
+   }
   }
  ]
 }
