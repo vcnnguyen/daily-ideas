@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daily Book</title>
+<meta name="description" content="One nonfiction book a day, summarized as a small book you flip through.">
+<meta name="theme-color" content="#f2bf5e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Daily Book">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Young Serif";src:url(fonts/young-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Literata;font-weight:200 900;src:url(fonts/literata.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light dark;--cloth:#2e4480;--day:#f2bf5e;
+ --room:light-dark(var(--day),color-mix(in srgb,var(--day) 16%,#12141b));
+ --ink:light-dark(#1f2233,#ece7dc);--paper:light-dark(#fdfcf8,#262932);--pink:light-dark(#23263a,#e6e1d6);
+ --mute:light-dark(#5d6072,#aaa9b2);--rule:light-dark(#23263a2e,#e6e1d633);--mark:light-dark(var(--cloth),color-mix(in srgb,var(--cloth) 35%,#fff))}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--room);color:var(--ink);font:16px/1.5 Literata,Georgia,serif;overflow:hidden;transition:background .5s;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+#app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+header,footer{display:flex;align-items:center;gap:4px;padding:4px max(12px,3vw);z-index:5}
+header h1,header button{white-space:nowrap}header h1{font:400 20px/1 "Young Serif",Georgia,serif;margin:0 auto 0 0}
+header button,footer button,.close{min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;font-weight:600}
+@media(hover:hover){header button:hover,footer button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}}
+footer{justify-content:center;gap:10px}
+footer button:disabled{opacity:.3}
+#go{flex:0 1 380px;height:44px;margin:0;accent-color:var(--cloth);cursor:pointer}
+#where{min-width:92px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
+/* desk */
+#desk{position:relative;display:grid;place-items:center;overflow:visible}
+#stand{position:relative;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+#stand::before{content:"";position:absolute;z-index:-1;inset:3% 1% -2.2%;background:#0007;filter:blur(18px);border-radius:12px;opacity:.55}
+.wide.shut #stand::before{left:51%}.wide.end #stand::before{right:51%}
+.edge{position:absolute;top:.7%;bottom:.7%;width:0;transition:width .5s;background:repeating-linear-gradient(90deg,#fffdf6 0 1px,#cfc8b8 1px 2px)}
+.edge.r{left:100%;border-radius:0 3px 3px 0}.edge.l{right:100%;border-radius:3px 0 0 3px}
+@media(prefers-color-scheme:dark){.edge{filter:brightness(.55)}}
+/* pages: every size is a multiple of --u (1% of page width), so a page looks the same on every screen */
+.pg{overflow:hidden;background:var(--paper);color:var(--pink);font-size:calc(var(--u)*4.3);line-height:1.48;text-rendering:geometricPrecision;-webkit-text-size-adjust:none;text-size-adjust:none;user-select:none;-webkit-user-select:none}
+.in{position:absolute;inset:0;padding:calc(var(--u)*9) calc(var(--u)*9.5) calc(var(--u)*14)}
+.flow{height:100%;overflow:hidden}
+.pg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0000001f,#0000000a 4%,transparent 12%)}
+.pg.left::after{background:linear-gradient(270deg,#0000001f,#0000000a 4%,transparent 12%)}
+.folio{position:absolute;left:calc(var(--u)*9.5);right:calc(var(--u)*9.5);bottom:calc(var(--u)*5);display:flex;justify-content:space-between;gap:1em;font-size:calc(var(--u)*3.2);color:var(--mute)}
+.folio span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.left .folio{flex-direction:row-reverse}
+.pg h2,.pg h3{font-family:"Young Serif",Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
+.pg h2{font-size:calc(var(--u)*8);line-height:1.08;margin-bottom:calc(var(--u)*4)}
+.pg h3{font-size:calc(var(--u)*6.4);line-height:1.12;margin-bottom:calc(var(--u)*4.4);color:var(--mark)}
+.pg p{margin:0 0 calc(var(--u)*3.4);hyphens:auto;-webkit-hyphens:auto}
+.pg p b{font-weight:600}
+.pg .lead{display:block;font-weight:600;line-height:1.3;margin-bottom:.15em}
+.pg small{font-size:calc(var(--u)*3.3);color:var(--mute)}
+.pic{height:calc(var(--u)*43);margin:0 0 calc(var(--u)*5);background:#fdfcf8}
+.pic img,.plate img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.try{background:var(--cloth);color:#fff;border-radius:calc(var(--u)*2);padding:calc(var(--u)*3.6) calc(var(--u)*4.2);line-height:1.4}
+.try b{display:block}
+.toc button{display:flex;width:100%;gap:.8em;align-items:baseline;text-align:left;padding:calc(var(--u)*2.7) 0;border-bottom:1px solid var(--rule);line-height:1.25}
+.toc button span:last-child{margin-left:auto;color:var(--mute);font-variant-numeric:tabular-nums}
+.pg a{color:var(--mark);text-underline-offset:.15em;overflow-wrap:anywhere}
+/* cloth cover, shared by the book and the shelf */
+.cloth{background:repeating-linear-gradient(0deg,#ffffff0d 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#0000000f 0 1px,transparent 1px 3px),var(--cloth);color:#fff}
+.cloth::after{background:linear-gradient(90deg,#0003,#ffffff24 2.5%,#0004 5.5%,transparent 9%)!important}
+.pg.back::after{transform:scaleX(-1)}
+.cov{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(var(--u)*11) calc(var(--u)*9) calc(var(--u)*9) calc(var(--u)*13)}
+.cov .t{font:400 calc(var(--u)*12.4)/1.02 "Young Serif",Georgia,serif;text-wrap:balance;letter-spacing:-.01em}
+.cov.long .t{font-size:calc(var(--u)*9.6)}
+.cov .by{margin-top:calc(var(--u)*4);font-size:calc(var(--u)*4.8);line-height:1.3}
+.plate{flex:1;margin-top:calc(var(--u)*7);background:#fdfcf8;padding:calc(var(--u)*1.6);border-radius:2px;box-shadow:inset 0 0 0 1px #0003;overflow:hidden}
+.back .cov{justify-content:center;padding-inline:calc(var(--u)*12)}
+.back .t{font-size:calc(var(--u)*9)}
+.back button{margin-top:calc(var(--u)*7);align-self:start;background:#fff;color:#1f2233;font-weight:600;border-radius:10px;padding:calc(var(--u)*3) calc(var(--u)*5)}
+#gauge{position:fixed;visibility:hidden;left:-420px;top:0;--u:4px;width:400px;height:608px}
+#gauge .pg{position:absolute;inset:0}
+#msg{position:absolute;max-width:32ch;text-align:center}
+/* shelf */
+#shelf{position:fixed;inset:0;z-index:20;background:var(--room);overflow:auto;padding:max(12px,env(safe-area-inset-top,0px)) max(16px,5vw) 60px}
+#shelf>div{max-width:1100px;margin:auto}
+.shead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.shead h2{font:400 34px/1.1 "Young Serif",Georgia,serif;margin:0}
+#find{width:100%;max-width:420px;min-height:46px;margin-top:12px;border-radius:10px;border:1.5px solid var(--rule);background:var(--paper);color:var(--pink);padding:0 14px}
+#rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:30px 20px;margin-top:22px}
+#rows>button{text-align:left;display:block}
+.mini{position:relative;display:block;aspect-ratio:100/152;container-type:inline-size;border-radius:3px 6px 6px 3px;overflow:hidden;box-shadow:0 8px 16px #0004,4px 0 0 -1px #f4efe2;transition:transform .2s}
+.mini .cov{--u:1cqw}.mini::after{content:"";position:absolute;inset:0}
+@media(hover:hover){#rows>button:hover .mini{transform:translateY(-5px)}}
+#rows strong{display:block;margin-top:12px;line-height:1.25}#rows i{font-style:normal;font-size:14px;display:block}
+@media(max-width:560px){header{padding-block:0;gap:0}header button{padding:0 8px}#go{flex:1}footer{gap:2px;padding-inline:6px}footer button{padding:0 8px}#where{min-width:76px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="app">
+ <header><h1>Daily Book</h1><button id="snd" aria-pressed="false">Sound off</button><button id="toc">Contents</button><button id="open">Shelf</button></header>
+ <main id="desk"><p id="msg">Fetching today's book</p></main>
+ <footer><button id="prev" aria-label="Previous page">Back</button><input id="go" type="range" min="0" max="1" value="0" aria-label="Go to page"><span id="where" aria-live="polite"></span><button id="next" aria-label="Next page">Next</button></footer>
+</div>
+<section id="shelf" hidden aria-label="Shelf"><div><div class="shead"><h2>Your shelf</h2><button class="close" id="shut">Close</button></div><input id="find" type="search" placeholder="Find a title, author or topic" aria-label="Find a book" hidden><div id="rows"></div></div></section>
+<div id="gauge" aria-hidden="true"></div>
+<script src="page-flip.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),B=document.body,RATIO=1.52;
+const CLOTH={indigo:['#2e4480','#f2bf5e'],teal:['#17565f','#f3a98b'],plum:['#5c2f55','#f0b7c0'],brick:['#a13a2c','#a9cbdc'],forest:['#28553d','#f3cf7a'],slate:['#36424f','#e9a06f']};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let list=[],book=null,pages=[],flip=null,wide=false,cur=0,stand=null,starts={},busy=0;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('book:'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('book:'+k,JSON.stringify(v))}catch(e){}}};
+// All book text goes in through textContent, never as markup.
+const el=(tag,cls,...kids)=>{const n=document.createElement(tag);if(cls)n.className=cls;for(const k of kids)n.append(k);return n};
+const pic=(name,cls)=>{const i=el('img');i.src='../w/'+encodeURIComponent(name)+'.webp';i.alt='';i.draggable=false;return el('div',cls,i)};
+const day=(d,o={month:'long',day:'numeric'})=>{const[y,m,x]=d.split('-').map(Number);return new Date(y,m-1,x).toLocaleDateString('en-US',o)};
+const cover=b=>el('div','cov'+(b.title.length>24?' long':''),el('div','t',b.title),el('div','by',b.author),pic(b.art,'plate'));
+
+/* ---------- lay the text out into pages ---------- */
+function sheet(run){const flow=el('div','flow'),f=el('div','folio',el('span','',run||''),el('span','num'));return{n:el('div','pg',el('div','in',flow),f),flow}}
+function pour(blocks,run){ // fill pages, splitting a paragraph at a word when it runs over
+  const out=[];let s;const fresh=()=>{s=sheet(run);$('gauge').append(s.n);out.push(s.n)};fresh();
+  const over=()=>s.flow.scrollHeight>s.flow.clientHeight+1;
+  const q=[...blocks];
+  while(q.length){const b=q.shift();s.flow.append(b);if(!over())continue;
+    const t=b.lastChild;
+    if(b.tagName==='P'&&!b.classList.contains('try')&&t&&t.nodeType===3){
+      const w=t.data.split(' ');let lo=0,hi=w.length;
+      while(lo<hi){const m=(lo+hi+1)>>1;t.data=w.slice(0,m).join(' ');over()?hi=m-1:lo=m}
+      if(lo>7&&w.length-lo>3){t.data=w.slice(0,lo).join(' ');q.unshift(el('p','',w.slice(lo).join(' ')));fresh();continue}
+      t.data=w.join(' ')}
+    if(s.flow.children.length>1){b.remove();fresh();q.unshift(b)}}
+  for(const n of out)n.remove();return out}
+const para=(lead,text,note)=>{const p=el('p');if(lead)p.append(el('span','lead',lead));if(note)p.append(el('small','',note+' '));p.append(document.createTextNode(text));return p};
+const tryIt=t=>el('p','try',el('b','','Try it today'),t);
+function build(b){
+  const P=[],add=a=>{P.push(...a)};starts={};
+  const c=el('div','pg cloth',cover(b));c.dataset.density='hard';P.push(c);
+  add(pour([el('h2','',b.title),para('',b.author+', '+b.year),el('h3','','In short'),...b.inShort.map(t=>para('',t))],day(b.date,{weekday:'long',month:'long',day:'numeric'})));
+  const toc=el('div','toc');starts.toc=P.length;
+  add(pour([el('h2','','The ideas'),toc],b.title));
+  b.ideas.forEach((x,i)=>{starts[i]=P.length;
+    add(pour([pic(x.art,'pic'),el('h2','',x.title),...x.idea.map(t=>para('',t))],b.title));
+    add(pour([el('h3','','What it looks like'),...x.examples.map(e=>para(e.title,e.text))],x.title));
+    add(pour([el('h3','','Use it in your life'),...x.use.map(u=>para(u.where,u.text)),tryIt(x.tryToday)],x.title))});
+  starts.end=P.length;
+  add(pour([el('h2','','Before you close it'),para('','Answer these from memory. If one is blank, flip back.'),...b.recall.map((r,i)=>para('',(i+1)+'. '+r))],b.title));
+  const src=el('p','',el('span','lead','Where this summary comes from'));
+  b.sources.forEach((s,i)=>{const a=el('a','',s.name);a.href=/^https:\/\//.test(s.url)?s.url:'#';a.target='_blank';a.rel='noopener';src.append(a,i<b.sources.length-1?', ':'.')});
+  add(pour([el('h3','','A fair warning'),...b.caution.map(t=>para('',t)),src],b.title));
+  // contents, now that page numbers are known
+  const rows=[...b.ideas.map((x,i)=>[x.title,starts[i]]),['Before you close it',starts.end]];
+  rows.forEach(([t,p])=>{const r=el('button','',el('span','',t),el('span','',String(p)));r.dataset.to=p;toc.append(r)});
+  const done=el('button','','Back to the shelf');done.dataset.shelf=1;
+  const back=el('div','pg cloth back',el('div','cov',el('div','t','The end'),el('div','by','A new book arrives tomorrow morning.'),done));back.dataset.density='hard';
+  P.forEach((n,i)=>{const f=n.querySelector('.num');if(f)f.textContent=i});
+  return{P,back}}
+
+/* ---------- the book on the desk ---------- */
+function size(){const r=$('desk').getBoundingClientRect(),h=r.height-18,w=r.width-24;
+  wide=w>=640&&w/h>1.02;const pw=Math.floor(Math.min(wide?w/2-10:w-6,h/RATIO,560));return{pw,ph:Math.floor(pw*RATIO)}}
+function mount(at){
+  if(flip){try{flip.destroy()}catch(e){}flip=null}
+  stand?.remove();$('msg').hidden=true;
+  const{pw,ph}=size(),{P,back}=built;
+  pages=[...P];if(wide&&pages.length%2===0){const s=sheet(book.title);s.n.replaceChildren(pic(book.art+'-1','fill'));s.n.firstChild.style.cssText='position:absolute;inset:0;margin:0';s.n.firstChild.firstChild.style.cssText='width:100%;height:100%;object-fit:cover';pages.push(s.n)}
+  pages.push(back);
+  pages.forEach((n,i)=>{n.removeAttribute('style');n.classList.toggle('left',wide&&i%2===1&&n!==back)});
+  const root=el('div');stand=el('div','',el('div','edge l'),el('div','edge r'),root);stand.id='stand';
+  stand.style.cssText=`width:${wide?pw*2:pw}px;height:${ph}px;--u:${pw/100}px`;
+  $('desk').append(stand);root.append(...pages);
+  at=Math.max(0,Math.min(at,pages.length-1));
+  flip=new St.PageFlip(root,{width:pw,height:ph,size:'fixed',showCover:true,usePortrait:true,startPage:at,flippingTime:calm?1:850,maxShadowOpacity:.45,mobileScrollSupport:false,swipeDistance:20,showPageCorners:!calm});
+  flip.on('flip',e=>{cur=e.data;settle();rustle()});
+  flip.loadFromHTML(pages);cur=at;
+  $('go').max=pages.length-1;B.classList.toggle('wide',wide);settle()}
+function settle(){
+  const last=pages.length-1,shut=cur===0,end=cur>=last,pw=stand.offsetWidth/(wide?2:1);
+  B.classList.toggle('shut',shut);B.classList.toggle('end',end);
+  stand.style.transform=wide&&shut?`translateX(${-pw/2}px)`:wide&&end?`translateX(${pw/2}px)`:'';
+  const f=cur/last,m=wide?10:5;
+  stand.children[0].style.width=wide&&!shut?2+f*m+'px':0;stand.children[1].style.width=end?0:2+(1-f)*m+'px';
+  $('go').value=cur;$('prev').disabled=shut;$('next').disabled=end;
+  $('where').textContent=shut?'Cover':end?'The end':wide?`${cur} and ${cur+1}`:`Page ${cur}`;
+  $('next').textContent=shut?'Open':'Next';
+  const p=store.get('at',{});p[book.id]={page:cur,of:last,done:p[book.id]?.done||cur>=starts.end};store.set('at',p)}
+// slide the book to the middle while its cover is still moving
+const slide=to=>{if(wide)stand.style.transform=to<=0?`translateX(${-stand.offsetWidth/4}px)`:to>=pages.length-1?`translateX(${stand.offsetWidth/4}px)`:''};
+const turn=d=>{if(!flip||flip.getState()==='flipping')return;slide(d>0?(cur?cur+2:1):cur-1-(cur===1));calm?(d>0?flip.turnToNextPage():flip.turnToPrevPage()):(d>0?flip.flipNext('bottom'):flip.flipPrev('bottom'))};
+const jump=n=>{n=Math.max(0,Math.min(n,pages.length-1));if(!flip||n===cur||(wide&&cur&&n===cur+1&&n<pages.length-1))return;slide(n);calm?flip.turnToPage(n):flip.flip(n,'bottom')};
+
+/* a soft paper rustle, made from noise */
+let ac=null,sound=store.get('sound',false);
+const label=()=>{$('snd').textContent=sound?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',sound)};
+function rustle(){if(!sound)return;try{ac??=new AudioContext();const n=ac.sampleRate*.28|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<n;i++){const t=i/n;d[i]=(Math.random()*2-1)*Math.sin(Math.PI*t)**2*(.55+.45*Math.sin(t*46))}
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=3200;f.Q.value=.6;g.gain.value=.16;s.connect(f).connect(g).connect(ac.destination);s.start()}catch(e){}}
+
+/* ---------- shelf ---------- */
+function shelf(){const q=$('find').value.trim().toLowerCase(),at=store.get('at',{});$('find').hidden=list.length<7;
+  $('rows').replaceChildren(...list.filter(b=>!q||[b.title,b.author,b.topic].join(' ').toLowerCase().includes(q)).map((b,i)=>{
+    const m=el('span','mini cloth',cover(b));m.style.setProperty('--cloth',(CLOTH[b.cloth]||CLOTH.indigo)[0]);
+    const p=at[b.id],r=el('button','',m,el('strong','',b.title),el('i','',b.topic),el('i','',day(b.date)+(p?.done?', finished':p?.page?`, on page ${p.page}`:', not opened yet')));
+    r.onclick=()=>{hide();open(b.id)};return r}));
+  if(!$('rows').children.length)$('rows').append(el('p','','No book matches that.'))}
+const show=()=>{shelf();$('shelf').hidden=false;$('shut').focus()},hide=()=>{$('shelf').hidden=true};
+
+/* ---------- open a book ---------- */
+let built=null;
+async function open(id){
+  const mine=++busy;
+  try{const r=await fetch('data/'+encodeURIComponent(id)+'.json',{cache:'no-cache'});if(!r.ok)throw 0;const b=await r.json();if(mine!==busy)return;
+    book=b;const[c,d]=CLOTH[b.cloth]||CLOTH.indigo;document.documentElement.style.setProperty('--cloth',c);document.documentElement.style.setProperty('--day',d);
+    document.querySelector('meta[name=theme-color]').content=d;document.title=b.title+', Daily Book';
+    built=build(b);const p=store.get('at',{})[b.id];mount(p&&p.page<built.P.length?p.page:0);
+  }catch(e){if(mine===busy){$('msg').hidden=false;$('msg').textContent='This book would not open. Check your connection and reload the page.';console.error(e)}}}
+
+$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);$('go').onchange=e=>jump(+e.target.value);
+$('go').oninput=e=>{const v=+e.target.value;$('where').textContent=v?'Page '+v:'Cover'};
+$('toc').onclick=()=>jump(starts.toc);$('open').onclick=show;$('shut').onclick=()=>{hide();$('open').focus()};$('find').oninput=shelf;
+$('snd').onclick=()=>{sound=!sound;store.set('sound',sound);label();rustle()};label();
+$('desk').addEventListener('click',e=>{const t=e.target.closest('button');if(t?.dataset.to)jump(+t.dataset.to);if(t?.dataset.shelf)show()});
+addEventListener('keydown',e=>{if(!$('shelf').hidden){if(e.key==='Escape')hide();return}if(e.target.id==='go')return;if(e.key==='ArrowRight'||e.key==='PageDown')turn(1);if(e.key==='ArrowLeft'||e.key==='PageUp')turn(-1)});
+let tm,was='';const dims=()=>{const s=size();return s.pw+'x'+s.ph};
+addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(built&&dims()!==was){was=dims();mount(cur>=pages.length-1?built.P.length+1:cur)}},180)});
+
+(async()=>{try{
+  const r=await fetch('data/index.json',{cache:'no-cache'});list=(await r.json()).books.sort((a,b)=>a.date<b.date?1:-1);
+  await Promise.race([Promise.all(['400 16px Literata','600 16px Literata','400 16px "Young Serif"'].map(f=>document.fonts.load(f))),new Promise(s=>setTimeout(s,3000))]);
+  await open(list[0].id);was=dims();
+}catch(e){$('msg').textContent='The shelf would not load. Check your connection and reload the page.';console.error(e)}})();
+}
+</script></body></html>

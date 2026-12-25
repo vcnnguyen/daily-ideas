@@ -1,0 +1,13 @@
+{
+ "books": [
+  {
+   "id": "2026-12-25",
+   "date": "2026-12-25",
+   "title": "Four Thousand Weeks",
+   "author": "Oliver Burkeman",
+   "topic": "Time and attention",
+   "cloth": "indigo",
+   "art": "hourglass"
+  }
+ ]
+}
