@@ -7,8 +7,9 @@ books/data/<id>.json (id is <date>-1, -2 or -3) and rebuilds books/data/index.js
 """
 import json, re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DATA, ART = ROOT / "books/data", ROOT / "w"
-CLOTH = {"indigo", "teal", "plum", "brick", "forest", "slate"}
+DATA = ROOT / "books/data"
+MOTIFS = set(re.findall(r"^  (\w+): \(\) =>", (ROOT / "books/art.js").read_text(), re.M))
+CLOTH = {"blue", "red", "yellow", "cream", "green", "pink"}
 errs = []
 def need(ok, msg):
     if not ok: errs.append(msg)
@@ -27,8 +28,8 @@ def add(name):
     need(b["cloth"] in CLOTH, f"cloth must be one of {sorted(CLOTH)}")
     need(5 <= len(b["ideas"]) <= 8, "need 5 to 8 ideas")
     arts = [b["art"]] + [i.get("art", "") for i in b["ideas"]]
-    for a in arts: need((ART / f"{a}.webp").exists(), f"no painting w/{a}.webp")
-    need(len(set(arts[1:])) == len(arts[1:]), "each idea needs its own painting")
+    for a in arts: need(a in MOTIFS, f"no motif called {a!r}; choose from {sorted(MOTIFS)}")
+    need(len(set(arts[1:])) == len(arts[1:]), "each idea needs its own motif")
     cap(b["inShort"], 105, "inShort"); cap(b["caution"], 80, "caution")
     need(len(b["recall"]) == 3, "need 3 recall questions"); cap(b["recall"], 75, "recall")
     for n, i in enumerate(b["ideas"], 1):

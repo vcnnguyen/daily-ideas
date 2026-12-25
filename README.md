@@ -15,5 +15,5 @@ A separate app at `/daily-ideas/books/`: three nonfiction books a day, read by f
 - `books/index.html` is the whole app. `books/page-flip.js` is the page-turn library (MIT), with small changes noted at the top.
 - `books/data/<date>-<n>.json` holds one book. `books/data/index.json` is the shelf and is rebuilt by the script.
 - Add books with `python3 tools/add_book.py book1.json book2.json book3.json`, then commit and push. It checks fields and word limits so each part fits its page.
-- Covers and chapter pictures reuse the paintings in `w/`.
+- Covers and chapter pictures are Bauhaus motifs drawn in code by `books/art.js`. Each book names its motifs, and the pattern around them comes from its id.
 - Reading place and sound setting live in each browser's local storage.

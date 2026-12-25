@@ -6,7 +6,7 @@
    "title": "Four Thousand Weeks",
    "author": "Oliver Burkeman",
    "topic": "Time and attention",
-   "cloth": "indigo",
+   "cloth": "blue",
    "art": "hourglass"
   },
   {
@@ -15,8 +15,8 @@
    "title": "The Psychology of Money",
    "author": "Morgan Housel",
    "topic": "Money and investing",
-   "cloth": "forest",
-   "art": "piggy"
+   "cloth": "yellow",
+   "art": "coin"
   },
   {
    "id": "2026-12-25-3",
@@ -24,8 +24,8 @@
    "title": "Tiny Habits",
    "author": "BJ Fogg",
    "topic": "Health and habits",
-   "cloth": "brick",
-   "art": "peapod"
+   "cloth": "red",
+   "art": "seed"
   }
  ]
 }

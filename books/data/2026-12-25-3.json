@@ -5,8 +5,8 @@
  "author": "BJ Fogg",
  "year": 2019,
  "topic": "Health and habits",
- "cloth": "brick",
- "art": "peapod",
+ "cloth": "red",
+ "art": "seed",
  "inShort": [
   "Most people try to change by pushing harder, and blame themselves when the push runs out. BJ Fogg, who runs the Behavior Design Lab at Stanford, says the fault is in the method and not in you.",
   "His recipe has three parts. Shrink the new habit until it is almost too easy. Attach it to something you already do every day. Then celebrate right away, because feeling good is what teaches your brain to do it again. Small wins grow by themselves, and they change how you see yourself."
@@ -14,7 +14,7 @@
  "ideas": [
   {
    "title": "Three things at once",
-   "art": "signpost-1",
+   "art": "three",
    "idea": [
     "Fogg says any behavior happens when three things meet in the same moment: you want to do it, you are able to do it, and something prompts you. If one is missing, it does not happen.",
     "This turns a failed habit into a puzzle you can solve. Do not begin by asking what is wrong with you. Ask whether there was a prompt. Then ask whether it was easy enough. Wanting it more is the last thing to work on, not the first."
@@ -43,7 +43,7 @@
   },
   {
    "title": "Make it tiny",
-   "art": "peapod-1",
+   "art": "ladder",
    "idea": [
     "Motivation comes in waves. It is high in the first days of January and low on a wet Tuesday when you are tired. A habit that needs high motivation will fall over as soon as the wave goes out.",
     "So shrink the habit until you could do it on your worst day. One push-up. One paragraph. You may always do more, and that counts as extra credit. But the tiny version is the whole habit, and doing it is a full success."
@@ -72,7 +72,7 @@
   },
   {
    "title": "Hook it to your day",
-   "art": "clothesline",
+   "art": "chain",
    "idea": [
     "Willpower and memory are weak prompts. Alarms and sticky notes work for a while, then we stop seeing them. The strongest prompt is something you already do without thinking.",
     "Fogg calls it an anchor. The recipe reads: after I do this, I will do that. After I start the coffee, I will write down my main task. Choose an anchor that happens as often as you want the new habit, and in the same place."
@@ -130,7 +130,7 @@
   },
   {
    "title": "Untangle bad habits",
-   "art": "spools",
+   "art": "knot",
    "idea": [
     "People talk about breaking a bad habit, as if one hard snap would do it. Fogg prefers the word untangle. A bad habit is a knot of many smaller ones, and you loosen the easiest loop first.",
     "Use the same three pieces, turned around. Remove the prompt, make the action harder, or make it less tempting. Start with the prompt, since it is usually the simplest to change. If the trigger never comes, you do not need any willpower."
@@ -188,7 +188,7 @@
   },
   {
    "title": "Drop the self-blame",
-   "art": "sofa",
+   "art": "chair",
    "idea": [
     "Many people can list ten things they did wrong today and struggle to name two they did right. Fogg sees this everywhere, and he thinks it gets in the way. People change best by feeling good, not by feeling bad.",
     "When a habit fails, treat it like a recipe that needs adjusting. You would not call yourself a failure because the soup needed salt. Change the anchor, make it smaller, and try again tomorrow. A miss is information about the design."

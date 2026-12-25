@@ -5,7 +5,7 @@
  "author": "Oliver Burkeman",
  "year": 2021,
  "topic": "Time and attention",
- "cloth": "indigo",
+ "cloth": "blue",
  "art": "hourglass",
  "inShort": [
   "If you live to 80, you get about 4,000 weeks. Oliver Burkeman, a journalist who spent years testing productivity tricks, says no system will ever let you do everything. The list always grows faster than you can clear it.",
@@ -43,7 +43,7 @@
   },
   {
    "title": "Pay yourself first",
-   "art": "jars-2",
+   "art": "jars",
    "idea": [
     "Money you plan to save from whatever is left at the end of the month tends to vanish. Time works the same way. If the important thing has to wait until everything else is done, it never happens, because everything else is never done.",
     "Take time for it first, even a small amount, and let the other tasks fight over what remains. Some of them will lose. That is the price, and it is worth paying."
@@ -130,7 +130,7 @@
   },
   {
    "title": "Distraction starts inside",
-   "art": "hummingbird",
+   "art": "bird",
    "idea": [
     "Apps are built to grab you, but part of you wants to be grabbed. Work that matters is uncomfortable. It shows you your limits, it might fail, and you cannot control how it turns out. Your phone offers a quick way out of that feeling.",
     "So blocking apps only helps so much. The deeper skill is to expect the discomfort, notice it when it comes, and carry on beside it. It does not have to go away before you can work."
@@ -159,7 +159,7 @@
   },
   {
    "title": "Stay on the bus",
-   "art": "steppingstones",
+   "art": "steps",
    "idea": [
     "We are so used to rushing that anything slow feels wrong. But reading, raising a child or getting good at a craft each take the time they take. Pushing harder only makes you miss what is happening.",
     "Patience sounds passive, yet Burkeman calls it a kind of power. If you can stand not knowing the answer for a little longer than most people, you see things and reach places that they never do."
@@ -188,7 +188,7 @@
   },
   {
    "title": "Plans are only thoughts",
-   "art": "paperplane",
+   "art": "plane",
    "idea": [
     "A plan can feel like a rope thrown around the future to hold it still. It is really just a thought you are having now, about what you would like to do later. The future has not agreed to anything.",
     "Plans are still useful, because they help you choose your next step. The worry starts when you ask a plan to promise how things will go. Hold it loosely, and a changed day becomes a new situation instead of a failure."
