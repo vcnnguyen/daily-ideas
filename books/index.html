@@ -27,7 +27,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;bo
 #app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 header,footer{display:flex;align-items:center;gap:4px;padding:4px max(12px,3vw);z-index:5}
 header h1,header button{white-space:nowrap}header h1{font:400 20px/1 "Young Serif",Georgia,serif;margin:0 auto 0 0}
-header button,footer button,.close{min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;font-weight:600}
+header button,footer button{min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;font-weight:600}
 @media(hover:hover){header button:hover,footer button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}}
 footer{justify-content:center;gap:10px}
 footer button:disabled{opacity:.3}
@@ -82,8 +82,7 @@ footer button:disabled{opacity:.3}
 /* shelf */
 #shelf{position:fixed;inset:0;z-index:20;background:var(--room);overflow:auto;padding:max(12px,env(safe-area-inset-top,0px)) max(16px,5vw) 60px}
 #shelf>div{max-width:1100px;margin:auto}
-.shead{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.shead h2{font:400 34px/1.1 "Young Serif",Georgia,serif;margin:0}
+#shelf h2{font:400 clamp(34px,7vw,48px)/1.1 "Young Serif",Georgia,serif;margin:10px 0 0}
 #find{width:100%;max-width:420px;min-height:46px;margin-top:12px;border-radius:10px;border:1.5px solid var(--rule);background:var(--paper);color:var(--pink);padding:0 14px}
 #rows h3{font:400 21px/1.2 "Young Serif",Georgia,serif;margin:30px 0 14px}
 .row{display:grid;grid-template-columns:repeat(3,minmax(0,230px));gap:clamp(12px,3vw,36px)}
@@ -98,10 +97,10 @@ footer button:disabled{opacity:.3}
 </style></head><body>
 <div id="app">
  <header><h1>Daily Book</h1><button id="snd" aria-pressed="false">Sound off</button><button id="toc">Contents</button><button id="open">Shelf</button></header>
- <main id="desk"><p id="msg">Fetching today's book</p></main>
+ <main id="desk"><p id="msg">Opening the book</p></main>
  <footer><button id="prev" aria-label="Previous page">Back</button><input id="go" type="range" min="0" max="1" value="0" aria-label="Go to page"><span id="where" aria-live="polite"></span><button id="next" aria-label="Next page">Next</button></footer>
 </div>
-<section id="shelf" hidden aria-label="Shelf"><div><div class="shead"><h2>Your shelf</h2><button class="close" id="shut">Close</button></div><input id="find" type="search" placeholder="Find a title, author or topic" aria-label="Find a book" hidden><div id="rows"></div></div></section>
+<section id="shelf" aria-label="Shelf"><div><h2>Daily Book</h2><input id="find" type="search" placeholder="Find a title, author or topic" aria-label="Find a book" hidden><div id="rows"><p>Fetching your books</p></div></div></section>
 <div id="gauge" aria-hidden="true"></div>
 <script src="page-flip.js"></script>
 <script>
@@ -205,34 +204,38 @@ function shelf(){const q=$('find').value.trim().toLowerCase(),at=store.get('at',
   $('rows').replaceChildren(...days.map(d=>el('section','',el('h3','',d===list[0].date?'Latest, '+day(d):day(d,{weekday:'long',month:'long',day:'numeric'})),el('div','row',...hit.filter(b=>b.date===d).map(b=>{
     const m=el('span','mini cloth',cover(b));m.style.setProperty('--cloth',(CLOTH[b.cloth]||CLOTH.indigo)[0]);
     const p=at[b.id],r=el('button','',m,el('strong','',b.title),el('i','',b.topic),el('i','',p?.done?'Finished':p?.page?`On page ${p.page}`:'Not opened yet'));
-    r.onclick=()=>{hide();open(b.id)};return r})))));
+    r.onclick=()=>go(b.id);return r})))));
   if(!$('rows').children.length)$('rows').append(el('p','','No book matches that.'))}
-const show=()=>{shelf();$('shelf').hidden=false;$('shut').focus()},hide=()=>{$('shelf').hidden=true};
+// The shelf is home. An open book is the page's #hash, so the phone's back button returns to the shelf.
+const go=id=>{location.hash=id};
+function route(){const id=location.hash.slice(1);
+  if(list.some(b=>b.id===id)){$('shelf').hidden=true;$('app').inert=false;if(book?.id!==id||!flip)open(id);else document.title=book.title+', Daily Book'}
+  else{busy++;if(!flip||!stand?.isConnected)book=null;shelf();$('shelf').hidden=false;$('app').inert=true;document.title='Daily Book'}}
+addEventListener('hashchange',route);
 
 /* ---------- open a book ---------- */
 let built=null;
 async function open(id){
-  const mine=++busy;
+  const mine=++busy;stand?.remove();$('msg').hidden=false;$('msg').textContent='Opening the book';
   try{const r=await fetch('data/'+encodeURIComponent(id)+'.json',{cache:'no-cache'});if(!r.ok)throw 0;const b=await r.json();if(mine!==busy)return;
-    book=b;store.set('last',b.id);const[c,d]=CLOTH[b.cloth]||CLOTH.indigo;document.documentElement.style.setProperty('--cloth',c);document.documentElement.style.setProperty('--day',d);
+    book=b;const[c,d]=CLOTH[b.cloth]||CLOTH.indigo;document.documentElement.style.setProperty('--cloth',c);document.documentElement.style.setProperty('--day',d);
     document.querySelector('meta[name=theme-color]').content=d;document.title=b.title+', Daily Book';
-    type=size().f;built=build(b);const p=store.get('at',{})[b.id];mount(p&&p.page<built.P.length?p.page:0);
+    type=size().f;built=build(b);const p=store.get('at',{})[b.id];mount(p&&p.page<built.P.length?p.page:0);was=dims();
   }catch(e){if(mine===busy){$('msg').hidden=false;$('msg').textContent='This book would not open. Check your connection and reload the page.';console.error(e)}}}
 
 $('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);$('go').onchange=e=>jump(+e.target.value);
 $('go').oninput=e=>{const v=+e.target.value;$('where').textContent=v?'Page '+v:'Cover'};
-$('toc').onclick=()=>jump(starts.toc);$('open').onclick=show;$('shut').onclick=()=>{hide();$('open').focus()};$('find').oninput=shelf;
+$('toc').onclick=()=>jump(starts.toc);$('open').onclick=()=>go('');$('find').oninput=shelf;
 $('snd').onclick=()=>{sound=!sound;store.set('sound',sound);label();rustle()};label();
-$('desk').addEventListener('click',e=>{const t=e.target.closest('button');if(t?.dataset.to)jump(+t.dataset.to);if(t?.dataset.shelf)show();if(t?.dataset.book)open(t.dataset.book)});
-addEventListener('keydown',e=>{if(!$('shelf').hidden){if(e.key==='Escape')hide();return}if(e.target.id==='go')return;if(e.key==='ArrowRight'||e.key==='PageDown')turn(1);if(e.key==='ArrowLeft'||e.key==='PageUp')turn(-1)});
+$('desk').addEventListener('click',e=>{const t=e.target.closest('button');if(t?.dataset.to)jump(+t.dataset.to);if(t?.dataset.shelf)go('');if(t?.dataset.book)go(t.dataset.book)});
+addEventListener('keydown',e=>{if(!$('shelf').hidden)return;if(e.key==='Escape')return go('');if(e.target.id==='go')return;if(e.key==='ArrowRight'||e.key==='PageDown')turn(1);if(e.key==='ArrowLeft'||e.key==='PageUp')turn(-1)});
 let tm,was='';const dims=()=>{const s=size();return s.pw+'x'+s.ph};
-addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(built&&dims()!==was){was=dims();mount(cur>=pages.length-1?built.P.length+1:cur)}},180)});
+addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(built&&flip&&stand?.isConnected&&dims()!==was){was=dims();mount(cur>=pages.length-1?built.P.length+1:cur)}},180)});
 
 (async()=>{try{
   const r=await fetch('data/index.json',{cache:'no-cache'});list=(await r.json()).books.sort((a,b)=>a.date===b.date?(a.id<b.id?-1:1):a.date<b.date?1:-1);
   await Promise.race([Promise.all(['400 16px Literata','600 16px Literata','400 16px "Young Serif"'].map(f=>document.fonts.load(f))),new Promise(s=>setTimeout(s,3000))]);
-  const seen=store.get('at',{}),now=list.filter(b=>b.date===list[0].date),last=list.find(b=>b.id===store.get('last'));
-  await open((last&&!seen[last.id]?.done&&seen[last.id]?.page>0?last:now.find(b=>!seen[b.id]?.done)||now[0]).id);was=dims();
-}catch(e){$('msg').textContent='The shelf would not load. Check your connection and reload the page.';console.error(e)}})();
+  was=dims();route();
+}catch(e){$('rows').textContent='The shelf would not load. Check your connection and reload the page.';console.error(e)}})();
 }
 </script></body></html>
