@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Daily Book</title>
 <meta name="description" content="Three nonfiction books a day, each summarized as a small book you flip through.">
-<meta name="theme-color" content="#f2bf5e">
+<meta name="theme-color" content="#141416">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Daily Book">
@@ -15,15 +15,13 @@
 <style>
 @font-face{font-family:"Young Serif";src:url(fonts/young-serif.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Literata;font-weight:200 900;src:url(fonts/literata.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light dark;--cloth:#2e4480;--day:#f2bf5e;
- --room:light-dark(var(--day),color-mix(in srgb,var(--day) 16%,#12141b));
- --ink:light-dark(#1f2233,#ece7dc);--paper:light-dark(#fdfcf8,#262932);--pink:light-dark(#23263a,#e6e1d6);
- --mute:light-dark(#5d6072,#aaa9b2);--rule:light-dark(#23263a2e,#e6e1d633);--mark:light-dark(var(--cloth),color-mix(in srgb,var(--cloth) 35%,#fff))}
+:root{color-scheme:dark;--cloth:#34509a;--room:#141416;--ink:#e9e6df;--soft:#a3a19c;
+ --paper:#fff;--pink:#23263a;--mute:#5d6072;--rule:#23263a2e;--mark:var(--cloth);--glow:color-mix(in srgb,var(--cloth) 45%,#fff)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%;margin:0}
-body{background:var(--room);color:var(--ink);font:16px/1.5 Literata,Georgia,serif;overflow:hidden;transition:background .5s;-webkit-tap-highlight-color:transparent}
+body{background:var(--room);color:var(--ink);font:16px/1.5 Literata,Georgia,serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
-:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 #app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 header,footer{display:flex;align-items:center;gap:4px;padding:4px max(12px,3vw);z-index:5}
 header h1,header button{white-space:nowrap}header h1{font:400 20px/1 "Young Serif",Georgia,serif;margin:0 auto 0 0}
@@ -31,16 +29,15 @@ header button,footer button{min-height:44px;min-width:44px;padding:0 12px;border
 @media(hover:hover){header button:hover,footer button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}}
 footer{justify-content:center;gap:10px}
 footer button:disabled{opacity:.3}
-#go{flex:0 1 380px;height:44px;margin:0;accent-color:var(--cloth);cursor:pointer}
+#go{flex:0 1 380px;height:44px;margin:0;accent-color:var(--glow);cursor:pointer}
 #where{min-width:92px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
 /* desk */
 #desk{position:relative;display:grid;place-items:center;overflow:visible}
 #stand{position:relative;transition:transform .7s cubic-bezier(.4,0,.2,1)}
-#stand::before{content:"";position:absolute;z-index:-1;inset:3% 1% -2.2%;background:#0007;filter:blur(18px);border-radius:12px;opacity:.55}
+#stand::before{content:"";position:absolute;z-index:-1;inset:3% 1% -2.2%;background:#000;filter:blur(18px);border-radius:12px;opacity:.55}
 .wide.shut #stand::before{left:51%}.wide.end #stand::before{right:51%}
-.edge{position:absolute;top:.7%;bottom:.7%;width:0;transition:width .5s;background:repeating-linear-gradient(90deg,#fffdf6 0 1px,#cfc8b8 1px 2px)}
+.edge{position:absolute;top:.7%;bottom:.7%;width:0;transition:width .5s;background:repeating-linear-gradient(90deg,#f4f4f2 0 1px,#b9b8b4 1px 2px)}
 .edge.r{left:100%;border-radius:0 3px 3px 0}.edge.l{right:100%;border-radius:3px 0 0 3px}
-@media(prefers-color-scheme:dark){.edge{filter:brightness(.55)}}
 /* pages: every size is a multiple of --u (1% of page width), so a page looks the same on every screen */
 .pg{overflow:hidden;background:var(--paper);color:var(--pink);font-size:calc(var(--u)*var(--f,3.7));line-height:1.5;text-rendering:geometricPrecision;-webkit-text-size-adjust:none;text-size-adjust:none;user-select:none;-webkit-user-select:none}
 .in{position:absolute;inset:0;padding:calc(var(--u)*9) calc(var(--u)*9.5) calc(var(--u)*14)}
@@ -91,7 +88,7 @@ footer button:disabled{opacity:.3}
 .mini{position:relative;display:block;aspect-ratio:100/152;container-type:inline-size;border-radius:3px 6px 6px 3px;overflow:hidden;box-shadow:0 8px 16px #0004,4px 0 0 -1px #f4efe2;transition:transform .2s}
 .mini .cov{--u:1cqw}.mini::after{content:"";position:absolute;inset:0}
 @media(hover:hover){#rows .row>button:hover .mini{transform:translateY(-5px)}}
-#rows strong{display:block;margin-top:12px;line-height:1.25}#rows i{font-style:normal;font-size:13px;line-height:1.35;display:block}
+#rows strong{display:block;margin-top:12px;line-height:1.25}#rows i{color:var(--soft);font-style:normal;font-size:13px;line-height:1.35;display:block}
 @media(max-width:560px){header{padding-block:0;gap:0}header button{padding:0 8px}#go{flex:1}footer{gap:2px;padding-inline:6px}footer button{padding:0 8px}#where{min-width:76px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -106,7 +103,7 @@ footer button:disabled{opacity:.3}
 <script>
 {
 const $=i=>document.getElementById(i),B=document.body,RATIO=1.52;
-const CLOTH={indigo:['#2e4480','#f2bf5e'],teal:['#17565f','#f3a98b'],plum:['#5c2f55','#f0b7c0'],brick:['#a13a2c','#a9cbdc'],forest:['#28553d','#f3cf7a'],slate:['#36424f','#e9a06f']};
+const CLOTH={indigo:'#34509a',teal:'#1b6672',plum:'#6d3a65',brick:'#a13a2c',forest:'#2d6147',slate:'#4a5866'};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let type=3.7,list=[],book=null,pages=[],flip=null,wide=false,cur=0,stand=null,starts={},busy=0;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('book:'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('book:'+k,JSON.stringify(v))}catch(e){}}};
@@ -202,7 +199,7 @@ function rustle(){if(!sound)return;try{ac??=new AudioContext();const n=ac.sample
 function shelf(){const q=$('find').value.trim().toLowerCase(),at=store.get('at',{});$('find').hidden=list.length<7;
   const hit=list.filter(b=>!q||[b.title,b.author,b.topic].join(' ').toLowerCase().includes(q)),days=[...new Set(hit.map(b=>b.date))];
   $('rows').replaceChildren(...days.map(d=>el('section','',el('h3','',d===list[0].date?'Latest, '+day(d):day(d,{weekday:'long',month:'long',day:'numeric'})),el('div','row',...hit.filter(b=>b.date===d).map(b=>{
-    const m=el('span','mini cloth',cover(b));m.style.setProperty('--cloth',(CLOTH[b.cloth]||CLOTH.indigo)[0]);
+    const m=el('span','mini cloth',cover(b));m.style.setProperty('--cloth',CLOTH[b.cloth]||CLOTH.indigo);
     const p=at[b.id],r=el('button','',m,el('strong','',b.title),el('i','',b.topic),el('i','',p?.done?'Finished':p?.page?`On page ${p.page}`:'Not opened yet'));
     r.onclick=()=>go(b.id);return r})))));
   if(!$('rows').children.length)$('rows').append(el('p','','No book matches that.'))}
@@ -218,8 +215,8 @@ let built=null;
 async function open(id){
   const mine=++busy;stand?.remove();$('msg').hidden=false;$('msg').textContent='Opening the book';
   try{const r=await fetch('data/'+encodeURIComponent(id)+'.json',{cache:'no-cache'});if(!r.ok)throw 0;const b=await r.json();if(mine!==busy)return;
-    book=b;const[c,d]=CLOTH[b.cloth]||CLOTH.indigo;document.documentElement.style.setProperty('--cloth',c);document.documentElement.style.setProperty('--day',d);
-    document.querySelector('meta[name=theme-color]').content=d;document.title=b.title+', Daily Book';
+    book=b;document.documentElement.style.setProperty('--cloth',CLOTH[b.cloth]||CLOTH.indigo);
+    document.title=b.title+', Daily Book';
     type=size().f;built=build(b);const p=store.get('at',{})[b.id];mount(p&&p.page<built.P.length?p.page:0);was=dims();
   }catch(e){if(mine===busy){$('msg').hidden=false;$('msg').textContent='This book would not open. Check your connection and reload the page.';console.error(e)}}}
 
