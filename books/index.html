@@ -225,6 +225,13 @@ $('go').oninput=e=>{const v=+e.target.value;$('where').textContent=v?'Page '+v:'
 $('toc').onclick=()=>jump(starts.toc);$('open').onclick=()=>go('');$('find').oninput=shelf;
 $('snd').onclick=()=>{sound=!sound;store.set('sound',sound);label();rustle()};label();
 $('desk').addEventListener('click',e=>{const t=e.target.closest('button');if(t?.dataset.to)jump(+t.dataset.to);if(t?.dataset.shelf)go('');if(t?.dataset.book)go(t.dataset.book)});
+// A click on the empty background goes back to the shelf. It must also start there, so a page dragged off the book doesn't count.
+const empty=e=>{if(!flip||!stand?.isConnected||e.target.closest('button,input,a'))return false;
+  if(e.target.closest('footer'))return e.clientX<$('prev').getBoundingClientRect().left-24||e.clientX>$('next').getBoundingClientRect().right+24;
+  const r=stand.getBoundingClientRect(),mid=r.left+r.width/2,L=wide&&cur===0?mid:r.left,R=wide&&cur>=pages.length-1?mid:r.right;
+  return e.clientX<L-3||e.clientX>R+3||e.clientY<r.top-3||e.clientY>r.bottom+3};
+let from=false;$('app').addEventListener('pointerdown',e=>{from=flip?.getState()!=='flipping'&&empty(e)});
+$('app').addEventListener('click',e=>{if(from&&empty(e))go('');from=false});
 addEventListener('keydown',e=>{if(!$('shelf').hidden)return;if(e.key==='Escape')return go('');if(e.target.id==='go')return;if(e.key==='ArrowRight'||e.key==='PageDown')turn(1);if(e.key==='ArrowLeft'||e.key==='PageUp')turn(-1)});
 let tm,was='';const dims=()=>{const s=size();return s.pw+'x'+s.ph};
 addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(built&&flip&&stand?.isConnected&&dims()!==was){was=dims();mount(cur>=pages.length-1?built.P.length+1:cur)}},180)});
