@@ -1,0 +1,250 @@
+{
+ "id": "2026-12-25-3",
+ "date": "2026-12-25",
+ "title": "Tiny Habits",
+ "author": "BJ Fogg",
+ "year": 2019,
+ "topic": "Health and habits",
+ "cloth": "brick",
+ "art": "peapod",
+ "inShort": [
+  "Most people try to change by pushing harder, and blame themselves when the push runs out. BJ Fogg, who runs the Behavior Design Lab at Stanford, says the fault is in the method and not in you.",
+  "His recipe has three parts. Shrink the new habit until it is almost too easy. Attach it to something you already do every day. Then celebrate right away, because feeling good is what teaches your brain to do it again. Small wins grow by themselves, and they change how you see yourself."
+ ],
+ "ideas": [
+  {
+   "title": "Three things at once",
+   "art": "signpost-1",
+   "idea": [
+    "Fogg says any behavior happens when three things meet in the same moment: you want to do it, you are able to do it, and something prompts you. If one is missing, it does not happen.",
+    "This turns a failed habit into a puzzle you can solve. Do not begin by asking what is wrong with you. Ask whether there was a prompt. Then ask whether it was easy enough. Wanting it more is the last thing to work on, not the first."
+   ],
+   "examples": [
+    {
+     "title": "The airport stairs",
+     "text": "Fogg uses the example of an airport. Most people take the escalator, because it is easy. Yet when someone is about to miss a flight, they run up the stairs. The stairs did not get easier. The wish to get there rose high enough to beat the effort."
+    },
+    {
+     "title": "The vitamins nobody takes",
+     "text": "You buy vitamins and mean to take one a day. They sit in a cupboard, and you forget. You did want to, and it was easy to do. The missing piece was the prompt. Move the bottle beside the coffee maker, and the problem is mostly gone."
+    }
+   ],
+   "use": [
+    {
+     "where": "With a habit that failed",
+     "text": "Check in this order: was there a clear prompt, was it easy enough, did you truly want it? Fix the first one that gets a no, then test it for three days before you change anything else."
+    },
+    {
+     "where": "With kids and coworkers",
+     "text": "When someone does not do what you asked, look for the missing prompt or the hard step before you assume they do not care. A shoe basket by the door beats a daily reminder."
+    }
+   ],
+   "tryToday": "Pick one habit that never stuck. Write down which piece was missing: the wish, the ease or the prompt."
+  },
+  {
+   "title": "Make it tiny",
+   "art": "peapod-1",
+   "idea": [
+    "Motivation comes in waves. It is high in the first days of January and low on a wet Tuesday when you are tired. A habit that needs high motivation will fall over as soon as the wave goes out.",
+    "So shrink the habit until you could do it on your worst day. One push-up. One paragraph. You may always do more, and that counts as extra credit. But the tiny version is the whole habit, and doing it is a full success."
+   ],
+   "examples": [
+    {
+     "title": "One tooth",
+     "text": "When Fogg wanted to floss, he began with a single tooth. It sounds like a joke, and that is why it works. Nobody is too busy or too tired for one tooth. Once the floss was in his hand, doing more was easy, but one tooth was always enough to count."
+    },
+    {
+     "title": "The glass of water",
+     "text": "Drink more water is a wish, not a habit. Fogg would turn it into one glass when you wake up. You know exactly what to do, when to do it, and whether you did it. A vague plan gives you nothing to finish."
+    }
+   ],
+   "use": [
+    {
+     "where": "For exercise",
+     "text": "Choose a version that takes less than 30 seconds, such as two squats or putting on your walking shoes. Keep that as the rule for a month, even on days when you do much more."
+    },
+    {
+     "where": "For work you avoid",
+     "text": "Make the habit the first small move: open the file and write one sentence. Stop there if you like. Most days you will not, and on bad days you still kept the habit alive."
+    }
+   ],
+   "tryToday": "Take a goal you have now and shrink it until it takes under 30 seconds. Do that version once today."
+  },
+  {
+   "title": "Hook it to your day",
+   "art": "clothesline",
+   "idea": [
+    "Willpower and memory are weak prompts. Alarms and sticky notes work for a while, then we stop seeing them. The strongest prompt is something you already do without thinking.",
+    "Fogg calls it an anchor. The recipe reads: after I do this, I will do that. After I start the coffee, I will write down my main task. Choose an anchor that happens as often as you want the new habit, and in the same place."
+   ],
+   "examples": [
+    {
+     "title": "Push-ups by the sink",
+     "text": "Fogg does two push-ups after he uses the bathroom at home. It is an odd pairing, but it happens several times a day, always in the same place, and he never forgets. On good days he does more. The anchor carries the habit, so his memory does not have to."
+    },
+    {
+     "title": "The toothbrush click",
+     "text": "After I brush my teeth is a little vague. A sharper anchor is the moment the electric toothbrush goes back on its charger. It is one clear action with a clear end, so your brain knows exactly when it is time to pick up the floss."
+    }
+   ],
+   "use": [
+    {
+     "where": "In the morning",
+     "text": "Write three recipes using things you always do: after I start the coffee, after I buckle the seat belt, after I sit at my desk. Test one of them for a week before you add the next."
+    },
+    {
+     "where": "With family routines",
+     "text": "Borrow anchors your child already knows. After we put on pajamas, we pick up three toys. After dinner, we each say one good thing. The order does the reminding, so you do not have to nag."
+    }
+   ],
+   "tryToday": "Finish this sentence and say it out loud: after I ____, I will ____. Do it at the next chance."
+  },
+  {
+   "title": "Celebrate right away",
+   "art": "trophy",
+   "idea": [
+    "We are told that habits come from repeating something for a set number of days. Fogg disagrees. He says it is emotion that builds habits. When you feel good right after an action, your brain marks it as worth doing again.",
+    "So make the good feeling on purpose, within a second or two. Smile, pump a fist, or say well done to yourself. It feels silly, and it is a real skill. A reward at the end of the month comes too late to teach the brain anything."
+   ],
+   "examples": [
+    {
+     "title": "Victory over one tooth",
+     "text": "Fogg found this during a painful time. His business was failing, he slept badly, and his young nephew had died. One morning he flossed one tooth, smiled at the mirror and said Victory! He felt a small warm lift. He tried it again that evening, and he kept it up."
+    },
+    {
+     "title": "The clean counter",
+     "text": "A woman named Jill wanted to wipe the kitchen counter after using it. Her celebration was to picture her husband cooking there that night, giving her a kiss and thanking her. The small job now came with a warm feeling, and before long she did it without thinking."
+    }
+   ],
+   "use": [
+    {
+     "where": "For yourself",
+     "text": "Find a celebration that feels natural: a quiet yes, a little drumbeat on the table, a deep breath with a smile. Use it the instant you finish the habit, and also when you remember to do it."
+    },
+    {
+     "where": "With a child",
+     "text": "Cheer the tiny step the moment it happens. You put your cup in the sink! A high five within two seconds teaches more than a sticker given out on Sunday."
+    }
+   ],
+   "tryToday": "Set a timer for three minutes, tidy the messiest spot near you, and celebrate each thing you put away."
+  },
+  {
+   "title": "Untangle bad habits",
+   "art": "spools",
+   "idea": [
+    "People talk about breaking a bad habit, as if one hard snap would do it. Fogg prefers the word untangle. A bad habit is a knot of many smaller ones, and you loosen the easiest loop first.",
+    "Use the same three pieces, turned around. Remove the prompt, make the action harder, or make it less tempting. Start with the prompt, since it is usually the simplest to change. If the trigger never comes, you do not need any willpower."
+   ],
+   "examples": [
+    {
+     "title": "One loop at a time",
+     "text": "Fogg compares it to a knotted cord. If you yank at the tightest part, the knot gets worse. If you find a loose loop and work it free, the next one opens up. Snacking too much is not one habit. It is the desk drawer, the late film and the drive home."
+    },
+    {
+     "title": "Scrolling at night",
+     "text": "You scroll in bed until midnight. The prompt is the phone glowing on the nightstand. Charge it in the kitchen and buy a cheap alarm clock. You did not become a stronger person overnight. You simply took the prompt out of the room."
+    }
+   ],
+   "use": [
+    {
+     "where": "With snacks",
+     "text": "List each time you eat what you wish you did not. Pick the easiest one to change and work only on that. Put the snack on a high shelf, or stop buying that single item for two weeks."
+    },
+    {
+     "where": "With screens at home",
+     "text": "Remove the prompt before you argue about the habit. Put the remote in a drawer and leave crayons on the table. What people see first is usually what they reach for first."
+    }
+   ],
+   "tryToday": "Turn off notifications for the one app that pulls you in most. Leave it that way until the weekend."
+  },
+  {
+   "title": "Small habits spread",
+   "art": "butterfly",
+   "idea": [
+    "Tiny habits do not stay tiny. As the action gets easier, you naturally do more of it, and other good habits start to appear around it. Fogg compares it to a garden: healthy roots help the whole plot.",
+    "The bigger change is in how you see yourself. Each small success is a bit of proof. After enough of them you begin to think, I am the kind of person who moves, or reads, or keeps a tidy home. Then the next change feels like you."
+   ],
+   "examples": [
+    {
+     "title": "Three breaths at lunch",
+     "text": "Fogg made a habit of taking three calm breaths before lunch. Later he noticed himself doing it at other times too, in moments when he needed it. He had not planned that. The habit had moved into new places by itself, as good ones often do."
+    },
+    {
+     "title": "From one plate",
+     "text": "You start by rinsing one plate after dinner. After a few weeks the sink is usually empty, and then the counter gets wiped as well. Nobody set a goal to become tidy. But a tidy person is now who you seem to be, so tidy things feel normal."
+    }
+   ],
+   "use": [
+    {
+     "where": "When it grows",
+     "text": "Let the habit get bigger only when it wants to. If you feel dread, go back to the tiny version for a week. Raising the bar too early is one of the most common ways to lose it."
+    },
+    {
+     "where": "With who you are",
+     "text": "Say the new identity out loud once in a while: I am someone who saves, or walks, or reads to my kid. Spend time with people who already do it, since it makes the habit feel ordinary."
+    }
+   ],
+   "tryToday": "Finish this sentence: I am the kind of person who ____. Then do the smallest thing that proves it."
+  },
+  {
+   "title": "Drop the self-blame",
+   "art": "sofa",
+   "idea": [
+    "Many people can list ten things they did wrong today and struggle to name two they did right. Fogg sees this everywhere, and he thinks it gets in the way. People change best by feeling good, not by feeling bad.",
+    "When a habit fails, treat it like a recipe that needs adjusting. You would not call yourself a failure because the soup needed salt. Change the anchor, make it smaller, and try again tomorrow. A miss is information about the design."
+   ],
+   "examples": [
+    {
+     "title": "Linda's evenings",
+     "text": "Fogg describes Linda, a mother of six who lay awake going over everything she had missed: crumbs in the car, dirty dishes, snapping at her son. She was doing a huge amount each day. What she lacked was a way to notice any of it as success."
+    },
+    {
+     "title": "The missed week",
+     "text": "You planned to walk after dinner and skipped a whole week. You could decide you are lazy. Or you could notice that bath time begins right after dinner, so the anchor was wrong. Moving the walk to lunch fixes it, with no lecture needed."
+    }
+   ],
+   "use": [
+    {
+     "where": "At bedtime",
+     "text": "Before you sleep, name three things that went right, however small. If your mind offers a list of failures, answer each one with something you did do. Aim for balance, not for perfect."
+    },
+    {
+     "where": "When others slip",
+     "text": "Help them redesign instead of scolding. Ask what got in the way and how to make it easier. This works with a child who forgets a coat and with a coworker who misses a step."
+    }
+   ],
+   "tryToday": "Write down three things you did well today. If that feels hard, it is a good reason to do it again tomorrow."
+  }
+ ],
+ "recall": [
+  "Which three things must meet in the same moment for a behavior to happen?",
+  "Why does celebrating within a second or two matter more than a reward at the end of the month?",
+  "What is your own recipe: after I do what, I will do which tiny thing?"
+ ],
+ "caution": [
+  "The method shines for simple daily actions. Big changes such as treating an addiction or an illness need more support than a tiny habit. Many researchers also see repetition as important, while Fogg puts most of the weight on emotion.",
+  "This is a short summary in our own words. Some examples are everyday ones we wrote to make an idea clear."
+ ],
+ "sources": [
+  {
+   "name": "TED Ideas, by the author",
+   "url": "https://www.ted.com/ideas/how-you-can-use-the-power-of-celebration-to-make-new-habits-stick/"
+  },
+  {
+   "name": "NPR Life Kit",
+   "url": "https://www.npr.org/2020/02/25/809256398/tiny-habits-are-the-key-to-behavioral-change"
+  },
+  {
+   "name": "Stanford Business",
+   "url": "https://gsb.stanford.edu/insights/building-habits-key-lasting-behavior-change"
+  },
+  {
+   "name": "The Art of Manliness interview",
+   "url": "https://www.artofmanliness.com/articles/podcast-581-the-tiny-habits-that-change-everything/"
+  },
+  {
+   "name": "Psychology Today",
+   "url": "https://www.psychologytoday.com/us/blog/changepower/202001/can-you-make-big-changes-by-starting-with-tiny-habits"
+  }
+ ]
+}

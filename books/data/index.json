@@ -8,6 +8,24 @@
    "topic": "Time and attention",
    "cloth": "indigo",
    "art": "hourglass"
+  },
+  {
+   "id": "2026-12-25-2",
+   "date": "2026-12-25",
+   "title": "The Psychology of Money",
+   "author": "Morgan Housel",
+   "topic": "Money and investing",
+   "cloth": "forest",
+   "art": "piggy"
+  },
+  {
+   "id": "2026-12-25-3",
+   "date": "2026-12-25",
+   "title": "Tiny Habits",
+   "author": "BJ Fogg",
+   "topic": "Health and habits",
+   "cloth": "brick",
+   "art": "peapod"
   }
  ]
 }
