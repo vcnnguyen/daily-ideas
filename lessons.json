@@ -4503,6 +4503,362 @@
     "name": "Aknin, Hamlin and Dunn, Giving Leads to Happiness in Young Children, PLOS ONE (2012)",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3375233"
    }
+  },
+  {
+   "id": "research-ai-2026-12-25-1",
+   "deck": "ai",
+   "date": "2026-12-25",
+   "createdAt": 1798199800153,
+   "title": "Let agents propose, let code apply",
+   "topic": "Agent reliability",
+   "summary": "Anthropic's guide to commerce agents, published in September 2026, sets a firm rule: no tool call by the model moves money or changes the business directly. The agent creates a staged change with an ID made by the server. A person or a policy in your code approves that ID before anything goes live.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "Your agents touch prices, refunds, ads and stock. A prompt that says \"ask first\" can be missed or misread. If the only write tool creates a draft, a mistake stays a draft. The guide also says to check limits again when the change is applied, because the limits may have moved since it was staged. And it checks caps against the final result, so several small changes cannot add up past your limit."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "List every tool your agents have that spends money or changes the store. Pick the riskiest one, such as price updates or refunds.",
+      "Split it in two. stage_change saves the proposal and returns a server-made ID. apply_change accepts only an approved ID, and approval happens outside the model, such as a button you press.",
+      "Put your caps inside apply_change, such as largest price move and daily refund total. Then test it with a made-up ID, an unapproved ID and two changes that break the cap together. All three should fail."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Letting the orchestrator mark a change as approved by calling a tool. That is still the model approving itself. Use a person or a fixed rule in code.",
+      "Checking each request alone. Two 10 percent price cuts can both pass a 15 percent cap, so check the price you would end up with."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your pricing agent staged a change on Monday when the cap was 20 percent. On Tuesday you lowered the cap to 10 percent, then approved the change. What should happen?",
+    "a": "apply_change should check it against today's 10 percent cap and refuse if it is over. Guardrails are checked at the moment of applying, not only when the change was staged."
+   },
+   "source": {
+    "name": "Claude by Anthropic, A guide to the anatomy of effective commerce agents (September 2026)",
+    "url": "https://claude.com/blog/the-anatomy-of-effective-commerce-agents"
+   }
+  },
+  {
+   "id": "research-ai-2026-12-25-2",
+   "deck": "ai",
+   "date": "2026-12-25",
+   "createdAt": 1798199799153,
+   "title": "Make done a check, not a claim",
+   "topic": "Agent reliability and evaluation",
+   "summary": "A December 16 post from Anthropic's Claude Code team says asking an agent to run its checks is not a guarantee, since long sessions can lose instructions. Its answer is a Stop hook: a script that runs every time the agent tries to finish. If the checks fail, the agent is sent back to work.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "An orchestrator often believes a worker that says it is done. A hook replaces that claim with evidence. In Claude Code, exit code 0 lets the agent stop and exit code 2 sends it back with the error text. Exit code 1 counts as a broken hook, so the agent finishes anyway. The same idea works in your own agent loop, even without Claude Code."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Pick one agent and write a check script for its output. For a listing agent: price is above cost, the image link loads and no required field is empty.",
+      "Run it when the agent tries to finish. In Claude Code, use a Stop hook that turns any failure into exit code 2 and prints what failed. In your own loop, return the failure as the next message.",
+      "Stop after three failed tries and alert yourself with the last error. Then break something on purpose to prove the check catches it."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Letting a failed test exit with code 1. Claude Code treats that as a broken hook and lets the agent finish. Convert failures to 2.",
+      "Letting the agent edit its own checks. Block edits to the script and hook settings, or it may change the test instead of fixing the work."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your check script fails with exit code 1, yet the agent finishes and reports success. What went wrong?",
+    "a": "In a Claude Code Stop hook, only exit code 2 sends the agent back. Code 1 looks like a broken hook, so the agent may stop. Have the hook catch any failure and exit with 2."
+   },
+   "source": {
+    "name": "claude.dev Blog, Rethinking Claude Code best practices (December 2026)",
+    "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/"
+   }
+  },
+  {
+   "id": "research-ai-2026-12-25-3",
+   "deck": "ai",
+   "date": "2026-12-25",
+   "createdAt": 1798199798153,
+   "title": "Give the goal and a score, not the steps",
+   "topic": "Advanced prompting for agents",
+   "summary": "Anthropic's December 21 guide to Claude Opus 5.6 suggests handing over the whole job with a way to measure success, rather than a list of steps. Say how the work will be judged, how long it has and how much testing you want. The model checks its own work more than Opus 5.5 did, so limits matter.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "Step lists lock an agent into your first idea. A score lets it look for the real cause and tell whether it got there. In one test in the post, Opus 5.6 found the main cause of a slow code library in 5 of 5 runs, against 2 of 5 for Opus 5.5. The downside is time: without a limit, extra checking can stretch a small job."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Take one agent prompt that lists steps. Rewrite it as four lines: the goal, how it will be scored, what must not change, and when to stop.",
+      "Try this pattern on a real problem: \"Our order sync is slow. Measure it first, then fix the biggest cause. Keep a change only if it is clearly faster and every test passes. Show me the times before and after.\"",
+      "Run the old and new prompts on the same three tasks at medium effort, the default. Compare result, time and cost, then keep the winner."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Giving a goal with no limits. For small jobs, tell it to test only what it changed and to list other ideas instead of acting on them.",
+      "Using a score that is easy to game. \"Raise the conversion rate\" could lead to deep discounts, so add a guard such as \"without lowering margin.\""
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "You tell an agent: \"Cut our support reply time.\" What is missing, and how would you fix it?",
+    "a": "It needs a measure, a guard and a limit. For example: cut the median first reply time by 20 percent on this test set, with no drop in answer accuracy, in at most two rounds. Now the agent can judge its own progress."
+   },
+   "source": {
+    "name": "claude.dev Blog, Getting the most out of Opus 5.6 (December 2026)",
+    "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/"
+   }
+  },
+  {
+   "id": "research-ideas-2026-12-25-1",
+   "deck": "ideas",
+   "date": "2026-12-25",
+   "createdAt": 1798199800153,
+   "title": "The long return window paradox",
+   "topic": "Business and ecommerce",
+   "summary": "A longer deadline for returns can lead to fewer returns, not more. A review of 21 studies found that generous return policies raise purchases, and that extra time in particular was linked to lower return rates. One suggested reason is that the longer people own something, the more attached they get.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "The research review: Researchers in Texas split return policies into five parts: time, money, effort, scope and exchange. More time was linked to fewer returns. Wider scope, such as accepting sale items, was linked to more.",
+      "L.L. Bean: In 2018 it ended its century-old lifetime return policy and set a one-year limit with proof of purchase. Several customers sued. A generous policy becomes part of what people think they bought.",
+      "The backlash experiments: A team including Huseyn Abdulla tested stricter rules on 1,500 US shoppers using a made-up store. People became less willing to buy, even those who rarely return things. Explaining the reason softened the reaction."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Pull your last 90 days of returns and count the days from delivery to return request. See whether most come early or right at the deadline.",
+      "Pick one product line and test a longer window, such as 60 days instead of 30. Track sales, return rate and profit per order before changing the whole store.",
+      "If you must tighten a rule, limit scope first, such as final sale items, and write one honest sentence explaining why."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "You want fewer returns without hurting sales. Based on the review, should you shorten the return window or look at which items can be returned?",
+    "a": "Look at which items qualify. Wider scope was linked to more returns, while more time was linked to fewer. A shorter window may backfire by rushing people to decide. Results vary by store, so test it."
+   },
+   "source": {
+    "name": "UT Dallas News, Researchers Examine Effect of Return Policies on Consumer Behavior",
+    "url": "https://news.utdallas.edu/?p=11491"
+   }
+  },
+  {
+   "id": "research-ideas-2026-12-25-2",
+   "deck": "ideas",
+   "date": "2026-12-25",
+   "createdAt": 1798199799153,
+   "title": "Trading is hazardous to your wealth",
+   "topic": "Money and investing",
+   "summary": "People who trade stocks the most tend to keep the least. A well-known study of 66,465 US households found the most active traders earned 11.4 percent a year while the market returned 17.9 percent. The authors point to trading costs and overconfidence.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "The household study (1991 to 1996): The average household earned 16.4 percent a year after costs. Those who traded least earned 18.5 percent, and the most active earned 11.4 percent.",
+      "Men and women: In a second study of over 35,000 households, men traded 45 percent more than women. Their yearly risk-adjusted net returns were 1.4 percentage points lower.",
+      "Day traders in Taiwan: From 1992 to 2006, about 360,000 people day traded in an average year. Only around 13 to 15 percent made money after fees."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Count your trades from the past 12 months. Next to each, write whether it was planned or a reaction to news.",
+      "Write a one-line rule for when you may trade, such as rebalancing twice a year or when you need the cash.",
+      "Next time you want to trade, write down the reason and wait 72 hours. Check costs, spreads and possible taxes before deciding."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Many brokers now charge no commission. Does that make the lesson out of date?",
+    "a": "Not fully. Commissions were a big cost in the 1990s, about 3 percent for an average round trip in the study, so the gap may be smaller today. But price spreads, taxes and overconfidence did not go away. This is general education, not personal advice."
+   },
+   "source": {
+    "name": "Barber and Odean, Trading Is Hazardous to Your Wealth, Journal of Finance (2000)",
+    "url": "https://faculty.haas.berkeley.edu/odean/Papers%20current%20versions/Individual_Investor_Performance_Final.pdf"
+   }
+  },
+  {
+   "id": "research-ideas-2026-12-25-3",
+   "deck": "ideas",
+   "date": "2026-12-25",
+   "createdAt": 1798199798153,
+   "title": "The curse of knowledge",
+   "topic": "Psychology and decision making",
+   "summary": "Once you know something, it is hard to imagine not knowing it. That makes experts explain things in ways that beginners cannot follow, without noticing. The fix is plain shared words and concrete examples.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "The tapping study: In 1990 at Stanford, Elizabeth Newton had people tap out famous songs. Tappers predicted listeners would name about 50 percent. Listeners got 2.5 percent of 120 songs, because only the tapper could hear the tune in their head.",
+      "The film shoot: Harvard professor Paul Healy was told by his video producer that \"the chip is full.\" A five-minute explanation did not help, because it used more of the same insider language.",
+      "Company strategy: Healy says leaders use phrases like \"unlock shareholder value\" that mean little to front-line staff. He suggests a concrete picture instead, such as being the type of company that would order a pizza for customers to close a sale."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Show your best-selling product page to someone outside your business for 30 seconds. Ask what it is, who it is for and why they would buy it.",
+      "Take one instruction you gave a supplier or helper and replace every insider word with a plain one. Add one example of a good result.",
+      "After explaining something, ask \"How would you explain this to someone else?\" Fix the parts that come back wrong."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "You wrote a product description and it seems perfectly clear to you. Why is that weak evidence?",
+    "a": "You already know the product, so your mind fills in what the words leave out, like a tapper hearing the song. Only someone without your knowledge can show you what is missing."
+   },
+   "source": {
+    "name": "Harvard Business School Online, The Curse of Knowledge and How to Combat It",
+    "url": "https://online.hbs.edu/blog/post/the-curse-of-knowledge-and-how-to-combat-it"
+   }
+  },
+  {
+   "id": "research-parenting-2026-12-25-1",
+   "deck": "parenting",
+   "date": "2026-12-25",
+   "createdAt": 1798199800153,
+   "title": "Practice calm before the storm",
+   "topic": "Tantrums",
+   "summary": "A child cannot easily learn a new calming skill in the middle of a meltdown. Head Start suggests practicing together when things are going well, so the skill is already familiar when feelings get big. Belly breathing with a stuffed animal is a simple place to start.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "At 3, she is still learning to manage big feelings and does it best with a calm adult beside her. Breathing is hard to picture, but a toy moving up and down on her belly is easy to see. ZERO TO THREE notes that slow, deep breaths can slow the heart rate, and that breathing together calms you too. It will not stop every tantrum, and that is normal."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"Let's give Teddy a ride. Watch him go up, and down.\"",
+      "\"You look really mad. I'm here.\"",
+      "\"Let's take some deep breaths together to feel less angry.\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Play Teddy Rides before bed. Lie on the floor side by side, each with a small stuffed animal on your belly. Breathe in slowly so the toys rise, then out so they sink. Do about five breaths. Then stand up and be butterflies: arms float up as you breathe in and down as you breathe out. Let her pick tomorrow's rider."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of saying \"Calm down now,\" breathe slowly yourself and invite her to join.",
+      "Instead of teaching it for the first time mid-tantrum, practice for a minute or two on good days.",
+      "Instead of insisting when she refuses, stay close, keep her safe and try again once the wave passes."
+     ]
+    },
+    {
+     "label": "When to check with her pediatrician",
+     "text": "Bring it up if tantrums are getting more frequent or intense, if she often hurts herself or others, if she holds her breath and faints, or if you are simply worried. You do not need to wait for a checkup."
+    }
+   ],
+   "quiz": {
+    "q": "She is screaming because the tablet went off, and she has never tried belly breathing. What is the best move right now?",
+    "a": "Stay close, name the feeling and take slow breaths yourself. Save the teaching for a calm time later. A skill she has already practiced is much easier to use when she is upset."
+   },
+   "source": {
+    "name": "Head Start (US Department of Health and Human Services), Connecting With Your Child During Challenging Moments",
+    "url": "https://headstart.gov/publication/connecting-your-child-during-challenging-moments"
+   }
+  },
+  {
+   "id": "research-parenting-2026-12-25-2",
+   "deck": "parenting",
+   "date": "2026-12-25",
+   "createdAt": 1798199799153,
+   "title": "Let her pour",
+   "topic": "Self-feeding",
+   "summary": "The American Academy of Pediatrics says that around age 3, children can pour water from a pitcher into a cup with two hands and use a fork with only occasional spills. Small jobs like pouring and scooping build the hand control that feeding herself needs. They also give her a reason to join the meal.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "At 3 she is gaining the muscle control and focus for careful hand movements. Pouring and scooping use the same steady hands as getting a spoon to her mouth. Three-year-olds also like doing real jobs. Children learn these skills at different speeds, so treat the list as a guide, not a test."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"You're in charge of pouring. Two hands on the pitcher.\"",
+      "\"Oops, a spill. Here's the cloth, let's wipe it together.\"",
+      "\"You scoop your peas. I'll scoop mine.\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Set up a pouring station on a towel. Put a little cool water in a small plastic pitcher or measuring cup, and set out two unbreakable cups. Show her once, slowly, then let her pour back and forth. Next, let her scoop dry cereal from one bowl to another. At dinner, she pours her own water and takes the first scoop of one food. Stay beside her and empty the water when you finish."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of taking over when it is slow, wait ten seconds, then offer help with just the hard part.",
+      "Instead of filling the pitcher, put in only as much as you are happy to wipe up.",
+      "Instead of letting her handle hot food or heavy glass, give her cool foods and light plastic."
+     ]
+    },
+    {
+     "label": "When to check with her pediatrician",
+     "text": "Ask if she cannot use a spoon or fork at all, has trouble using her hands in play, often coughs or chokes when eating or drinking, or has lost skills she used to have."
+    }
+   ],
+   "quiz": {
+    "q": "She spills half the water on her first try. What does that tell you, and what do you do next?",
+    "a": "It tells you she is learning. Put less water in the pitcher, remind her to use two hands and wipe up together. Making the job smaller keeps it hers, while taking over ends the practice."
+   },
+   "source": {
+    "name": "HealthyChildren.org (American Academy of Pediatrics), Hand and Finger Skills of Your Preschooler",
+    "url": "https://www.healthychildren.org/english/ages-stages/preschool/pages/hand-and-finger-skills-of-your-preschooler.aspx"
+   }
+  },
+  {
+   "id": "research-parenting-2026-12-25-3",
+   "deck": "parenting",
+   "date": "2026-12-25",
+   "createdAt": 1798199798153,
+   "title": "Eight minutes on her own",
+   "topic": "Too much TV time",
+   "summary": "TV often fills the gap when you need to cook or answer a message. ZERO TO THREE says a 3-year-old may focus on solo play for up to about 8 minutes, so start with 5 and build up. Playing together first helps her feel ready to play alone.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "Young children play best when they feel safe, and knowing you are nearby gives her that. Being able to look up and see you lets her sink into the game. Short is normal at 3. Working through a little boredom also builds persistence and creativity, so she does not need a screen the moment play slows down."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"Okay, now it's your playtime. Have fun! You can tell me all about it when you're done.\"",
+      "\"I'll be right here chopping carrots.\"",
+      "\"I wonder what you'll come up with next.\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Make a solo play basket. Together, pick four or five simple things: plastic food containers, blocks, a few figures, a cardboard box, paper tubes. Avoid tiny pieces. Play with it together for five minutes with your phone away. Then move a few steps off, where you can see her, and do a small chore for five minutes. After that, ask her to show you what she made. Keep the basket just for this time."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of saying \"Go play, I have to work,\" present it as her own special time.",
+      "Instead of praising or commenting while she is absorbed, stay quiet and let her tell you afterward.",
+      "Instead of turning on a show at the first \"I'm bored,\" wait a minute and let her find an idea."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "She plays alone happily for four minutes, then comes to find you. Did it fail?",
+    "a": "No. Up to about 8 minutes is typical at 3, and beginners start near 5. Listen to what she made, then try again tomorrow at the same time. Regular short turns are how it grows."
+   },
+   "source": {
+    "name": "ZERO TO THREE, I is for Independent Play",
+    "url": "https://www.zerotothree.org/resource/i-is-for-independent-play/"
+   }
   }
  ]
 }
