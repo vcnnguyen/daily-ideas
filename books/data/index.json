@@ -26,6 +26,33 @@
    "topic": "Health and habits",
    "cloth": "red",
    "art": "seed"
+  },
+  {
+   "id": "2026-12-26-1",
+   "date": "2026-12-26",
+   "title": "Hunt, Gather, Parent",
+   "author": "Michaeleen Doucleff",
+   "topic": "Parenting",
+   "cloth": "green",
+   "art": "family"
+  },
+  {
+   "id": "2026-12-26-2",
+   "date": "2026-12-26",
+   "title": "Obviously Awesome",
+   "author": "April Dunford",
+   "topic": "Business and ecommerce",
+   "cloth": "red",
+   "art": "signpost"
+  },
+  {
+   "id": "2026-12-26-3",
+   "date": "2026-12-26",
+   "title": "Supercommunicators",
+   "author": "Charles Duhigg",
+   "topic": "Communication",
+   "cloth": "blue",
+   "art": "speech"
   }
  ]
 }
