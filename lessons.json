@@ -4859,6 +4859,362 @@
     "name": "ZERO TO THREE, I is for Independent Play",
     "url": "https://www.zerotothree.org/resource/i-is-for-independent-play/"
    }
+  },
+  {
+   "id": "research-ai-2026-12-26-1",
+   "deck": "ai",
+   "date": "2026-12-26",
+   "createdAt": 1798285623543,
+   "title": "Block the commit until messages are read",
+   "topic": "Multi-agent orchestration",
+   "summary": "Anthropic's November study of agent teams found that key information often reached an agent but was not in its context when it acted. A simple platform rule fixed many of these failures: no checkout until the agent has read every pending message.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "In the shared-ordering test, one user's important request reached the agent placing the order in 94 to 99% of runs, but was in its context at checkout in only 47 to 67%. Blocking checkout until messages were read recovered about 73% of failed runs with Opus 5 and 62% with Sonnet 5. Your version could be a \"stop selling this item\" note that arrives while another agent is already placing the restock order. The study also found that one coordinator beat a team of equal agents in all four environments, which supports your orchestrator design."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "List every action that is hard to undo: purchase orders, refunds, price changes, customer emails. Note which agent can trigger each one.",
+      "Add a check in the tool code, not the prompt. If that agent has unread messages, return an error that includes them and ask it to decide again.",
+      "Replay test: send a conflicting message just before a restock order and confirm the order stops. Run it 10 times and record the pass rate."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Assuming that delivered means read. Log what was in the agent's context at the moment it acted.",
+      "Adding a team lead for every problem. In the study a lead helped agents share a budget, but did not help with the shared order. The read-first guard did."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your inventory agent ordered a product the support agent had flagged as defective a minute earlier. What do you fix first?",
+    "a": "The purchase tool. Make it refuse to run while the agent has unread messages. The flag was sent, but was probably not in context at commit time, and a stronger prompt cannot make an agent use something it has not seen."
+   },
+   "source": {
+    "name": "Anthropic Alignment Science Blog, Worse together",
+    "url": "https://alignment.anthropic.com/2026/worse-together/"
+   }
+  },
+  {
+   "id": "research-ai-2026-12-26-2",
+   "deck": "ai",
+   "date": "2026-12-26",
+   "createdAt": 1798285622543,
+   "title": "Split the reader from the doer",
+   "topic": "Tool use and safety",
+   "summary": "An agent that reads outside text and also holds powerful tools can be tricked by instructions hidden in that text. Anthropic's Managed Agents security guide suggests separating the two jobs. One agent reads the untrusted content, and another one acts.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "Your agents read customer emails, reviews, supplier pages and tickets, and anyone can write those. If the same agent can issue refunds or edit listings, one planted sentence could trigger a real action. Memory is a second path: a poisoned note saved today can be read as trusted tomorrow. Attach memory stores as read-only unless the agent must write."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Make a table with one row per agent: what outside text it reads, which tools it holds, which memory it can write. Circle any row with both outside text and a tool that changes records.",
+      "Pick the riskiest row and split it. The reader returns only fixed fields, such as order ID, issue type and requested action. The doer checks those fields against your order system before acting.",
+      "Where you cannot split, replace broad tools like bash with one narrow custom tool, or require your approval. Use approval for anything that moves money."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Passing the reader's free-form summary to the doer. The hidden instruction can travel inside it, so pass short, validated fields.",
+      "Treating automatic permission checks as human review. The guide says auto is not a human checkpoint."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your support agent reads emails, updates shared memory and issues refunds. What is the smallest first change?",
+    "a": "Put refunds behind your approval, then make memory read-only for that agent. This stops the money risk and the lasting risk right away. Splitting reader and doer comes next."
+   },
+   "source": {
+    "name": "Claude Platform Docs, Secure your Managed Agents deployment",
+    "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment"
+   }
+  },
+  {
+   "id": "research-ai-2026-12-26-3",
+   "deck": "ai",
+   "date": "2026-12-26",
+   "createdAt": 1798285621543,
+   "title": "Journal your fan-out",
+   "topic": "Cost and agent reliability",
+   "summary": "When an orchestrator sends out many subagents and the run dies halfway, you should not pay for the finished work twice. Anthropic's orchestration example saves each subagent result to a small journal file. On a rerun, only the unfinished subtasks run again.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "Fan-out multiplies token use, so a crash near the end is expensive. The example hashes each subtask prompt and uses the hash as a key. If a saved result exists, it is reused. The same example also caps how many subagents run at once, how many subtasks one call can create, and how many turns each subagent gets. Together these make a large run cheaper to restart and harder to run away."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Choose one batch job, such as reviewing 50 product listings. Before each subagent call, hash its full prompt and look for a saved result. Save each new result as soon as it arrives.",
+      "Set three limits in code: agents at once, total subtasks, and turns per agent. The example uses 10, 200 and 15. Start lower for a small store.",
+      "Stop the job halfway on purpose and run it again. Confirm in your logs that the finished listings are skipped."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Reusing stale answers. If the prompt says only \"check listing 12,\" the hash stays the same after the listing changes. Put the content or its last-updated time in the prompt.",
+      "Journaling failures as results. Save only complete reports, so a subagent that hit its turn limit gets another try."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "You rerun yesterday's price check and it finishes instantly with yesterday's prices. What happened?",
+    "a": "The prompts were identical, so the journal returned saved results. Add the date or current data to each prompt, or clear the journal for a fresh run. A journal is for resuming a run, not for skipping new work."
+   },
+   "source": {
+    "name": "Claude Platform Docs, Build an orchestration mode",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-effort-example"
+   }
+  },
+  {
+   "id": "research-ideas-2026-12-26-1",
+   "deck": "ideas",
+   "date": "2026-12-26",
+   "createdAt": 1798285623543,
+   "title": "Make bargains a little harder to find",
+   "topic": "Business and ecommerce",
+   "summary": "Most online stores put their best discounts on the homepage. Harvard Business School researchers found that adding small hurdles before the deals can raise margins without losing shoppers. Bargain hunters still find the deals, while everyone else sees the full-price items first.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "An online fashion retailer tested this on more than 100,000 shoppers. It removed the homepage link to its outlet section, the search by discount and the discount markers. Prices and products stayed the same. Gross margins rose 35% on average, and the share of visitors who bought rose by as much as 23%.",
+      "A leading fashion apparel maker sold older designs in distant outlet stores. Its outlet shoppers had nearly the same incomes as main-store shoppers, but were more willing to travel and cared less about new styles. The drive sorted the two groups.",
+      "JC Penney shows the limit. CEO Ron Johnson moved the department store chain away from sales, and he was ousted in 2013. The lesson is to move the deals a few steps back, not to delete them."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Open your store as a new visitor and count how many discounts you see before the first full-price product.",
+      "Run a split test: keep the same prices, but move the sale link from the homepage banner to the bottom of the menu.",
+      "Judge the test on gross profit per visitor, not on conversion alone. Watch for shoppers leaving, since too much friction can send them to a competitor."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your test version hides the sale link. Conversion is flat but average selling price is up. Keep it?",
+    "a": "Probably yes, if gross profit per visitor is clearly higher over enough traffic. The goal is to stop giving discounts to people who would have paid full price. The main evidence comes from one fashion retailer, so trust your own test."
+   },
+   "source": {
+    "name": "Harvard Business School Working Knowledge, Why Online Retailers Should Hide Their Best Discounts",
+    "url": "https://www.library.hbs.edu/working-knowledge/why-online-retailers-should-hide-their-best-discounts"
+   }
+  },
+  {
+   "id": "research-ideas-2026-12-26-2",
+   "deck": "ideas",
+   "date": "2026-12-26",
+   "createdAt": 1798285622543,
+   "title": "Argue with your first guess, then average",
+   "topic": "Psychology and decision making",
+   "summary": "You can get a better estimate by guessing twice and taking the average. It works best when the second guess comes from a different angle, or after some time has passed. Two guesses that lean in different directions cancel out part of each other's error.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "History dates: Researchers asked 101 University of Basel students to date historical events. One group assumed their first guess was wrong, listed reasons why, and guessed again. Averaging the two improved accuracy by about 4 percentage points. Simply guessing again gained only 0.3.",
+      "World facts: In a 2008 study, 428 people answered questions such as what share of the world's airports are in the United States. Averaging two guesses beat either guess alone, and waiting three weeks between them helped more.",
+      "A casino contest: Holland Casino visitors guessed the number of pearls in a giant glass to win 100,000 euros. Across about 1.2 million entries, averaging one person's guesses helped. But many guesses from one person were barely better than two guesses from two different people."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Before your next inventory order, write a sales forecast. Then assume it is wrong, list two reasons, write a second number, and order from the average.",
+      "For a bigger estimate, such as an ad budget or project cost, guess today and again in a few days without looking at the first number.",
+      "When the stakes are high, ask one other person for their number before you share yours. Then average."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "You forecast 400 units. After listing why that could be wrong, you get 300. What number do you use, and what would be even better?",
+    "a": "Use 350, the average. Better still, average in an independent guess from someone else, because their errors differ from yours more than your own two guesses do."
+   },
+   "source": {
+    "name": "Herzog and Hertwig, The Wisdom of Many in One Mind, Psychological Science (2009)",
+    "url": "https://pure.mpg.de/pubman/item/item_2504710_7/component/file_2520393/SH_Wisdom_2009.pdf"
+   }
+  },
+  {
+   "id": "research-ideas-2026-12-26-3",
+   "deck": "ideas",
+   "date": "2026-12-26",
+   "createdAt": 1798285621543,
+   "title": "Volatility drag",
+   "topic": "Money and investing",
+   "summary": "Big ups and downs shrink your money even when they seem to cancel out. Lose 10% and then gain 10%, and you are down 1%, because the gain applies to a smaller amount. Funds that multiply daily moves make this drag much worse.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "A fund built to double an index's daily return: over four months the index rose 2%, yet the fund fell 6%, according to US regulators.",
+      "A fund built to deliver twice the opposite of that index's daily return: it fell 25% over the same four months. Both the fund betting up and the fund betting down lost money.",
+      "A fund built to triple an index's daily return: during a period when the index gained about 8%, the fund fell 53%. The matching fund that bet against the index fell 90%."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Check your accounts for funds with \"2x\", \"3x\", \"ultra\" or \"inverse\" in the name. Read whether the goal is stated as a daily return.",
+      "Do the recovery math on one holding: a 20% loss needs a 25% gain to get back to even, and a 50% loss needs 100%.",
+      "When you compare two investments, look at the actual growth of $10,000 over the years, not the simple average of yearly returns."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "An index falls 10% one day and rises 10% the next. How does a 2x daily fund end up, starting from $1,000?",
+    "a": "At $960. It drops 20% to $800, then gains 20% of $800, which is $160. The index lost 1%, but the fund lost 4%, not 2%. This is general education, not personal financial advice."
+   },
+   "source": {
+    "name": "SEC and FINRA investor alert on leveraged and inverse ETFs, Investor.gov",
+    "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/sec-finra"
+   }
+  },
+  {
+   "id": "research-parenting-2026-12-26-1",
+   "deck": "parenting",
+   "date": "2026-12-26",
+   "createdAt": 1798285623543,
+   "title": "Vegetables go first",
+   "topic": "Healthy eating",
+   "summary": "Serve a small portion of vegetables by itself at the start of the meal, while she is hungriest. In a Penn State study of 51 preschoolers, a first course of carrots raised the total vegetables they ate at lunch. The carrots did not reduce the broccoli they ate later.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "At 3, a plate with pasta and broccoli is an easy choice, and the pasta usually wins. When the vegetable arrives alone, it has no competition. In the study, children ate about 20 grams of vegetables with no first course, 44 grams after a 30 gram carrot starter (about 1 ounce), and 58 grams after a 60 gram one. It was one daycare and one type of meal, so treat it as a promising trick, not a guarantee."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"Dinner is almost ready. Here's our veggie starter.\"",
+      "\"I'm having mine too. Mine is crunchy. How is yours?\"",
+      "\"You don't have to eat it. It's here if you want it.\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Open a veggie cafe. Let her choose a small bowl and carry it to the table. Put in a few pieces of soft cooked carrot or another vegetable she sometimes accepts, cut small. Sit down with your own bowl and eat together for up to 10 minutes. Then bring out the rest of dinner, whether or not her bowl is empty."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of making dinner depend on finishing the starter, bring the meal out either way.",
+      "Instead of a big bowl, start with about an ounce. You can always offer more.",
+      "Instead of raw carrot sticks or chunks, which are a choking risk at 3, serve them cooked soft and cut small while she sits."
+     ]
+    },
+    {
+     "label": "When to check with her pediatrician",
+     "text": "Check in if she gags or chokes often, drops whole food groups, is losing weight, or if meals are a daily worry for you."
+    }
+   ],
+   "quiz": {
+    "q": "She ignores the carrots for 10 minutes, then dinner is ready. What do you do?",
+    "a": "Serve dinner calmly and try the starter again tomorrow. The method works by offering vegetables when she is hungry and nothing competes. Pressure would add a fight to a food you want her to like."
+   },
+   "source": {
+    "name": "Spill and colleagues, Eating vegetables first, American Journal of Clinical Nutrition (2010)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2854901"
+   }
+  },
+  {
+   "id": "research-parenting-2026-12-26-2",
+   "deck": "parenting",
+   "date": "2026-12-26",
+   "createdAt": 1798285622543,
+   "title": "Trade one show for outside time",
+   "topic": "Too much TV time",
+   "summary": "You can work on TV time by adding something, not only by taking it away. A study of 885 children in Japan linked more screen time at age 2 to weaker daily living skills at 4. Outdoor play accounted for almost a fifth of that link, which suggests that playing outside may soften it.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "Preschoolers learn through their whole body: climbing, carrying, balancing, meeting other kids. The American Academy of Pediatrics suggests at least 3 hours of physical activity a day at ages 3 to 5, spread through the day. In the Japanese study, children who played outside more also had better social skills at 4. The study shows a link, not proof of cause, but outside time is a good trade either way."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"The show is done. Boots or sneakers for our outside time?\"",
+      "\"Let's go find three things that are cold.\"",
+      "\"You're the leader. Which way do we go?\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Take a flashlight walk. Bundle up, hand her a flashlight, and walk near home holding hands. Ask her to find something round, something shiny and something that makes a sound. If the weather is bad, turn the lights down and do the same hunt indoors."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of announcing \"no more TV,\" name what comes next: \"After this show, we go outside.\"",
+      "Instead of waiting for a free afternoon, use 10 minutes before dinner.",
+      "Instead of watching from a bench with your phone, join in. She copies what you enjoy."
+     ]
+    },
+    {
+     "label": "When to check with her pediatrician",
+     "text": "Ask if she tires much faster than other kids, often trips or falls, avoids running and climbing, or has lost a skill she used to have."
+    }
+   ],
+   "quiz": {
+    "q": "It is a busy day and she already watched two shows. What is one useful move?",
+    "a": "Add a short outside trip at a predictable time, such as right before dinner. It replaces some screen time and gives her movement and practice with real life. Small and regular beats rare and long."
+   },
+   "source": {
+    "name": "Osaka University, Getting kids outdoors can reduce the negative effects of screen time",
+    "url": "https://resou.osaka-u.ac.jp/en/research/2023/20230124_1"
+   }
+  },
+  {
+   "id": "research-parenting-2026-12-26-3",
+   "deck": "parenting",
+   "date": "2026-12-26",
+   "createdAt": 1798285621543,
+   "title": "Be the sportscaster, not the coach",
+   "topic": "The dad growing as a parent",
+   "summary": "For a few minutes a day, let her run the game while you describe what she does. The CDC calls this child-led play and says it builds independence, confidence and your connection. Your job is to follow, copy and comment, without steering.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "Much of a 3-year-old's day is decided by adults. A short time when she leads gives her practice making choices and shows that her ideas matter to you. Describing her actions out loud also gives her words for what she is doing, and CDC says it supports attention and vocabulary."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"You're putting the blue block on top. Now it's really tall!\"",
+      "\"You made the bear go to sleep. I'll make mine sleep too.\"",
+      "\"I like how gently you put that down.\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Put your phone in another room. Set out blocks, crayons and paper, or plastic pots and pans. Tell her she is in charge. Start with 5 minutes: copy what she does, describe it like a sports announcer, and repeat what she says. End with a hug or high-five and one specific thing you enjoyed. Try the same time tomorrow."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of asking \"What color is that?\", say what you see: \"You picked the red one.\"",
+      "Instead of suggesting a better way to build it, copy her way.",
+      "Instead of correcting a small whine, keep describing the play. If something is dangerous or destructive, stop it right away."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "She colors a dog green. What does the sportscaster say?",
+    "a": "Something like \"You're making the dog green, all the way down to his feet.\" It shows attention without a quiz or a correction. Asking \"Are dogs green?\" would take the lead away from her."
+   },
+   "source": {
+    "name": "CDC, Tips for Child-led Play",
+    "url": "https://cdc.gov/parenting-toddlers/communication/child-led-play.html"
+   }
   }
  ]
 }
