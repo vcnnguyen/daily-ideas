@@ -53,6 +53,33 @@
    "topic": "Communication",
    "cloth": "blue",
    "art": "speech"
+  },
+  {
+   "id": "2026-12-27-1",
+   "date": "2026-12-27",
+   "title": "A Guide to the Good Life",
+   "author": "William B. Irvine",
+   "topic": "Philosophy for daily life",
+   "cloth": "cream",
+   "art": "sun"
+  },
+  {
+   "id": "2026-12-27-2",
+   "date": "2026-12-27",
+   "title": "The Wright Brothers",
+   "author": "David McCullough",
+   "topic": "History and biography",
+   "cloth": "blue",
+   "art": "plane"
+  },
+  {
+   "id": "2026-12-27-3",
+   "date": "2026-12-27",
+   "title": "Make It Stick",
+   "author": "Peter C. Brown, Henry L. Roediger III and Mark A. McDaniel",
+   "topic": "Creativity and learning",
+   "cloth": "yellow",
+   "art": "mind"
   }
  ]
 }
