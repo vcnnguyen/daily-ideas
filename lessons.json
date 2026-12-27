@@ -5215,6 +5215,362 @@
     "name": "CDC, Tips for Child-led Play",
     "url": "https://cdc.gov/parenting-toddlers/communication/child-led-play.html"
    }
+  },
+  {
+   "id": "research-ai-2026-12-27-1",
+   "deck": "ai",
+   "date": "2026-12-27",
+   "createdAt": 1798372026966,
+   "title": "Run new agents in shadow mode",
+   "topic": "Agent reliability and evaluation",
+   "summary": "In shadow mode, an agent handles real live cases but its output is never acted on. You grade it next to your current process, then decide whether it has earned control. Anthropic's December 2026 guide from its forward deployed engineers says to get there as early as possible.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "Test data misses the mess of production: odd orders, slow APIs, missing fields. Shadow mode shows those integration problems, plus real cost and latency, with no customer at risk. It also tells you where to launch first. The guide suggests starting a phased rollout with the case types where the agent did best in shadow mode, and reducing human review only as it earns trust."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Pick one agent you plan to change or add, such as refunds or ad budgets. Swap its write tools for versions that only log the action it wanted to take.",
+      "Run it on live cases beside the current agent for a week. Grade both with the same rubric, and save every miss as a new eval case.",
+      "Go live with its strongest case type only. Write a rollback trigger you could act on without thinking, for example \"two wrong refunds in one day means the old version comes back.\""
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Grading only the new agent. Without scoring the current process on the same rubric, you can't tell whether it is an improvement.",
+      "Leaving one real write tool connected. Block writes in your tool code, not just in the prompt."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your new pricing agent scores 95% on your test set. Why still run it in shadow mode?",
+    "a": "The test set can't show live data problems, true cost per case, or slow integrations. Shadow mode does, and it shows which case types are safe to launch first."
+   },
+   "source": {
+    "name": "Claude by Anthropic, How Anthropic's engineers turn ideas into AI agents",
+    "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents"
+   }
+  },
+  {
+   "id": "research-ai-2026-12-27-2",
+   "deck": "ai",
+   "date": "2026-12-27",
+   "createdAt": 1798372025966,
+   "title": "Re-test every effort level on a new model",
+   "topic": "Cost and speed",
+   "summary": "When you upgrade a model, don't carry over your old effort setting. A newer model at lower effort can match the older one at higher effort, for fewer tokens. Anthropic's December 17, 2026 article shows this with results from several customer teams.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "Trading firm Optiver gave models an 88-question exam, five runs per effort level. Opus 5.5 at medium scored 75.7%, against 75.0% for Opus 5 at extra-high, with 53% fewer output tokens. Factory saw Opus 5.5 at medium match Opus 5 at high with 20 to 25% fewer output tokens. Opus 5.6 and Sonnet 5.6 arrived on December 21, so your current settings may be out of date. These numbers are for earlier models, so measure your own."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Choose your most expensive agent and collect 20 real past tasks with a clear quality bar for each.",
+      "Run them at every effort level on the new model, at least three times each. Record quality, output tokens, time and tool calls.",
+      "Set each agent to the lowest effort that clears the bar, as Deloitte does per task type. Let the orchestrator and simple workers have different settings."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Comparing old and new models at the same effort name only. \"High\" on one model is not the same amount of work as \"high\" on another.",
+      "Tracking one kind of error. Deloitte counts both missed bugs and false alarms, because scoring just one can reward the wrong behavior."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "A new model at low effort meets your quality bar, and high effort scores one point more at triple the tokens. Which do you pick for a routine tagging agent?",
+    "a": "Low effort. It clears the bar, and a one-point gap may just be noise between runs. Save higher effort for tasks where the lower levels fail."
+   },
+   "source": {
+    "name": "Claude by Anthropic, How six teams evaluate new models",
+    "url": "https://claude.com/resources/articles/how-teams-evaluate-new-models"
+   }
+  },
+  {
+   "id": "research-ai-2026-12-27-3",
+   "deck": "ai",
+   "date": "2026-12-27",
+   "createdAt": 1798372024966,
+   "title": "Switch models without cleaning the history",
+   "topic": "Context and memory management",
+   "summary": "If an agent moves between Claude models mid-conversation, change only the model ID and keep sending the full history. The API leaves out thinking blocks the new model can't read, without an error or a charge for them. If you strip them yourself, that reasoning is gone for good.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "Orchestrators often start on a cheap model and escalate hard cases. Newer Claude models tie each thinking block to the model, the account and everything before it. Keep the stored history untouched and the first model can read its own reasoning again when you switch back. The model you switch to may work without the earlier reasoning, even if it is more capable, so it helps to hand over key facts in plain text."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Find any code in your orchestrator that deletes thinking blocks or keeps a separate history per model. Replace it with one append-only history.",
+      "Before an escalation, have the first agent write a short visible handoff: goal, decisions made, open questions. Text carries over even when thinking doesn't.",
+      "Log the response's input_transformations field on each switch. It lists the thinking blocks that were dropped, so you can see what the new model never saw."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Sending thinking type \"enabled\" to a preserved-thinking model. It returns a 400 error, so send \"adaptive\" instead.",
+      "Moving a conversation to another account's API key. Thinking from recent models such as Opus 5.6 and Sonnet 5.6 is silently dropped unless the accounts are linked."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your support agent escalates to a stronger model, then hands back. Should you strip thinking blocks before each switch?",
+    "a": "No. Send everything unchanged. The API skips what a model can't read, and the first model gets its reasoning back on return."
+   },
+   "source": {
+    "name": "Claude Platform Docs, Preserved thinking",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking"
+   }
+  },
+  {
+   "id": "research-ideas-2026-12-27-1",
+   "deck": "ideas",
+   "date": "2026-12-27",
+   "createdAt": 1798372026966,
+   "title": "Open with a precise number",
+   "topic": "Business and ecommerce",
+   "summary": "A first offer of $5,015 can pull a deal closer to your number than a flat $5,000. People read a precise figure as a sign that you did your homework, so they push back less. It works best with non-experts, and it can backfire with professionals.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "Columbia Business School: in role-play deals with 1,254 people, such as buying jewelry or selling a used car, those who opened with a precise number were seen as better informed and won bigger concessions.",
+      "Zillow listings: the same researchers found only 2% of sellers listed a home at an exact dollar amount. Most people round without thinking about it.",
+      "Real estate agents: in a later study, 230 amateurs and 223 agents judged a home priced around 980,000 euros. More precision kept moving the amateurs, but prices down to the cent lowered what the agents were willing to pay."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Before your next supplier quote, work out your real target from cost, freight and margin. Offer that figure, such as $4.35 a unit, instead of rounding to $4.50.",
+      "Add one sentence of proof: \"That is based on 2,000 units and our current freight cost.\" Experts respond better to precision when you give a reason.",
+      "When someone opens with a very exact number, ask \"How did you get to that?\" before you counter. The number may be solid, or it may only sound solid."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "You are negotiating with a veteran freight broker. Should you offer $3,187.42 with no explanation?",
+    "a": "Probably not. Experts do not take unexplained extra precision as a sign of know-how, and it can lower what they offer. Use a moderately precise figure like $3,190 and say how you got it."
+   },
+   "source": {
+    "name": "Harvard Program on Negotiation, When Forming First Offers, Take Precision into Account",
+    "url": "https://www.pon.harvard.edu/daily/dealmaking-daily/forming-first-offers-take-precision-account-nb/?amp"
+   }
+  },
+  {
+   "id": "research-ideas-2026-12-27-2",
+   "deck": "ideas",
+   "date": "2026-12-27",
+   "createdAt": 1798372025966,
+   "title": "The region-beta paradox",
+   "topic": "Psychology and decision making",
+   "summary": "Mildly bad situations can last longer than truly bad ones. Real pain pushes us to act or to make peace with it, while a small annoyance never crosses the line that triggers a fix. So the \"not that bad\" problem can end up costing you more.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "Harvard's Daniel Gilbert and colleagues, 2004: people expected to dislike someone who hurt them a lot for longer than someone who hurt them a little. The opposite happened.",
+      "The knee example: a shattered knee gets treated right away. A merely sore one can be ignored and ache for years.",
+      "Steven Levitt's coin toss study: volunteers flipped a virtual coin on big choices like quitting a job. Those told to make the change were more likely to do it, and were happier six months later than those told to stay put. They were volunteers from his website, so treat it as a hint, not proof."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "List three things in your business you describe as \"fine\" or \"annoying but okay\": a slow supplier, a clunky app, a weak product.",
+      "For each one, ask: if this is exactly the same in three years, how will I feel? Pick the one that bothers you most.",
+      "Set a tripwire for it, such as \"Two more late shipments and I get quotes from other suppliers.\" That gives a mild problem the trigger it lacks."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "One supplier fails badly once. Another is a little late every month. Which is more likely to stay a problem, and why?",
+    "a": "The slightly late one. A big failure makes you act right away. Small delays never feel urgent, so they go on and the cost adds up."
+   },
+   "source": {
+    "name": "Psyche, Why small annoyances can harm us more than big disruptions",
+    "url": "https://psyche.co/ideas/why-small-annoyances-can-harm-us-more-than-big-disruptions"
+   }
+  },
+  {
+   "id": "research-ideas-2026-12-27-3",
+   "deck": "ideas",
+   "date": "2026-12-27",
+   "createdAt": 1798372024966,
+   "title": "Money illusion",
+   "topic": "Money and investing",
+   "summary": "Money illusion is judging money by the number on it instead of what it can buy. A 5% raise feels better than a 2% raise, even when inflation makes the 5% worth less. The fix is to subtract inflation before you celebrate.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "The Ann and Barbara survey: both earn $30,000. Ann gets a 2% raise with no inflation, Barbara gets 5% with 4% inflation. Asked who does better economically, 71% correctly said Ann. Asked who is happier, 64% said Barbara.",
+      "A pricing experiment by economists Ernst Fehr and Jean-Robert Tyran: when payoffs were shown in face-value terms, not adjusted for prices, and people played against other people, only 5 of 44 fully adjusted their prices right after a money shock. Adjusting took about 12 rounds.",
+      "Housing: Markus Brunnermeier and Christian Julliard argued that falling inflation can feed home price run-ups when buyers confuse nominal and real costs. Inflation and nominal interest rates explained a large share of the mispricing they measured."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Compare your store's sales with the same month last year. Subtract your own average price increase to see whether you truly sold more.",
+      "Look at your savings account rate and subtract the latest inflation rate. That is roughly what your cash really earns before tax.",
+      "Pick one price or fee you have not changed in two years. Check how much your costs rose since then, and decide on purpose whether to keep it."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your sales rose 6% this year and you raised prices 8%. Did the business grow?",
+    "a": "In dollars, yes. In units, no: you sold about 2% less. Looking only at the sales total hides that."
+   },
+   "source": {
+    "name": "De Nederlandsche Bank Staff Report 115, Expectations and the Effects of Money Illusion (Fehr and Tyran)",
+    "url": "https://www.dnb.nl/media/w4zbapbk/staff-report-20115w_tcm47-146892.pdf"
+   }
+  },
+  {
+   "id": "research-parenting-2026-12-27-1",
+   "deck": "parenting",
+   "date": "2026-12-27",
+   "createdAt": 1798372026966,
+   "title": "The if-then warning you can keep",
+   "topic": "Tantrums and discipline",
+   "summary": "When she does something that is not okay, give one calm if-then warning, then follow through right away if it happens again. The CDC's advice is to warn only when you are ready to do what you said. Small and certain works better than big and empty.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "She is still learning how actions and results connect. The CDC says a consequence should come right after the behavior so she can tell what caused it. It also notes that if a tantrum changes your answer, she learns that loud crying works. Being predictable is what teaches her, not being harsh."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"If you throw the car again, then I'm going to put it away.\"",
+      "\"You threw it, so the car is taking a break. I know you're sad. I'm right here.\"",
+      "\"You rolled the car on the floor. That's how we play with it!\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Play the if-then game when everyone is happy. Take turns making silly rules: \"If I touch my nose, then you jump!\" Do what you said every time. Then let her make the rules for you. She practices linking \"if\" to \"then,\" and sees that your words come true."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of a threat you won't keep, like canceling the whole weekend, pick something small you can do in the next minute.",
+      "Instead of repeating the warning again and again, say it once and act calmly.",
+      "Instead of staying upset afterward, go back to normal. Show her what to do and praise her when she does it."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "You said, \"If you throw blocks again, then I'll put them away.\" She throws one and starts to scream. What now?",
+    "a": "Put the blocks away calmly and comfort her while she is upset. Kindness is fine, but giving the blocks back because she screams teaches her that screaming works."
+   },
+   "source": {
+    "name": "CDC, Essentials for Parenting Toddlers and Preschoolers, Tips for Responding to Behavior",
+    "url": "https://www.cdc.gov/parenting-toddlers/discipline-consequences/consequences.html"
+   }
+  },
+  {
+   "id": "research-parenting-2026-12-27-2",
+   "deck": "parenting",
+   "date": "2026-12-27",
+   "createdAt": 1798372025966,
+   "title": "Meet the vegetable in a book first",
+   "topic": "Healthy eating",
+   "summary": "Looking at a photo book about a new vegetable can make toddlers more open to eating it. In University of Reading research, parents and toddlers shared a short picture book for about 5 minutes a day over two weeks. The children then ate more of that vegetable than of a comparison one.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "Being wary of new foods is common in toddlers. Seeing a food again and again in a relaxed moment makes it familiar before it is on her plate. In the 2014 study, children aged 20 to 24 months also needed less encouragement to taste the vegetable from their book. She is a little older, so treat this as a good experiment, not a guarantee."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"Look, this is a leek. It grows in the ground. What does it look like to you?\"",
+      "\"Hey, that's the leek from our book! Want to touch it or smell it?\"",
+      "\"You can taste it if you like.\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Make a tiny book together. Pick one vegetable she doesn't know. Fold two sheets of paper and fill the pages with photos from a grocery flyer, printed pictures or your own drawings: growing, whole, cut open, cooked, being eaten. Read it at bedtime for two weeks, then serve that vegetable."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of using the book to push (\"See, now you have to eat it\"), just enjoy the pictures.",
+      "Instead of covering ten vegetables at once, stick with one for two weeks.",
+      "Instead of giving up after one refused bite, keep reading and offer a small taste again another day."
+     ]
+    },
+    {
+     "label": "When to check with her pediatrician",
+     "text": "Check in if she is losing weight, gags or chokes often, refuses whole groups of foods, or if mealtimes worry you."
+    }
+   ],
+   "quiz": {
+    "q": "Why pick a vegetable she doesn't know, rather than one she already refuses?",
+    "a": "The effect was clearest for unfamiliar foods. The book makes something new feel known, before she has decided that she doesn't like it."
+   },
+   "source": {
+    "name": "Frontiers in Psychology, Let's look at leeks! (Heath, Houston-Price and Kennedy, 2014)",
+    "url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2014.00191"
+   }
+  },
+  {
+   "id": "research-parenting-2026-12-27-3",
+   "deck": "parenting",
+   "date": "2026-12-27",
+   "createdAt": 1798372024966,
+   "title": "Fix the chair before the fork",
+   "topic": "Self-feeding",
+   "summary": "If she slides around, dangles her feet or reaches up to the table, feeding herself is much harder. Children's occupational therapists at NHS Borders in Scotland start with how a child sits. A steady body frees her hands to work on the spoon and fork.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "Adult chairs are far too big for a 3-year-old. When her feet hang and the table is high, she has to work at staying upright while also steering a fork. The CDC lists using a fork as a milestone by age 3, so this is a good time to make practice easier."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"Let's build your special eating seat. Are your feet on the step?\"",
+      "\"Feet down, bottom back, ready to scoop!\"",
+      "\"You set out the spoons. Thank you, now we're ready.\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Do a seat check before dinner. Aim for hips bent at about a right angle, bottom and back supported, feet flat on something, and elbows resting comfortably at table height. Use a firm cushion or rolled towel behind her, and a sturdy box or step stool under her feet. Clear away toys and extra dishes. Then let her put out the spoons and feed herself the first few bites. Stay beside her the whole time."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of stacking wobbly pillows, use one firm support and make sure the chair can't tip or slide.",
+      "Instead of telling her to sit still over and over, check whether her feet have somewhere to rest.",
+      "Instead of a crowded table, put out just her plate, cup and cutlery. A damp cloth under the plate can help stop it from sliding."
+     ]
+    },
+    {
+     "label": "When to check with her pediatrician",
+     "text": "Talk with her pediatrician if she isn't using a fork or spoon yet, has trouble sitting steadily, coughs or gags often at meals, or has lost a skill she used to have."
+    }
+   ],
+   "quiz": {
+    "q": "She keeps kneeling and wriggling at dinner and asks you to feed her. What do you check first?",
+    "a": "Her seat. Look for supported feet, a supported back and a table at elbow height. If she is working to stay balanced, she has less control left for the spoon."
+   },
+   "source": {
+    "name": "NHS Borders Children and Young People's Occupational Therapy, cutlery skills advice",
+    "url": "https://www.nhsborders.scot.nhs.uk/media/1001863/RFA-Cutlery.pdf"
+   }
   }
  ]
 }
