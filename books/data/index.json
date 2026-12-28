@@ -80,6 +80,33 @@
    "topic": "Creativity and learning",
    "cloth": "yellow",
    "art": "mind"
+  },
+  {
+   "id": "2026-12-28-1",
+   "date": "2026-12-28",
+   "title": "The Scout Mindset",
+   "author": "Julia Galef",
+   "topic": "Psychology and thinking",
+   "cloth": "cream",
+   "art": "magnifier"
+  },
+  {
+   "id": "2026-12-28-2",
+   "date": "2026-12-28",
+   "title": "An Immense World",
+   "author": "Ed Yong",
+   "topic": "Science",
+   "cloth": "green",
+   "art": "butterfly"
+  },
+  {
+   "id": "2026-12-28-3",
+   "date": "2026-12-28",
+   "title": "Company of One",
+   "author": "Paul Jarvis",
+   "topic": "Business and ecommerce",
+   "cloth": "pink",
+   "art": "boat"
   }
  ]
 }
