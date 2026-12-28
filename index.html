@@ -202,10 +202,10 @@ const nice=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).t
 let deck='ideas';try{deck=localStorage.getItem('deck')||'ideas'}catch(e){}
 if(!DECKS.some(d=>d.id===deck))deck='ideas';
 let curId=null,idx=0,lessons=[],saved=new Map(),db=null,loaded=false,busy=false,pendingId=null;
-/* Art: calm shapes with one plant, s/<deck>-0..47.webp. Pictures go to a deck's lessons in order, oldest first, so neighbours never share a plant or colour. */
+/* Art: a soft picture of what the lesson is about, s/<art>-<colour 0..6>.webp. `art` comes from lessons.json; colours follow a deck's order, so neighbours differ. */
 let artFor=new Map(),artSrc=null;
 function assignArt(){if(artSrc===lessons)return;artSrc=lessons;artFor=new Map();
-  for(const d of DECKS)lessons.filter(l=>l.deck===d.id).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)||a.id.localeCompare(b.id)).forEach((l,i)=>artFor.set(l.id,d.id+'-'+i%48))}
+  DECKS.forEach((d,k)=>lessons.filter(l=>l.deck===d.id).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)||a.id.localeCompare(b.id)).forEach((l,i)=>artFor.set(l.id,(/^[a-z0-9]+$/.test(l.art||'')?l.art:'bulb')+'-'+(i*3+k*2)%7)))}
 const kind=s=>/words to say/i.test(s)?'say':/activity/i.test(s)?'act':/ways to use|try it/i.test(s)?'todo':/not to do|mistakes/i.test(s)?'avoid':'plain';
 const ticks={get(k){try{return localStorage.getItem('tick:'+k)==='1'}catch(e){return false}},set(k,v){try{v?localStorage.setItem('tick:'+k,'1'):localStorage.removeItem('tick:'+k)}catch(e){}}};
 const svgInto=(n,s)=>{n.insertAdjacentHTML('afterbegin',s);return n};
@@ -214,7 +214,7 @@ let step=0,stepsN=1,shown=false,all=false,open=false,limit=10,wallKey='',turning
 const split=t=>{const c=t.match(/^([^:.!?"]{2,42}):\s+(.+)$/s);if(c)return[c[1],c[2][0].toUpperCase()+c[2].slice(1)];const m=t.match(/^(.{14,}?[a-z0-9)"][.!?]["']?)\s+(?=["'A-Z0-9])(.+)$/s);return m?[m[1],m[2]]:['',t]};
 const rich=(n,t)=>{const [a,b]=split(t);if(a)n.append(el('b',null,a));n.append(b);return n};
 const lead=t=>{const m=(t||'').match(/^(.{25,}?[a-z0-9)"][.!?])\s+(?=["'A-Z0-9])(.+)$/s);return m?[m[1],m[2]]:[t||'','']};
-const art=(l,pos,lazy)=>{assignArt();return `<img src="s/${artFor.get(l.id)||'ideas-0'}.webp" alt="" ${lazy?'loading="lazy"':''} style="object-position:${pos??50}% 50%">`};
+const art=(l,pos,lazy)=>{assignArt();return `<img src="s/${artFor.get(l.id)||'bulb-0'}.webp" alt="" ${lazy?'loading="lazy"':''} style="object-position:${pos??50}% 50%">`};
 function tile(l,label,go,cls,sum){const b=el('button','tile'+(cls?' '+cls:''));b.type='button';svgInto(b,art(l,null,true));const d=el('div');d.append(el('strong',null,l.title));if(sum)d.append(el('p',null,sum));d.append(el('span',null,label));b.append(d);b.onclick=go;return b}
 function showWall(list){const key=deck+limit+list.map(l=>l.id+(l.learned?1:0)).join();if(key===wallKey)return;wallKey=key;
   $('more').hidden=list.length<=limit;

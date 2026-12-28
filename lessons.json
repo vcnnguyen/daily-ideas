@@ -36,7 +36,8 @@
    "summary": "When an app has to use Claude's answer, ask for JSON with fixed field names. A paragraph is for people to read. Fields are something code can put on the right place on the screen every time.",
    "title": "Ask for data, not prose",
    "topic": "Building apps",
-   "id": "ai-2026-12-11"
+   "id": "ai-2026-12-11",
+   "art": "abacus"
   },
   {
    "date": "2026-12-11",
@@ -70,7 +71,8 @@
    "summary": "Add a third option that almost nobody will choose, and it can change which of the other two people buy. The decoy is placed so the option you want people to pick looks like an obvious deal next to it.",
    "title": "The decoy effect",
    "topic": "Business and pricing",
-   "id": "ideas-2026-12-11"
+   "id": "ideas-2026-12-11",
+   "art": "cups3"
   },
   {
    "date": "2026-12-11",
@@ -111,7 +113,8 @@
    "summary": "Instead of giving an order, offer two choices you'd be happy with either way. She gets some control, you get the outcome you need, and a lot of power struggles never start.",
    "title": "Two good choices",
    "topic": "Discipline and guidance",
-   "id": "parenting-2026-12-11"
+   "id": "parenting-2026-12-11",
+   "art": "clothesline"
   },
   {
    "date": "2026-12-12",
@@ -149,7 +152,8 @@
    "summary": "One or two examples of what you want usually do more than a paragraph of description. Claude copies the length, tone and structure of your examples very closely.",
    "title": "Show, don't just tell: examples in prompts",
    "topic": "Prompting",
-   "id": "ai-2026-12-12"
+   "id": "ai-2026-12-12",
+   "art": "easel"
   },
   {
    "date": "2026-12-12",
@@ -184,7 +188,8 @@
    "summary": "Before a big decision, imagine it is a year later and the plan has failed badly. Then write down every reason it failed. Because the failure feels like a fact, your brain stops defending the plan and starts finding the weak spots.",
    "title": "The pre-mortem",
    "topic": "Decision making",
-   "id": "ideas-2026-12-12"
+   "id": "ideas-2026-12-12",
+   "art": "umbrella"
   },
   {
    "date": "2026-12-12",
@@ -229,7 +234,8 @@
    "summary": "When she is upset, calmly put her feeling into words before you correct anything. Naming a feeling helps settle the emotional part of the brain, and it teaches her the words she'll eventually use instead of screaming.",
    "title": "Name it to tame it",
    "topic": "How to talk to her",
-   "id": "parenting-2026-12-12"
+   "id": "parenting-2026-12-12",
+   "art": "faces"
   },
   {
    "createdAt": 1797200830000,
@@ -267,7 +273,8 @@
    "summary": "Since December 9, 2026, the Messages API lets your app answer a slow custom tool call right away with a tool_result whose status is running. Claude keeps working on other calls or replies, and you send the final result later. The API keeps no connection or timer, so your app tracks every running call.",
    "title": "Async tools for slow jobs",
    "topic": "Tool use",
-   "id": "research-ai-2026-12-13-1"
+   "id": "research-ai-2026-12-13-1",
+   "art": "hourglass"
   },
   {
    "createdAt": 1797200820000,
@@ -305,7 +312,8 @@
    "summary": "Dynamic workflows (beta, October 2026) let a Managed Agent write a small program that fans work out to many agent threads, passes results between them, and runs in the background. Each thread has its own history but shares the session's files. When the run ends, the primary agent reads the outcome and reports back.",
    "title": "Dynamic workflows in Managed Agents",
    "topic": "Multi-agent orchestration",
-   "id": "research-ai-2026-12-13-2"
+   "id": "research-ai-2026-12-13-2",
+   "art": "flow"
   },
   {
    "createdAt": 1797200810000,
@@ -343,7 +351,8 @@
    "summary": "Since December 9, 2026, custom tools in Managed Agents can carry a permission policy: auto (the server allows, denies or asks), always_ask (you approve every call) or always_allow. Your app checks each call's evaluated_permission before running it. A server denial is final.",
    "title": "Permission policies for custom tools",
    "topic": "Agent reliability",
-   "id": "research-ai-2026-12-13-3"
+   "id": "research-ai-2026-12-13-3",
+   "art": "gate"
   },
   {
    "createdAt": 1797200830000,
@@ -378,7 +387,8 @@
    "summary": "Customers do not buy products, they hire them to get a job done in their life. Clayton Christensen argued that asking what job a customer is trying to get done explains purchases better than demographics or product features. Once you know the job, you know what to improve and who you really compete with.",
    "title": "Jobs to be done",
    "topic": "Business and ecommerce",
-   "id": "research-ideas-2026-12-13-1"
+   "id": "research-ideas-2026-12-13-1",
+   "art": "milkshake"
   },
   {
    "createdAt": 1797200820000,
@@ -413,7 +423,8 @@
    "summary": "When we forecast a project, we naturally take the inside view: we picture our own plan and its details, and we end up too optimistic. The outside view, also called reference class forecasting, starts with how similar past projects actually turned out, then adjusts for what makes yours different. Daniel Kahneman and Dan Lovallo showed it gives far more realistic estimates.",
    "title": "The outside view",
    "topic": "Decision making",
-   "id": "research-ideas-2026-12-13-2"
+   "id": "research-ideas-2026-12-13-2",
+   "art": "telescope"
   },
   {
    "createdAt": 1797200810000,
@@ -448,7 +459,8 @@
    "summary": "If you have a chunk of cash to invest, putting it in all at once has historically beaten spreading it out over months about two thirds of the time, because markets rise more often than they fall. Spreading it out mainly buys emotional comfort, and it is worth that only if it keeps you from sitting in cash.",
    "title": "Lump sum beats cost averaging (usually)",
    "topic": "Money and investing",
-   "id": "research-ideas-2026-12-13-3"
+   "id": "research-ideas-2026-12-13-3",
+   "art": "coins"
   },
   {
    "createdAt": 1797200830000,
@@ -496,7 +508,8 @@
    "summary": "Tantrums are a normal part of development and peak between ages 1 and 3. The AAP suggests staying calm, offering control over small things during the storm, and setting her up to succeed with food and sleep. Tantrums usually ease after 3, though they do not vanish.",
    "title": "Small choices during a tantrum",
    "topic": "Tantrums",
-   "id": "research-parenting-2026-12-13-1"
+   "id": "research-parenting-2026-12-13-1",
+   "art": "boots"
   },
   {
    "createdAt": 1797200820000,
@@ -544,7 +557,8 @@
    "summary": "Toddlers often need 10 or more tastes of a new food before they accept it, says the AAP. Picky eating is a normal stage. Your job is to keep calmly offering healthy foods; her job is to decide whether and how much to eat.",
    "title": "Ten tastes before a yes",
    "topic": "Healthy eating",
-   "id": "research-parenting-2026-12-13-2"
+   "id": "research-parenting-2026-12-13-2",
+   "art": "broccoli"
   },
   {
    "createdAt": 1797200810000,
@@ -592,7 +606,8 @@
    "summary": "The CDC lists using a fork as a milestone most children reach by 3. Self-feeding is a skill built through daily practice, and it gets messy before it gets tidy. Letting her do it, with you nearby, builds hand muscles and confidence.",
    "title": "Hand her the fork",
    "topic": "Self-feeding",
-   "id": "research-parenting-2026-12-13-3"
+   "id": "research-parenting-2026-12-13-3",
+   "art": "dinner"
   },
   {
    "createdAt": 1797248400000,
@@ -630,7 +645,8 @@
    "summary": "Anthropic's November 2026 post breaks agent memory into layers: raw transcripts, memory notes, structured representations like wikis, a small injected top layer, and dreaming, an offline pass that cleans and reorganizes memory. Its results show that less, better curated memory often beats recording everything.",
    "title": "Memory as a hierarchy, plus dreaming",
    "topic": "Context and memory",
-   "id": "research-ai-2026-12-14-1"
+   "id": "research-ai-2026-12-14-1",
+   "art": "drawers"
   },
   {
    "createdAt": 1797248340000,
@@ -668,7 +684,8 @@
    "summary": "Claude Haiku 5.5, released October 2026, is Anthropic's fast, cheap model at $0.10 per million input tokens and $0.50 per million output tokens for prompts up to 100k. Anthropic says it pairs well with Opus 5.5 or Sonnet 5.5 as a subagent for narrow jobs.",
    "title": "Haiku 5.5 as your subagent",
    "topic": "Cost and speed",
-   "id": "research-ai-2026-12-14-2"
+   "id": "research-ai-2026-12-14-2",
+   "art": "hummingbird"
   },
   {
    "createdAt": 1797248280000,
@@ -706,7 +723,8 @@
    "summary": "In October 2026 Anthropic donated Agent Skills to the Agentic AI Foundation under the Linux Foundation, where MCP already lives. A skill is a folder with a SKILL.md file plus scripts or references that teaches an agent a task. More than 70 agent platforms, including ChatGPT, Cursor and GitHub Copilot, support it.",
    "title": "Agent Skills is now an open standard",
    "topic": "Tool use and skills",
-   "id": "research-ai-2026-12-14-3"
+   "id": "research-ai-2026-12-14-3",
+   "art": "toolbox"
   },
   {
    "createdAt": 1797248400000,
@@ -741,7 +759,8 @@
    "summary": "People speed up as they get closer to a goal. Even fake progress, like a loyalty card that starts with two free stamps, makes customers finish faster. You can use this to design rewards, checkouts and onboarding that people actually complete.",
    "title": "The goal-gradient effect",
    "topic": "Business and ecommerce",
-   "id": "research-ideas-2026-12-14-1"
+   "id": "research-ideas-2026-12-14-1",
+   "art": "stampcard"
   },
   {
    "createdAt": 1797248340000,
@@ -776,7 +795,8 @@
    "summary": "Noise is the unwanted variability in professional judgments: the same case gets different answers depending on who looks at it, or when. Bias is everyone leaning the same wrong way; noise is errors scattering in all directions. Daniel Kahneman and Olivier Sibony argue that most organizations have far more of it than they realize.",
    "title": "Noise in judgment",
    "topic": "Decision making",
-   "id": "research-ideas-2026-12-14-2"
+   "id": "research-ideas-2026-12-14-2",
+   "art": "target"
   },
   {
    "createdAt": 1797248280000,
@@ -811,7 +831,8 @@
    "summary": "Funds report one return, but the average investor in those funds earns less because of when they buy and sell. Morningstar found the average dollar in US funds earned 8.7 percent a year over the 10 years ended 2025, while the funds themselves returned 9.9 percent. The 1.2 point gap is the cost of bad timing.",
    "title": "The investor return gap",
    "topic": "Money and investing",
-   "id": "research-ideas-2026-12-14-3"
+   "id": "research-ideas-2026-12-14-3",
+   "art": "chart"
   },
   {
    "createdAt": 1797248400000,
@@ -858,7 +879,8 @@
    "summary": "Stopping a show is hard for a 3-year-old, so the trick is to decide the ending before it starts and have the next activity ready. The AAP suggests no more than 1 hour a day of quality screen time at ages 2 to 5, watched together when you can.",
    "title": "One show, then the plan",
    "topic": "Too much TV time",
-   "id": "research-parenting-2026-12-14-1"
+   "id": "research-parenting-2026-12-14-1",
+   "art": "tvset"
   },
   {
    "createdAt": 1797248340000,
@@ -905,7 +927,8 @@
    "summary": "Serve and return is the back-and-forth between a child and a caring adult: she does or says something, you respond, and she responds again. Harvard researchers describe these exchanges as one of the main ways young brains build language and social skills.",
    "title": "Serve and return",
    "topic": "How to talk to her",
-   "id": "research-parenting-2026-12-14-2"
+   "id": "research-parenting-2026-12-14-2",
+   "art": "ballplay"
   },
   {
    "createdAt": 1797248280000,
@@ -948,7 +971,8 @@
    "summary": "How you praise a toddler shapes how she handles challenges years later. A study that filmed parents at home when kids were 1 to 3 found that more praise for effort and actions predicted kids who liked challenges at age 7 to 8.",
    "title": "Praise the effort, not the kid",
    "topic": "Building character",
-   "id": "research-parenting-2026-12-14-3"
+   "id": "research-parenting-2026-12-14-3",
+   "art": "easel"
   },
   {
    "createdAt": 1797334800000,
@@ -986,7 +1010,8 @@
    "summary": "Anthropic's December 2026 playbook says structure that helped older models now often just adds cost. In a test support desk, per-tool-call reviewers raised cost about 89% and forced verification lookups about 23%, with no accuracy gain. New audit commands find these patterns for you.",
    "title": "Unhobble your agent harness",
    "topic": "Agent reliability",
-   "id": "research-ai-2026-12-15-1"
+   "id": "research-ai-2026-12-15-1",
+   "art": "birdcage"
   },
   {
    "createdAt": 1797334740000,
@@ -1024,7 +1049,8 @@
    "summary": "Inline tools (beta header inline-tools-2026-09-15) let you define a new tool inside a mid-conversation system message with a tool_addition block. Because the tools array never changes, the cached prompt prefix stays intact.",
    "title": "Add tools mid-conversation",
    "topic": "Tool use and cost",
-   "id": "research-ai-2026-12-15-2"
+   "id": "research-ai-2026-12-15-2",
+   "art": "plug"
   },
   {
    "createdAt": 1797334680000,
@@ -1062,7 +1088,8 @@
    "summary": "Claude's OpenTelemetry export (beta) sends spans for each request, model call and tool use to tools like Langfuse, Datadog or Honeycomb. With full content on, you can read why a run failed and turn real traces into evals.",
    "title": "Trace your agents with OpenTelemetry",
    "topic": "Agent evaluation",
-   "id": "research-ai-2026-12-15-3"
+   "id": "research-ai-2026-12-15-3",
+   "art": "footprints"
   },
   {
    "createdAt": 1797334800000,
@@ -1097,7 +1124,8 @@
    "summary": "People value things more when they helped build them. In experiments, people who assembled a plain IKEA storage box bid 63% more for it than people handed the same box already built. The catch: the extra love only shows up when the work gets finished.",
    "title": "The IKEA effect",
    "topic": "Business and ecommerce",
-   "id": "research-ideas-2026-12-15-1"
+   "id": "research-ideas-2026-12-15-1",
+   "art": "chair"
   },
   {
    "createdAt": 1797334740000,
@@ -1132,7 +1160,8 @@
    "summary": "Customers do not remember an experience as an average. The order matters, and the ending sticks most. Service research by Chase and Dasu, summarized by McKinsey, says to get the bad parts over early, combine the pain, spread out the pleasure, and end on a high note.",
    "title": "Finish strong",
    "topic": "Psychology and decision making",
-   "id": "research-ideas-2026-12-15-2"
+   "id": "research-ideas-2026-12-15-2",
+   "art": "flagpeak"
   },
   {
    "createdAt": 1797334680000,
@@ -1167,7 +1196,8 @@
    "summary": "Investors everywhere hold far more of their own country's stocks than its share of the world market. Morningstar calls it a global habit driven by pride and 'investing in what you know,' not economics, and it quietly reduces diversification.",
    "title": "Home bias",
    "topic": "Money and investing",
-   "id": "research-ideas-2026-12-15-3"
+   "id": "research-ideas-2026-12-15-3",
+   "art": "cottage"
   },
   {
    "createdAt": 1797334800000,
@@ -1214,7 +1244,8 @@
    "summary": "You cannot make a 3-year-old stop a tantrum, but you fully control how you respond, and that shapes what she learns. Zero to Three explains that a parent's calm helps a child calm faster, while anger tends to add to her distress.",
    "title": "Your calm comes first",
    "topic": "Tantrums and the dad growing",
-   "id": "research-parenting-2026-12-15-1"
+   "id": "research-parenting-2026-12-15-1",
+   "art": "lotus"
   },
   {
    "createdAt": 1797334740000,
@@ -1261,7 +1292,8 @@
    "summary": "Kids eat more of food they helped make. In a 2018 study in Appetite, children ate about twice as much of a dish they prepared themselves as the same dish made by an adult. Giving her a real job in the kitchen can make vegetables more interesting.",
    "title": "Let her make it",
    "topic": "Healthy eating",
-   "id": "research-parenting-2026-12-15-2"
+   "id": "research-parenting-2026-12-15-2",
+   "art": "mixing"
   },
   {
    "createdAt": 1797334680000,
@@ -1304,7 +1336,8 @@
    "summary": "A 3-year-old is too young for budgets, but not for the skills under them. The CFPB says focus, persistence and seeing trade-offs are the foundation for saving and planning later, and that kids learn a lot just by hearing you think out loud.",
    "title": "Waiting is a money skill",
    "topic": "Family finances",
-   "id": "research-parenting-2026-12-15-3"
+   "id": "research-parenting-2026-12-15-3",
+   "art": "piggy"
   },
   {
    "createdAt": 1797421500000,
@@ -1342,7 +1375,8 @@
    "summary": "Since November 24, 2026, MCP elicitation is generally available in Claude and Claude Code. A server can pause mid-call to ask the user for input through a form or a link, then continue where it left off. It is built for sign-off on actions like spending money or deleting data.",
    "title": "Elicitation: let tools ask before acting",
    "topic": "Tool use and MCP",
-   "id": "research-ai-2026-12-16-1"
+   "id": "research-ai-2026-12-16-1",
+   "art": "speech"
   },
   {
    "createdAt": 1797421440000,
@@ -1380,7 +1414,8 @@
    "summary": "The tool search tool lets Claude discover tools on demand instead of loading every definition up front. You mark tools with defer_loading: true, and Claude searches by regex or BM25, then only the matching definitions load. Anthropic says this typically cuts tool-definition tokens by over 85%.",
    "title": "Tool search with deferred loading",
    "topic": "Context and cost",
-   "id": "research-ai-2026-12-16-2"
+   "id": "research-ai-2026-12-16-2",
+   "art": "magnifier"
   },
   {
    "createdAt": 1797421380000,
@@ -1418,7 +1453,8 @@
    "summary": "Anthropic's November 2026 guide on building strong evaluations is about safety, but its grading lessons apply to any agent eval. Keep rubrics to simple yes or no criteria, use a different model as grader, flag broken grades loudly, and check the grader against human labels before trusting its numbers.",
    "title": "Graders you can trust",
    "topic": "Agent evaluation",
-   "id": "research-ai-2026-12-16-3"
+   "id": "research-ai-2026-12-16-3",
+   "art": "scales"
   },
   {
    "createdAt": 1797421500000,
@@ -1453,7 +1489,8 @@
    "summary": "People are more likely to start working on a goal right after a time marker that feels like a new beginning, such as a Monday, the first of a month, a new year, a birthday or a holiday. Wharton researchers Hengchen Dai, Katherine Milkman and Jason Riis found these 'temporal landmarks' make the old, imperfect self feel like the past, which frees up motivation. You can use the calendar on purpose instead of waiting for willpower.",
    "title": "The fresh start effect",
    "topic": "Psychology and decision making",
-   "id": "research-ideas-2026-12-16-1"
+   "id": "research-ideas-2026-12-16-1",
+   "art": "calendar"
   },
   {
    "createdAt": 1797421440000,
@@ -1488,7 +1525,8 @@
    "summary": "Northwestern's Spiegel Research Center found that reviews lift sales sharply, but perfect ratings are not the goal. Purchase likelihood tends to peak between 4.0 and 4.7 stars and drop as a rating nears 5.0, because shoppers read a perfect score as too good to be true. A few honest negative reviews build trust.",
    "title": "The 4.0 to 4.7 star sweet spot",
    "topic": "Business and ecommerce",
-   "id": "research-ideas-2026-12-16-2"
+   "id": "research-ideas-2026-12-16-2",
+   "art": "rating"
   },
   {
    "createdAt": 1797421380000,
@@ -1523,7 +1561,8 @@
    "summary": "Save More Tomorrow, designed by Richard Thaler and Shlomo Benartzi, gets people to save more by committing now to raise their savings rate later, timed with future pay raises. Because the increase comes out of a raise, take-home pay never drops, so it avoids the pain of a visible loss. Inertia then keeps the plan running.",
    "title": "Save More Tomorrow",
    "topic": "Money and investing",
-   "id": "research-ideas-2026-12-16-3"
+   "id": "research-ideas-2026-12-16-3",
+   "art": "piggy"
   },
   {
    "createdAt": 1797421500000,
@@ -1571,7 +1610,8 @@
    "summary": "Ellyn Satter's division of responsibility splits mealtime jobs. You decide what food is served, when and where. She decides whether to eat and how much. Taking pressure off lets her listen to her own hunger and makes new foods feel safer to try.",
    "title": "You choose what, she chooses how much",
    "topic": "Healthy eating",
-   "id": "research-parenting-2026-12-16-1"
+   "id": "research-parenting-2026-12-16-1",
+   "art": "plate"
   },
   {
    "createdAt": 1797421440000,
@@ -1618,7 +1658,8 @@
    "summary": "Meltdowns when the TV goes off are common and have a reason: fun activities release dopamine, and when they stop, kids feel the drop. The AAP suggests setting the limit before the show starts, using a timer, and staying calm and brief when the feelings come.",
    "title": "Ending screen time without a meltdown",
    "topic": "Too much TV and tantrums",
-   "id": "research-parenting-2026-12-16-2"
+   "id": "research-parenting-2026-12-16-2",
+   "art": "hourglass"
   },
   {
    "createdAt": 1797421380000,
@@ -1661,7 +1702,8 @@
    "summary": "Self-control, working memory and switching between rules, together called executive function, grow quickly between ages 3 and 5. Harvard's Center on the Developing Child says simple games like freeze dance, sorting and pretend play give these skills daily practice. They are the same skills she needs to calm down and follow routines.",
    "title": "Freeze dance builds self-control",
    "topic": "Games and activities",
-   "id": "research-parenting-2026-12-16-3"
+   "id": "research-parenting-2026-12-16-3",
+   "art": "gramophone"
   },
   {
    "createdAt": 1797507900000,
@@ -1699,7 +1741,8 @@
    "summary": "A December 15 Anthropic Institute report measured how much faster bigger Claude agent teams finish work. Extra agents help most on tasks that split into independent parts, and the gains grow after an initial setup phase.",
    "title": "How big should an agent team be?",
    "topic": "Multi-agent orchestration",
-   "id": "research-ai-2026-12-17-1"
+   "id": "research-ai-2026-12-17-1",
+   "art": "robots"
   },
   {
    "createdAt": 1797507840000,
@@ -1737,7 +1780,8 @@
    "summary": "Message threads, in beta on the Messages API, let the server keep the conversation so each turn sends only new messages. Anthropic says this gives lower, steadier time to first token in long agent loops.",
    "title": "Message threads for long agent loops",
    "topic": "Context and speed",
-   "id": "research-ai-2026-12-17-2"
+   "id": "research-ai-2026-12-17-2",
+   "art": "spools"
   },
   {
    "createdAt": 1797507780000,
@@ -1775,7 +1819,8 @@
    "summary": "Claude API errors can now carry an error_code that separates causes sharing the same type. A monthly spend cap and a normal rate limit both return 429, but only one will clear by waiting.",
    "title": "Don't retry a spend cap",
    "topic": "Agent reliability and cost",
-   "id": "research-ai-2026-12-17-3"
+   "id": "research-ai-2026-12-17-3",
+   "art": "barrier"
   },
   {
    "createdAt": 1797507900000,
@@ -1810,7 +1855,8 @@
    "summary": "People treat a price of zero as a different category, not just a lower number. Making something free shifts choices far more than an equal price cut elsewhere, because free feels like there is no downside.",
    "title": "Zero is a special price",
    "topic": "Business and ecommerce",
-   "id": "research-ideas-2026-12-17-1"
+   "id": "research-ideas-2026-12-17-1",
+   "art": "tags"
   },
   {
    "createdAt": 1797507840000,
@@ -1845,7 +1891,8 @@
    "summary": "A goal says what you want. An implementation intention is an if-then plan that says when, where and how: 'If situation Y happens, then I will do Z.' Linking the action to a specific cue makes people much more likely to follow through.",
    "title": "Implementation intentions",
    "topic": "Psychology and decision making",
-   "id": "research-ideas-2026-12-17-2"
+   "id": "research-ideas-2026-12-17-2",
+   "art": "signpost"
   },
   {
    "createdAt": 1797507780000,
@@ -1880,7 +1927,8 @@
    "summary": "Investors tend to sell winning investments too soon and hold losing ones too long, because selling a loser makes the loss feel real. Terrance Odean's study of real brokerage accounts showed this pattern costs money, especially after taxes.",
    "title": "The disposition effect",
    "topic": "Money and investing",
-   "id": "research-ideas-2026-12-17-3"
+   "id": "research-ideas-2026-12-17-3",
+   "art": "scales"
   },
   {
    "createdAt": 1797507900000,
@@ -1927,7 +1975,8 @@
    "summary": "Toddlers repeat whatever gets your attention. Specific praise right after good behavior teaches her exactly what you liked, and it reduces the attention she gets from melting down.",
    "title": "Catch her being good",
    "topic": "Tantrums and discipline",
-   "id": "research-parenting-2026-12-17-1"
+   "id": "research-parenting-2026-12-17-1",
+   "art": "stars"
   },
   {
    "createdAt": 1797507840000,
@@ -1974,7 +2023,8 @@
    "summary": "Dialogic reading turns picture-book time into a conversation where she becomes the storyteller. You prompt, praise, add a few words, and have her try again. It is a simple language-building swap for some screen time.",
    "title": "Let her tell the story",
    "topic": "How to talk to her",
-   "id": "research-parenting-2026-12-17-2"
+   "id": "research-parenting-2026-12-17-2",
+   "art": "openbook"
   },
   {
    "createdAt": 1797507780000,
@@ -2021,7 +2071,8 @@
    "summary": "Kids copy what they see. When she eats at the table with you, without a show on, and sees you enjoy vegetables, she is more likely to try them.",
    "title": "Screens off, eat together",
    "topic": "Healthy eating and TV time",
-   "id": "research-parenting-2026-12-17-3"
+   "id": "research-parenting-2026-12-17-3",
+   "art": "soup"
   },
   {
    "createdAt": 1797593768244,
@@ -2059,7 +2110,8 @@
    "summary": "The advisor tool lets a faster, cheaper executor model, like Haiku or Sonnet, consult a stronger model such as Opus mid-task inside one API request. Most tokens are billed at the executor's rates while quality moves toward the stronger model. Anthropic says it fits long agent tasks where most turns are routine but the plan matters.",
    "title": "The advisor tool: a cheap agent with a smart coach",
    "topic": "Cost and speed",
-   "id": "research-ai-2026-12-18-1"
+   "id": "research-ai-2026-12-18-1",
+   "art": "owl"
   },
   {
    "createdAt": 1797593648244,
@@ -2097,7 +2149,8 @@
    "summary": "On-demand compaction lets your code ask Claude to summarize a long conversation on the server and replace older turns with one signed compaction block. You decide when to compact, and Anthropic recommends this approach where available. It keeps long-running agents inside the context window without writing your own summarizer.",
    "title": "Compact on demand",
    "topic": "Context and memory",
-   "id": "research-ai-2026-12-18-2"
+   "id": "research-ai-2026-12-18-2",
+   "art": "suitcase"
   },
   {
    "createdAt": 1797593588244,
@@ -2135,7 +2188,8 @@
    "summary": "The Usage and Cost Analytics API reports token usage and cost broken down by dimensions like API key, model, workspace and, for Managed Agents, agent ID. Giving each agent its own API key lets you see which agent spends the most and whether it is worth it.",
    "title": "Know what each agent costs",
    "topic": "Cost and speed",
-   "id": "research-ai-2026-12-18-3"
+   "id": "research-ai-2026-12-18-3",
+   "art": "receipt"
   },
   {
    "createdAt": 1797593768244,
@@ -2170,7 +2224,8 @@
    "summary": "People value a service more when they can see the work being done for them, even if the result is the same and they had to wait longer. Harvard researchers Ryan Buell and Michael Norton called this the labor illusion: visible effort makes customers feel the company worked hard for them, and they feel more grateful in return.",
    "title": "The labor illusion",
    "topic": "Business and ecommerce",
-   "id": "research-ideas-2026-12-18-1"
+   "id": "research-ideas-2026-12-18-1",
+   "art": "gears"
   },
   {
    "createdAt": 1797593648244,
@@ -2205,7 +2260,8 @@
    "summary": "Maximizers try to find the best possible option; satisficers pick the first option that meets their standards. A Psychological Science study found maximizers often land better objective results but feel worse about them. For many decisions, setting a good enough bar in advance gives you most of the value with less regret.",
    "title": "Maximizers vs satisficers",
    "topic": "Psychology and decision making",
-   "id": "research-ideas-2026-12-18-2"
+   "id": "research-ideas-2026-12-18-2",
+   "art": "jams"
   },
   {
    "createdAt": 1797593588244,
@@ -2240,7 +2296,8 @@
    "summary": "People are willing to pay more when they pay by card than with cash, because a card softens the felt pain of paying. MIT researchers found students bid roughly twice as much for the same tickets when told they would pay by credit card.",
    "title": "The credit card premium",
    "topic": "Money and investing",
-   "id": "research-ideas-2026-12-18-3"
+   "id": "research-ideas-2026-12-18-3",
+   "art": "card"
   },
   {
    "createdAt": 1797593768244,
@@ -2287,7 +2344,8 @@
    "summary": "Many toddler tantrums happen at transitions, when she does not know what comes next. The CDC says predictable routines help young children feel safe and know what to expect. A short routine with the same steps in the same order every night turns a fight into a habit.",
    "title": "Same steps, fewer tantrums",
    "topic": "Tantrums and routines",
-   "id": "research-parenting-2026-12-18-1"
+   "id": "research-parenting-2026-12-18-1",
+   "art": "steppingstones"
   },
   {
    "createdAt": 1797593648244,
@@ -2334,7 +2392,8 @@
    "summary": "The American Academy of Pediatrics suggests no more than 1 hour of screen time a day for ages 2 to 5, and recommends watching with your child. Sitting with her and talking about the show turns passive watching into a shared language lesson, and it makes the shorter time feel like a treat with dad.",
    "title": "Watch with her, then talk",
    "topic": "Too much TV time",
-   "id": "research-parenting-2026-12-18-2"
+   "id": "research-parenting-2026-12-18-2",
+   "art": "sofa"
   },
   {
    "createdAt": 1797593588244,
@@ -2377,7 +2436,8 @@
    "summary": "Toddlers have a natural drive to help that shows up by about 12 to 18 months. Research cited by University of Wisconsin researchers suggests welcoming that help, without rewards, keeps it growing. Letting her join real household tasks builds kindness and responsibility at the same time.",
    "title": "Let her be a helper",
    "topic": "Building character",
-   "id": "research-parenting-2026-12-18-3"
+   "id": "research-parenting-2026-12-18-3",
+   "art": "broom"
   },
   {
    "createdAt": 1797680207210,
@@ -2415,7 +2475,8 @@
    "summary": "Sonnet 5.5 accepts thinking: {type: \"between_tools\"}, its lowest thinking setting. It turns off only the up-front thinking before the first action, while the model still writes short notes between tool calls. For routine worker agents this can cut latency and tokens without going fully blind.",
    "title": "Skip up-front thinking on Sonnet 5.5 workers",
    "topic": "Cost and speed",
-   "id": "research-ai-2026-12-19-1"
+   "id": "research-ai-2026-12-19-1",
+   "art": "bulb"
   },
   {
    "createdAt": 1797680206210,
@@ -2453,7 +2514,8 @@
    "summary": "Opus 5.5, Sonnet 5.5 and Fable models can write a short progress update between tool calls saying what they just found and what they will do next. With display: \"updates\" (beta header thinking-display-updates-2026-08-18), you get these notes as readable text while the raw reasoning stays hidden. That gives your orchestrator a cheap live status feed from each worker.",
    "title": "Progress updates for your orchestrator",
    "topic": "Agent reliability and evaluation",
-   "id": "research-ai-2026-12-19-2"
+   "id": "research-ai-2026-12-19-2",
+   "art": "lighthouse"
   },
   {
    "createdAt": 1797680205210,
@@ -2491,7 +2553,8 @@
    "summary": "Workload authorization grants, launched in beta on Dec 8, 2026, let a Claude Managed Agents agent call an OAuth-protected MCP server as itself. Anthropic signs a short-lived grant for the agent, trades it for an access token, and refreshes it, so you store and rotate no secret. It fits agents that work for the business, not for one user.",
    "title": "Agents with their own MCP identity",
    "topic": "Tool use and MCP",
-   "id": "research-ai-2026-12-19-3"
+   "id": "research-ai-2026-12-19-3",
+   "art": "badge"
   },
   {
    "createdAt": 1797680207210,
@@ -2526,7 +2589,8 @@
    "summary": "Partitioned pricing splits one total into parts, like a product price plus a separate delivery fee, instead of one all-in price. Research by Luc Wathieu of Harvard Business School and Marco Bertini of London Business School found that the format changes what buyers pay attention to. An all-in price keeps eyes on the main product, while a split price makes buyers inspect each part, which only helps when the extra part is a good deal.",
    "title": "Partitioned pricing",
    "topic": "Business and ecommerce",
-   "id": "research-ideas-2026-12-19-1"
+   "id": "research-ideas-2026-12-19-1",
+   "art": "receipt"
   },
   {
    "createdAt": 1797680206210,
@@ -2561,7 +2625,8 @@
    "summary": "When people decide whether to buy something, most do not think about what else that money could do unless someone says it out loud. A 2009 Journal of Consumer Research paper by Shane Frederick, Nathan Novemsky and colleagues found that simply naming the alternative changed choices. Spelling out 'or keep the money for other things' makes people more careful.",
    "title": "Opportunity cost neglect",
    "topic": "Psychology and decision making",
-   "id": "research-ideas-2026-12-19-2"
+   "id": "research-ideas-2026-12-19-2",
+   "art": "door"
   },
   {
    "createdAt": 1797680205210,
@@ -2596,7 +2661,8 @@
    "summary": "Losses feel worse than equal gains feel good, and the more often you check your portfolio, the more losses you see. UCLA professor Shlomo Benartzi explains that frequent checking shrinks your effective time horizon and pushes you toward safer, lower-return choices or panic selling. Looking less often is a simple way to behave better as a long-term investor.",
    "title": "Myopic loss aversion",
    "topic": "Money and investing",
-   "id": "research-ideas-2026-12-19-3"
+   "id": "research-ideas-2026-12-19-3",
+   "art": "phone"
   },
   {
    "createdAt": 1797680207210,
@@ -2640,7 +2706,8 @@
    "summary": "Attention is the biggest reward a toddler can get, even when it is a scolding. The CDC's planned ignoring technique means briefly pulling your attention away from a small attention-seeking behavior like whining, then giving warm attention the moment it stops. Used only for minor behaviors, it teaches her that a calm voice works better than a whine.",
    "title": "Ignore the whine, not the child",
    "topic": "Tantrums and discipline",
-   "id": "research-parenting-2026-12-19-1"
+   "id": "research-parenting-2026-12-19-1",
+   "art": "umbrella"
   },
   {
    "createdAt": 1797680206210,
@@ -2683,7 +2750,8 @@
    "summary": "Every parent snaps sometimes. The Mount Sinai Parenting Center says the goal is repair, not perfection: apologize, explain your feeling, say what you will do next time, and reconnect. Repair after a hard moment deepens your bond and shows her how people fix mistakes.",
    "title": "Repair after you lose it",
    "topic": "The dad growing as a parent",
-   "id": "research-parenting-2026-12-19-2"
+   "id": "research-parenting-2026-12-19-2",
+   "art": "kintsugi"
   },
   {
    "createdAt": 1797680205210,
@@ -2730,7 +2798,8 @@
    "summary": "Self-feeding takes a lot of time and practice, and helping halfway is a smart bridge. Raising Children Network, reviewed by a pediatric dietitian at the Royal Children's Hospital Melbourne, suggests loading the spoon for her and letting her bring it to her mouth, or giving her her own spoon while you use another. Small steps keep her practicing without a battle.",
    "title": "Load the spoon, she does the trip",
    "topic": "Self-feeding",
-   "id": "research-parenting-2026-12-19-3"
+   "id": "research-parenting-2026-12-19-3",
+   "art": "spoon"
   },
   {
    "createdAt": 1797766657323,
@@ -2768,7 +2837,8 @@
    "summary": "Since December 18, 2026, the Claude API's MCP connector can pass images from your MCP tools straight to Claude. Send the beta header mcp-client-2026-11-21 as your only MCP beta header, and JPEG, PNG, GIF or WebP images come back as image blocks inside mcp_tool_result.",
    "title": "MCP tools can now return images",
    "topic": "Tool use and MCP",
-   "id": "research-ai-2026-12-20-1"
+   "id": "research-ai-2026-12-20-1",
+   "art": "camera"
   },
   {
    "createdAt": 1797766537323,
@@ -2806,7 +2876,8 @@
    "summary": "The Python and TypeScript SDKs include beta browser and computer toolsets, such as BetaAbstractBrowserToolset20260801. You supply a browser driver, and the SDK runs the agent loop plus your checks, like a URL policy and approval callbacks.",
    "title": "Browser use with the SDK toolsets",
    "topic": "Tool use and safety",
-   "id": "research-ai-2026-12-20-2"
+   "id": "research-ai-2026-12-20-2",
+   "art": "browser"
   },
   {
    "createdAt": 1797766477323,
@@ -2844,7 +2915,8 @@
    "summary": "A declined request comes back as HTTP 200 with stop_reason refusal, not as an error. With the beta header server-side-fallback-2026-07-01, you can set fallbacks to default or a list of up to three models, and the API retries the declined request for you.",
    "title": "Server-side fallback for refusals",
    "topic": "Agent reliability",
-   "id": "research-ai-2026-12-20-3"
+   "id": "research-ai-2026-12-20-3",
+   "art": "umbrella"
   },
   {
    "createdAt": 1797766657323,
@@ -2879,7 +2951,8 @@
    "summary": "People often choose an urgent but unimportant task over an important one with a bigger payoff, even when both can be done in time. Researchers Meng Zhu and colleagues found this in five experiments published in the Journal of Consumer Research. A short deadline grabs attention whether or not the task matters.",
    "title": "The mere urgency effect",
    "topic": "Psychology and decision making",
-   "id": "research-ideas-2026-12-20-1"
+   "id": "research-ideas-2026-12-20-1",
+   "art": "clock"
   },
   {
    "createdAt": 1797766537323,
@@ -2914,7 +2987,8 @@
    "summary": "People pay too much attention to the leftmost digit of a number and too little to the rest. In a study of 22 million wholesale car auction sales, cars with odometers just under a 10,000 mile mark sold for noticeably more. Even professional dealers showed the bias.",
    "title": "Left-digit bias",
    "topic": "Business and ecommerce",
-   "id": "research-ideas-2026-12-20-2"
+   "id": "research-ideas-2026-12-20-2",
+   "art": "register"
   },
   {
    "createdAt": 1797766477323,
@@ -2949,7 +3023,8 @@
    "summary": "The order of investment returns matters a lot once you start withdrawing money. Losses early in retirement force you to sell more shares at low prices, leaving less to recover. The same losses ten years later do far less damage.",
    "title": "Sequence-of-returns risk",
    "topic": "Money and investing",
-   "id": "research-ideas-2026-12-20-3"
+   "id": "research-ideas-2026-12-20-3",
+   "art": "bigwave"
   },
   {
    "createdAt": 1797766657323,
@@ -2996,7 +3071,8 @@
    "summary": "When she melts down from big feelings, staying close can help her calm faster than sending her away. The CDC describes time-in: calm yourself, name the feeling, sit with her, and talk once she is calm. Time-out is kept for unsafe behavior like hitting or biting.",
    "title": "Time-in for big feelings",
    "topic": "Tantrums",
-   "id": "research-parenting-2026-12-20-1"
+   "id": "research-parenting-2026-12-20-1",
+   "art": "bearsplay"
   },
   {
    "createdAt": 1797766537323,
@@ -3043,7 +3119,8 @@
    "summary": "A toddler serving is about one quarter of an adult portion, according to the AAP's HealthyChildren.org. A typical meal might be 1 to 2 tablespoons of vegetables and fruit and a quarter slice of bread. Knowing this takes pressure off when she seems to eat very little.",
    "title": "Toddler portions are tiny",
    "topic": "Healthy eating",
-   "id": "research-parenting-2026-12-20-2"
+   "id": "research-parenting-2026-12-20-2",
+   "art": "peapod"
   },
   {
    "createdAt": 1797766477323,
@@ -3086,7 +3163,8 @@
    "summary": "A University of Cambridge review of 78 studies found that dads' play with children under 3, often physical play like chasing and tickling, was linked to better self-control later. Physical play gives kids a safe place to practice managing strength and excitement.",
    "title": "Rough-and-tumble play with dad",
    "topic": "The dad growing as a parent",
-   "id": "research-parenting-2026-12-20-3"
+   "id": "research-parenting-2026-12-20-3",
+   "art": "lion"
   },
   {
    "createdAt": 1797852965034,
@@ -3124,7 +3202,8 @@
    "summary": "A scheduled agent that reads the last 24 hours will miss items when it runs late and repeat them when it runs early. Anthropic's guide to agent automations says to save the newest item read from each source and start there next time. It also says a failed read must be reported, never treated as a quiet day.",
    "title": "Bookmarks, not time windows",
    "topic": "Agent reliability",
-   "id": "research-ai-2026-12-21-1"
+   "id": "research-ai-2026-12-21-1",
+   "art": "openbook"
   },
   {
    "createdAt": 1797852964034,
@@ -3162,7 +3241,8 @@
    "summary": "Prompt caching lets Claude reuse the unchanged start of a prompt at a steep discount. On Opus 5.5 and Sonnet 5.5, cached input costs 5 percent of the normal input price. A hit needs an exactly identical beginning, so one changing detail near the top can wipe out the savings.",
    "title": "Protect your prompt cache",
    "topic": "Cost and speed",
-   "id": "research-ai-2026-12-21-2"
+   "id": "research-ai-2026-12-21-2",
+   "art": "shield"
   },
   {
    "createdAt": 1797852963034,
@@ -3200,7 +3280,8 @@
    "summary": "A chaos loop is an agent that keeps stress-testing a safe copy of your system, reads the results, fixes what broke, and runs again. An Anthropic engineer used one before launching Claude Docs. The service then handled 2 billion requests with 60 server errors and no rollbacks.",
    "title": "The chaos loop",
    "topic": "Agent reliability and evaluation",
-   "id": "research-ai-2026-12-21-3"
+   "id": "research-ai-2026-12-21-3",
+   "art": "bigwave"
   },
   {
    "createdAt": 1797852965034,
@@ -3235,7 +3316,8 @@
    "summary": "When many people bid on something whose true value is uncertain, the winner is often the one who overestimated it the most. Economist Richard Thaler made the idea famous. It shows up in auctions, home buying, and buying companies.",
    "title": "The winner's curse",
    "topic": "Business and ecommerce",
-   "id": "research-ideas-2026-12-21-1"
+   "id": "research-ideas-2026-12-21-1",
+   "art": "trophy"
   },
   {
    "createdAt": 1797852964034,
@@ -3270,7 +3352,8 @@
    "summary": "When people try to improve something, they usually think of adding and overlook taking away. University of Virginia researchers reported this in Nature in 2021. Removing takes more mental effort to think of, so the better, simpler fix can go unnoticed.",
    "title": "Subtraction neglect",
    "topic": "Psychology and decision making",
-   "id": "research-ideas-2026-12-21-2"
+   "id": "research-ideas-2026-12-21-2",
+   "art": "blocks"
   },
   {
    "createdAt": 1797852963034,
@@ -3305,7 +3388,8 @@
    "summary": "Finance professor Hendrik Bessembinder studied US stocks going back to 1926. Most did worse than safe Treasury bills over their lifetimes, while about 4 percent produced all of the market's extra wealth. The market's average is good because of a few huge winners.",
    "title": "A few stocks make nearly all the money",
    "topic": "Money and investing",
-   "id": "research-ideas-2026-12-21-3"
+   "id": "research-ideas-2026-12-21-3",
+   "art": "bars"
   },
   {
    "createdAt": 1797852965034,
@@ -3348,7 +3432,8 @@
    "summary": "Toddlers follow directions better when you name the action you want. The CDC suggests getting close, giving one short direction at a time, and praising her when she does it. Stop it tells her something is wrong but not what to do next.",
    "title": "Say what to do, not what to stop",
    "topic": "Tantrums and guidance",
-   "id": "research-parenting-2026-12-21-1"
+   "id": "research-parenting-2026-12-21-1",
+   "art": "footprints"
   },
   {
    "createdAt": 1797852964034,
@@ -3395,7 +3480,8 @@
    "summary": "Gentle pressure to eat can backfire. In a small Penn State study, preschoolers aged 3 to 5 were told finish your soup, please during some tastings. Over 11 weeks, their intake grew more for the soup served without pressure.",
    "title": "Drop the finish your food reminder",
    "topic": "Healthy eating",
-   "id": "research-parenting-2026-12-21-2"
+   "id": "research-parenting-2026-12-21-2",
+   "art": "dinner"
   },
   {
    "createdAt": 1797852963034,
@@ -3438,7 +3524,8 @@
    "summary": "Background TV affects toddlers even when they are not looking at it. In a study of about 50 children aged 1 to 3, parents spent about 20 percent less time talking to their child while an adult show was on. They were also less active and responsive.",
    "title": "Turn off the TV nobody is watching",
    "topic": "Too much TV time",
-   "id": "research-parenting-2026-12-21-3"
+   "id": "research-parenting-2026-12-21-3",
+   "art": "tvset"
   },
   {
    "createdAt": 1797939327712,
@@ -3476,7 +3563,8 @@
    "summary": "Claude Opus 5.6 launched December 21, 2026. When you send thinking blocks back, the API now checks that the system prompt, tools and earlier messages are unchanged. If your orchestrator edits any of them mid-conversation, you get a 'bound to a different conversation' 400 error by default.",
    "title": "Opus 5.6 wants append-only conversations",
    "topic": "Context and memory management",
-   "id": "research-ai-2026-12-22-1"
+   "id": "research-ai-2026-12-22-1",
+   "art": "train"
   },
   {
    "createdAt": 1797939207712,
@@ -3514,7 +3602,8 @@
    "summary": "Claude Sonnet 5.6 launched December 21, 2026 at $2 per million input tokens and $10 per million output. It always thinks adaptively, and its default effort is medium, where Sonnet 5.5 defaulted to high. Swapping the model ID quietly changes how hard your workers think.",
    "title": "Sonnet 5.6 defaults to medium effort",
    "topic": "Cost and speed",
-   "id": "research-ai-2026-12-22-2"
+   "id": "research-ai-2026-12-22-2",
+   "art": "dial"
   },
   {
    "createdAt": 1797939147712,
@@ -3552,7 +3641,8 @@
    "summary": "On models later than Claude 5.5, a structured output or strict tool call can end with the new stop reason schema_enforcement_failed, meaning the output never matched your schema. You are still billed for it. Agents that parse JSON without checking the stop reason will break.",
    "title": "Handle schema_enforcement_failed",
    "topic": "Agent reliability",
-   "id": "research-ai-2026-12-22-3"
+   "id": "research-ai-2026-12-22-3",
+   "art": "puzzle"
   },
   {
    "createdAt": 1797939327712,
@@ -3587,7 +3677,8 @@
    "summary": "People use what they paid for most when the payment is fresh in their mind. As a payment fades into the past, usage drops, and so do renewals. When and how you charge can matter as much as how much you charge.",
    "title": "Payment depreciation",
    "topic": "Business and ecommerce",
-   "id": "research-ideas-2026-12-22-1"
+   "id": "research-ideas-2026-12-22-1",
+   "art": "dumbbell"
   },
   {
    "createdAt": 1797939207712,
@@ -3622,7 +3713,8 @@
    "summary": "Asset location means choosing which account holds which investment based on how it is taxed. Vanguard's simple rule is bonds in traditional (tax-deferred) accounts and stocks in taxable accounts. It does not change what you own, only where you hold it.",
    "title": "Asset location",
    "topic": "Money and investing",
-   "id": "research-ideas-2026-12-22-2"
+   "id": "research-ideas-2026-12-22-2",
+   "art": "drawers"
   },
   {
    "createdAt": 1797939147712,
@@ -3657,7 +3749,8 @@
    "summary": "Investor Michael Mauboussin describes the paradox of skill: as everyone in a field gets better, luck decides more of the outcome. When top players are all skilled, small random differences pick the winner. So in crowded, skilled fields, look at results that repeat over time, not one big win.",
    "title": "The paradox of skill",
    "topic": "Psychology and decision making",
-   "id": "research-ideas-2026-12-22-3"
+   "id": "research-ideas-2026-12-22-3",
+   "art": "dice"
   },
   {
    "createdAt": 1797939327712,
@@ -3704,7 +3797,8 @@
    "summary": "Many tantrums start before the trigger, with a short night or a skipped nap. A consensus statement from the American Academy of Sleep Medicine recommends 10 to 13 hours of sleep in 24 hours for ages 3 to 5, counting naps. Protecting sleep is one of the quietest ways to get fewer meltdowns.",
    "title": "A tired brain melts down faster",
    "topic": "Tantrums and sleep",
-   "id": "research-parenting-2026-12-22-1"
+   "id": "research-parenting-2026-12-22-1",
+   "art": "foxsleep"
   },
   {
    "createdAt": 1797939207712,
@@ -3751,7 +3845,8 @@
    "summary": "The AAP says food should be used as nourishment, not as a reward or punishment, and that food rewards or bribes usually create more problems than they solve. Trading dessert for vegetables teaches her that vegetables are the price and sweets are the prize.",
    "title": "Food is not a prize",
    "topic": "Healthy eating",
-   "id": "research-parenting-2026-12-22-2"
+   "id": "research-parenting-2026-12-22-2",
+   "art": "icecream"
   },
   {
    "createdAt": 1797939147712,
@@ -3794,7 +3889,8 @@
    "summary": "Zero to Three calls pretend play a valuable way to build problem-solving, empathy and self-regulation. When she turns a block into a phone, she is practicing symbolic thinking, which Zero to Three links to later reading and math. Your job is mostly to follow her lead.",
    "title": "Pretend play builds self-control",
    "topic": "Games and activities",
-   "id": "research-parenting-2026-12-22-3"
+   "id": "research-parenting-2026-12-22-3",
+   "art": "crown"
   },
   {
    "id": "research-ai-2026-12-23-1",
@@ -3832,7 +3928,8 @@
    "source": {
     "name": "Claude Platform Docs, 'Resumable Messages'",
     "url": "https://platform.claude.com/docs/en/build-with-claude/resumption"
-   }
+   },
+   "art": "stonebridge"
   },
   {
    "id": "research-ai-2026-12-23-2",
@@ -3870,7 +3967,8 @@
    "source": {
     "name": "Anthropic Engineering, 'Demystifying evals for AI agents'",
     "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
-   }
+   },
+   "art": "target"
   },
   {
    "id": "research-ai-2026-12-23-3",
@@ -3908,7 +4006,8 @@
    "source": {
     "name": "Anthropic Engineering, 'Writing effective tools for AI agents'",
     "url": "https://www.anthropic.com/engineering/writing-tools-for-agents"
-   }
+   },
+   "art": "scissors"
   },
   {
    "id": "research-ideas-2026-12-23-1",
@@ -3943,7 +4042,8 @@
    "source": {
     "name": "Yale School of Management, 'On the Nature of Working Capital'",
     "url": "https://som.yale.edu/sites/default/files/2025-04/On%20the%20Nature%20of%20Working%20Capital%20Understanding%20its%20Mysteries%20and%20Complexities.pdf"
-   }
+   },
+   "art": "cycle"
   },
   {
    "id": "research-ideas-2026-12-23-2",
@@ -3978,7 +4078,8 @@
    "source": {
     "name": "UCLA Anderson Review, 'As Few as Three Options Can Be Too Many for Online Shoppers'",
     "url": "https://anderson-review.ucla.edu/as-few-as-three-options-can-be-too-many-for-online-shoppers"
-   }
+   },
+   "art": "cart"
   },
   {
    "id": "research-ideas-2026-12-23-3",
@@ -4013,7 +4114,8 @@
    "source": {
     "name": "Journal of Cognition, 'Subjective Understanding is Reduced by Mechanistic Framing' (reviews the earlier studies)",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11276545"
-   }
+   },
+   "art": "bicycle"
   },
   {
    "id": "research-parenting-2026-12-23-1",
@@ -4060,7 +4162,8 @@
    "source": {
     "name": "Zero to Three, 'Toddler Tantrums 101'",
     "url": "https://www.zerotothree.org/resource/toddler-tantrums-101-why-they-happen-and-what-you-can-do/"
-   }
+   },
+   "art": "faces"
   },
   {
    "id": "research-parenting-2026-12-23-2",
@@ -4107,7 +4210,8 @@
    "source": {
     "name": "American Academy of Pediatrics, 'Preschooler Food and Feeding'",
     "url": "https://www.aap.org/en/patient-care/healthy-active-living-for-families/preschooler-food-and-feeding/"
-   }
+   },
+   "art": "clock"
   },
   {
    "id": "research-parenting-2026-12-23-3",
@@ -4150,7 +4254,8 @@
    "source": {
     "name": "University of Toledo News, 'Fewer toys lead to richer play experiences'",
     "url": "https://news.utoledo.edu/?p=47830"
-   }
+   },
+   "art": "blocks"
   },
   {
    "id": "research-ai-2026-12-24-1",
@@ -4188,7 +4293,8 @@
    "source": {
     "name": "Claude by Anthropic, Building agents: When to fold subagents into your main agent loop (October 2026)",
     "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop"
-   }
+   },
+   "art": "paperplane"
   },
   {
    "id": "research-ai-2026-12-24-2",
@@ -4226,7 +4332,8 @@
    "source": {
     "name": "Claude Platform Docs, Prompting Claude Opus 5.6",
     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6"
-   }
+   },
+   "art": "checklist"
   },
   {
    "id": "research-ai-2026-12-24-3",
@@ -4264,7 +4371,8 @@
    "source": {
     "name": "Model Context Protocol Blog, Exploring File Uploads and Downloads in MCP (November 2026)",
     "url": "https://blog.modelcontextprotocol.io/posts/exploring-file-uploads-and-downloads-in-mcp/"
-   }
+   },
+   "art": "folder"
   },
   {
    "id": "research-ideas-2026-12-24-1",
@@ -4299,7 +4407,8 @@
    "source": {
     "name": "Harvard Business School Working Knowledge, How to Use Free Shipping as a Competitive Weapon",
     "url": "https://www.library.hbs.edu/working-knowledge/how-to-use-free-shipping-as-a-competitive-weapon"
-   }
+   },
+   "art": "truck"
   },
   {
    "id": "research-ideas-2026-12-24-2",
@@ -4334,7 +4443,8 @@
    "source": {
     "name": "Loewenstein, O'Donoghue and Rabin, Projection Bias in Predicting Future Utility (Carnegie Mellon)",
     "url": "https://www.cmu.edu/dietrich/sds/docs/loewenstein/projectionbias.pdf"
-   }
+   },
+   "art": "fruitbasket"
   },
   {
    "id": "research-ideas-2026-12-24-3",
@@ -4369,7 +4479,8 @@
    "source": {
     "name": "Chicago Booth Review, Dividends Are Not Free Money (Though Lots of Investors Seem to Think They Are)",
     "url": "https://www.chicagobooth.edu/review/dividends-are-not-free-money-though-lots-investors-seem-think-they-are"
-   }
+   },
+   "art": "pie"
   },
   {
    "id": "research-parenting-2026-12-24-1",
@@ -4412,7 +4523,8 @@
    "source": {
     "name": "Zero to Three, Toddlers and Tantrums",
     "url": "https://www.zerotothree.org/resource/toddlers-and-tantrums/"
-   }
+   },
+   "art": "calendar"
   },
   {
    "id": "research-parenting-2026-12-24-2",
@@ -4459,7 +4571,8 @@
    "source": {
     "name": "HealthyChildren.org (American Academy of Pediatrics), Picky Eaters",
     "url": "https://healthychildren.org/English/ages-stages/toddler/nutrition/Pages/Picky-Eaters.aspx"
-   }
+   },
+   "art": "stonebridge"
   },
   {
    "id": "research-parenting-2026-12-24-3",
@@ -4502,7 +4615,8 @@
    "source": {
     "name": "Aknin, Hamlin and Dunn, Giving Leads to Happiness in Young Children, PLOS ONE (2012)",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3375233"
-   }
+   },
+   "art": "gift"
   },
   {
    "id": "research-ai-2026-12-25-1",
@@ -4540,7 +4654,8 @@
    "source": {
     "name": "Claude by Anthropic, A guide to the anatomy of effective commerce agents (September 2026)",
     "url": "https://claude.com/blog/the-anatomy-of-effective-commerce-agents"
-   }
+   },
+   "art": "keys"
   },
   {
    "id": "research-ai-2026-12-25-2",
@@ -4578,7 +4693,8 @@
    "source": {
     "name": "claude.dev Blog, Rethinking Claude Code best practices (December 2026)",
     "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/"
-   }
+   },
+   "art": "checklist"
   },
   {
    "id": "research-ai-2026-12-25-3",
@@ -4616,7 +4732,8 @@
    "source": {
     "name": "claude.dev Blog, Getting the most out of Opus 5.6 (December 2026)",
     "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/"
-   }
+   },
+   "art": "compass"
   },
   {
    "id": "research-ideas-2026-12-25-1",
@@ -4651,7 +4768,8 @@
    "source": {
     "name": "UT Dallas News, Researchers Examine Effect of Return Policies on Consumer Behavior",
     "url": "https://news.utdallas.edu/?p=11491"
-   }
+   },
+   "art": "box"
   },
   {
    "id": "research-ideas-2026-12-25-2",
@@ -4686,7 +4804,8 @@
    "source": {
     "name": "Barber and Odean, Trading Is Hazardous to Your Wealth, Journal of Finance (2000)",
     "url": "https://faculty.haas.berkeley.edu/odean/Papers%20current%20versions/Individual_Investor_Performance_Final.pdf"
-   }
+   },
+   "art": "chart"
   },
   {
    "id": "research-ideas-2026-12-25-3",
@@ -4721,7 +4840,8 @@
    "source": {
     "name": "Harvard Business School Online, The Curse of Knowledge and How to Combat It",
     "url": "https://online.hbs.edu/blog/post/the-curse-of-knowledge-and-how-to-combat-it"
-   }
+   },
+   "art": "openbook"
   },
   {
    "id": "research-parenting-2026-12-25-1",
@@ -4768,7 +4888,8 @@
    "source": {
     "name": "Head Start (US Department of Health and Human Services), Connecting With Your Child During Challenging Moments",
     "url": "https://headstart.gov/publication/connecting-your-child-during-challenging-moments"
-   }
+   },
+   "art": "dandelion"
   },
   {
    "id": "research-parenting-2026-12-25-2",
@@ -4815,7 +4936,8 @@
    "source": {
     "name": "HealthyChildren.org (American Academy of Pediatrics), Hand and Finger Skills of Your Preschooler",
     "url": "https://www.healthychildren.org/english/ages-stages/preschool/pages/hand-and-finger-skills-of-your-preschooler.aspx"
-   }
+   },
+   "art": "jug"
   },
   {
    "id": "research-parenting-2026-12-25-3",
@@ -4858,7 +4980,8 @@
    "source": {
     "name": "ZERO TO THREE, I is for Independent Play",
     "url": "https://www.zerotothree.org/resource/i-is-for-independent-play/"
-   }
+   },
+   "art": "train"
   },
   {
    "id": "research-ai-2026-12-26-1",
@@ -4896,7 +5019,8 @@
    "source": {
     "name": "Anthropic Alignment Science Blog, Worse together",
     "url": "https://alignment.anthropic.com/2026/worse-together/"
-   }
+   },
+   "art": "envelope"
   },
   {
    "id": "research-ai-2026-12-26-2",
@@ -4934,7 +5058,8 @@
    "source": {
     "name": "Claude Platform Docs, Secure your Managed Agents deployment",
     "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment"
-   }
+   },
+   "art": "door"
   },
   {
    "id": "research-ai-2026-12-26-3",
@@ -4972,7 +5097,8 @@
    "source": {
     "name": "Claude Platform Docs, Build an orchestration mode",
     "url": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-effort-example"
-   }
+   },
+   "art": "beehive"
   },
   {
    "id": "research-ideas-2026-12-26-1",
@@ -5007,7 +5133,8 @@
    "source": {
     "name": "Harvard Business School Working Knowledge, Why Online Retailers Should Hide Their Best Discounts",
     "url": "https://www.library.hbs.edu/working-knowledge/why-online-retailers-should-hide-their-best-discounts"
-   }
+   },
+   "art": "magnifier"
   },
   {
    "id": "research-ideas-2026-12-26-2",
@@ -5042,7 +5169,8 @@
    "source": {
     "name": "Herzog and Hertwig, The Wisdom of Many in One Mind, Psychological Science (2009)",
     "url": "https://pure.mpg.de/pubman/item/item_2504710_7/component/file_2520393/SH_Wisdom_2009.pdf"
-   }
+   },
+   "art": "speech"
   },
   {
    "id": "research-ideas-2026-12-26-3",
@@ -5077,7 +5205,8 @@
    "source": {
     "name": "SEC and FINRA investor alert on leveraged and inverse ETFs, Investor.gov",
     "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/sec-finra"
-   }
+   },
+   "art": "seesaw"
   },
   {
    "id": "research-parenting-2026-12-26-1",
@@ -5124,7 +5253,8 @@
    "source": {
     "name": "Spill and colleagues, Eating vegetables first, American Journal of Clinical Nutrition (2010)",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2854901"
-   }
+   },
+   "art": "carrot"
   },
   {
    "id": "research-parenting-2026-12-26-2",
@@ -5171,7 +5301,8 @@
    "source": {
     "name": "Osaka University, Getting kids outdoors can reduce the negative effects of screen time",
     "url": "https://resou.osaka-u.ac.jp/en/research/2023/20230124_1"
-   }
+   },
+   "art": "slide"
   },
   {
    "id": "research-parenting-2026-12-26-3",
@@ -5214,7 +5345,8 @@
    "source": {
     "name": "CDC, Tips for Child-led Play",
     "url": "https://cdc.gov/parenting-toddlers/communication/child-led-play.html"
-   }
+   },
+   "art": "mic"
   },
   {
    "id": "research-ai-2026-12-27-1",
@@ -5252,7 +5384,8 @@
    "source": {
     "name": "Claude by Anthropic, How Anthropic's engineers turn ideas into AI agents",
     "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents"
-   }
+   },
+   "art": "robots"
   },
   {
    "id": "research-ai-2026-12-27-2",
@@ -5290,7 +5423,8 @@
    "source": {
     "name": "Claude by Anthropic, How six teams evaluate new models",
     "url": "https://claude.com/resources/articles/how-teams-evaluate-new-models"
-   }
+   },
+   "art": "dial"
   },
   {
    "id": "research-ai-2026-12-27-3",
@@ -5328,7 +5462,8 @@
    "source": {
     "name": "Claude Platform Docs, Preserved thinking",
     "url": "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking"
-   }
+   },
+   "art": "suitcase"
   },
   {
    "id": "research-ideas-2026-12-27-1",
@@ -5363,7 +5498,8 @@
    "source": {
     "name": "Harvard Program on Negotiation, When Forming First Offers, Take Precision into Account",
     "url": "https://www.pon.harvard.edu/daily/dealmaking-daily/forming-first-offers-take-precision-account-nb/?amp"
-   }
+   },
+   "art": "tags"
   },
   {
    "id": "research-ideas-2026-12-27-2",
@@ -5398,7 +5534,8 @@
    "source": {
     "name": "Psyche, Why small annoyances can harm us more than big disruptions",
     "url": "https://psyche.co/ideas/why-small-annoyances-can-harm-us-more-than-big-disruptions"
-   }
+   },
+   "art": "steppingstones"
   },
   {
    "id": "research-ideas-2026-12-27-3",
@@ -5433,7 +5570,8 @@
    "source": {
     "name": "De Nederlandsche Bank Staff Report 115, Expectations and the Effects of Money Illusion (Fehr and Tyran)",
     "url": "https://www.dnb.nl/media/w4zbapbk/staff-report-20115w_tcm47-146892.pdf"
-   }
+   },
+   "art": "inflate"
   },
   {
    "id": "research-parenting-2026-12-27-1",
@@ -5476,7 +5614,8 @@
    "source": {
     "name": "CDC, Essentials for Parenting Toddlers and Preschoolers, Tips for Responding to Behavior",
     "url": "https://www.cdc.gov/parenting-toddlers/discipline-consequences/consequences.html"
-   }
+   },
+   "art": "dominoes"
   },
   {
    "id": "research-parenting-2026-12-27-2",
@@ -5523,7 +5662,8 @@
    "source": {
     "name": "Frontiers in Psychology, Let's look at leeks! (Heath, Houston-Price and Kennedy, 2014)",
     "url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2014.00191"
-   }
+   },
+   "art": "openbook"
   },
   {
    "id": "research-parenting-2026-12-27-3",
@@ -5570,7 +5710,8 @@
    "source": {
     "name": "NHS Borders Children and Young People's Occupational Therapy, cutlery skills advice",
     "url": "https://www.nhsborders.scot.nhs.uk/media/1001863/RFA-Cutlery.pdf"
-   }
+   },
+   "art": "chair"
   },
   {
    "id": "research-ai-2026-12-28-1",
@@ -5608,7 +5749,8 @@
    "source": {
     "name": "claude.dev Blog, Automating eval design and hillclimbing with Claude (September 28, 2026)",
     "url": "https://claude.dev/blog/automating-eval-design-and-hillclimbing/"
-   }
+   },
+   "art": "flagpeak"
   },
   {
    "id": "research-ai-2026-12-28-2",
@@ -5646,7 +5788,8 @@
    "source": {
     "name": "Claude Platform Docs, Programmatic tool calling",
     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling"
-   }
+   },
+   "art": "code"
   },
   {
    "id": "research-ai-2026-12-28-3",
@@ -5684,7 +5827,8 @@
    "source": {
     "name": "Claude Platform Docs, Cache diagnostics",
     "url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics"
-   }
+   },
+   "art": "magnifier"
   },
   {
    "id": "research-ideas-2026-12-28-1",
@@ -5719,7 +5863,8 @@
    "source": {
     "name": "MIT Sloan Management Review, The Bullwhip Effect in Supply Chains (Lee, Padmanabhan and Whang, 1997), course copy",
     "url": "https://community.mis.temple.edu/mis3537beaver2016/files/2016/01/Bullwhip-Effect-on-SC.pdf"
-   }
+   },
+   "art": "boxes"
   },
   {
    "id": "research-ideas-2026-12-28-2",
@@ -5754,7 +5899,8 @@
    "source": {
     "name": "British Journal of Social Psychology, Group member voice in decision-making with a hidden profile (Nicholson et al., 2021)",
     "url": "https://kar.kent.ac.uk/id/document/3226970"
-   }
+   },
+   "art": "puzzle"
   },
   {
    "id": "research-ideas-2026-12-28-3",
@@ -5789,7 +5935,8 @@
    "source": {
     "name": "Ohio State News, on Competition for Attention in the ETF Space (Review of Financial Studies)",
     "url": "https://news.osu.edu/node/13158"
-   }
+   },
+   "art": "train"
   },
   {
    "id": "research-parenting-2026-12-28-1",
@@ -5836,7 +5983,8 @@
    "source": {
     "name": "Society for Research in Child Development, via EurekAlert, on Penn State study of toddler language and anger",
     "url": "https://www.eurekalert.org/news-releases/599940"
-   }
+   },
+   "art": "hourglass"
   },
   {
    "id": "research-parenting-2026-12-28-2",
@@ -5883,7 +6031,8 @@
    "source": {
     "name": "Chicago Booth Review, How to Get Children to Eat Healthy Food",
     "url": "https://www.chicagobooth.edu/review/how-to-get-children-to-eat-healthy-food"
-   }
+   },
+   "art": "carrot"
   },
   {
    "id": "research-parenting-2026-12-28-3",
@@ -5930,7 +6079,8 @@
    "source": {
     "name": "University of Colorado Boulder Today, on evening light and melatonin in preschoolers",
     "url": "https://www.colorado.edu/today/node/47449"
-   }
+   },
+   "art": "moon"
   }
  ]
 }
