@@ -5571,6 +5571,366 @@
     "name": "NHS Borders Children and Young People's Occupational Therapy, cutlery skills advice",
     "url": "https://www.nhsborders.scot.nhs.uk/media/1001863/RFA-Cutlery.pdf"
    }
+  },
+  {
+   "id": "research-ai-2026-12-28-1",
+   "deck": "ai",
+   "date": "2026-12-28",
+   "createdAt": 1798458448328,
+   "title": "Hillclimb with a held-out test",
+   "topic": "Agent evaluation",
+   "summary": "Split your eval cases into two groups. Let Claude improve your agent using failures from one group, and keep a change only if the score rises on both. The hidden group tells you whether the agent truly got better or just learned your test.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "Tuning prompts by feel often fixes one case and breaks another. In an Anthropic example using 44 support tickets, the team started with Opus 4.8 at high effort and ended with Sonnet 5 at low effort plus a better prompt. On 14 held-out tickets, accuracy rose from 78.6 to 90.5 percent at about one fifth of the cost. Claude Code's claude-api skill now has two commands for this: build-eval and hillclimb."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Pick one agent, such as customer support. Update Claude Code, then run /claude-api build-eval using real transcripts plus 5 to 10 cases you write by hand. Remove customer details first.",
+      "Read a sample of graded results yourself. Run the grader twice on the same output. If the scores differ, fix the grader before you touch the agent.",
+      "Run /claude-api hillclimb and limit edits to the prompt and tool descriptions. If accuracy is already very high, set the goal to lower cost at the same quality."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Pasting failed cases into the prompt. That teaches the answers, not the skill. Fix the root cause instead.",
+      "Trusting a small gain. Measure how much the score moves between identical runs first. If the gain is inside that noise, do not ship it."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "After a prompt change, the training score goes from 70 to 82 percent, but the held-out score stays at 71. Keep the change?",
+    "a": "No, revert it. A rise on the training cases alone is a sign of overfitting. Look for the shared cause behind the failures and try a more general fix."
+   },
+   "source": {
+    "name": "claude.dev Blog, Automating eval design and hillclimbing with Claude (September 28, 2026)",
+    "url": "https://claude.dev/blog/automating-eval-design-and-hillclimbing/"
+   }
+  },
+  {
+   "id": "research-ai-2026-12-28-2",
+   "deck": "ai",
+   "date": "2026-12-28",
+   "createdAt": 1798458447328,
+   "title": "Let Claude call tools from code",
+   "topic": "Tool use and context",
+   "summary": "With programmatic tool calling, Claude writes a Python script that calls your tools in loops or in parallel. The raw results stay in the code container, and only the script's final output enters Claude's context. It suits jobs that touch many items or return large results.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "An agent checking stock on 50 products one call at a time pays for every raw result and many extra model turns. Anthropic reports 20 to 40 percent token savings as typical for production requests with 10 to 49 tools. It is not always a win: on a benchmark of step-by-step tasks with one or two calls per turn, scores were unchanged and cost rose about 8 percent."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Find one fan-out job in your setup, such as comparing prices or sales across all products. Add the code execution tool, version code_execution_20260120 or later.",
+      "On the read-only lookup tool, set allowed_callers to [\"code_execution_20260120\"]. Describe the exact output format in the tool description so Claude can parse it.",
+      "Run the same job with and without the setting. Compare billed input tokens, total cost and correctness before rolling it out."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Treating allowed_callers as a security lock. It guides Claude but does not hard-block direct calls, so keep your own permission checks on refunds and price changes.",
+      "Assuming it covers everything. Tools from the MCP connector cannot be called this way, tools with strict set to true are not supported, and it is not eligible for Zero Data Retention."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Which job fits better: totaling returns across 200 orders, or handling one refund where each step depends on Claude's judgment?",
+    "a": "Totaling returns. Code can loop over 200 orders and hand back a short summary. The refund is a sequence of judgment calls, so ordinary direct tool calls are a better fit."
+   },
+   "source": {
+    "name": "Claude Platform Docs, Programmatic tool calling",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling"
+   }
+  },
+  {
+   "id": "research-ai-2026-12-28-3",
+   "deck": "ai",
+   "date": "2026-12-28",
+   "createdAt": 1798458446328,
+   "title": "Ask the API why your cache missed",
+   "topic": "Cost and speed",
+   "summary": "Cache diagnostics compares a request with the previous one and tells you what changed: the model, the system prompt, the tools or the earlier messages. It left beta on September 23, 2026. You no longer have to compare long prompts by hand to find a cost leak.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "Long agent loops depend on cheap cache reads. One timestamp in a system prompt, or a tool list that changes order, can make every turn pay to process the whole prompt again. Nothing crashes, so you only notice on the bill. Diagnostics names the earliest change, which is the one to fix first."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "In one agent loop, add a diagnostics object to every request. Set previous_message_id to null on turn one, then to the last response's id on each later turn.",
+      "Log cache_miss_reason next to cache_read_input_tokens, labeled by agent. Have your orchestrator flag any agent with repeated misses.",
+      "Fix by type. For system_changed, move dates and ids into the next user message. For tools_changed, send tools in a fixed order. For messages_changed, stop editing old messages."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Reading null as proof of a hit. It can also mean the requests matched but the cache expired or the prompt was too short to cache. Check cache_read_input_tokens too.",
+      "Adding diagnostics only after a problem appears. The API can compare only with a recent request that also included it, so send it every turn."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your support agent shows system_changed on every turn. What is the likely cause and fix?",
+    "a": "Something in the system prompt changes each time, often a timestamp or request id. Keep the system prompt identical from turn to turn and put the changing value in the next user message."
+   },
+   "source": {
+    "name": "Claude Platform Docs, Cache diagnostics",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics"
+   }
+  },
+  {
+   "id": "research-ideas-2026-12-28-1",
+   "deck": "ideas",
+   "date": "2026-12-28",
+   "createdAt": 1798458448328,
+   "title": "The bullwhip effect",
+   "topic": "Business and ecommerce",
+   "summary": "Small changes in what customers buy turn into big swings in orders further up the supply chain. Each company forecasts from the orders it receives, not from real sales, then adds its own cushion. The result is too much stock, then too little, even when real demand is steady.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "Diapers: babies use diapers at a steady rate, yet Procter & Gamble saw Pampers orders from distributors swing far more than store sales. Its own orders to its supplier 3M swung even more.",
+      "Printers: when Hewlett-Packard rationed the LaserJet III, resellers could not get all they wanted. After rationing ended, HP was left with millions of dollars in unneeded inventory.",
+      "Phones: after holiday shortages, distributors over-ordered Motorola handsets in late 1994. When Wall Street saw the excess stock, Motorola's shares fell almost 10 percent."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Pick your top product. Chart weekly units sold next to weekly units ordered from your supplier. If the order line swings much more than the sales line, you are creating a bullwhip.",
+      "Forecast your next reorder from real customer sales, with promotion weeks marked, instead of from your past purchase orders.",
+      "Send your main supplier a simple sales-by-week report, and ask whether smaller, more frequent orders are possible."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "A supplier says stock is tight and will fill only half of each order. You need 100 units. Why is ordering 200 a problem for everyone?",
+    "a": "The supplier reads 200 as real demand and may build too much. When supply returns, orders get cancelled and stock piles up. The authors suggest suppliers share out scarce stock by past sales, not by order size, which removes the reason to inflate."
+   },
+   "source": {
+    "name": "MIT Sloan Management Review, The Bullwhip Effect in Supply Chains (Lee, Padmanabhan and Whang, 1997), course copy",
+    "url": "https://community.mis.temple.edu/mis3537beaver2016/files/2016/01/Bullwhip-Effect-on-SC.pdf"
+   }
+  },
+  {
+   "id": "research-ideas-2026-12-28-2",
+   "deck": "ideas",
+   "date": "2026-12-28",
+   "createdAt": 1798458447328,
+   "title": "The hidden profile problem",
+   "topic": "Psychology and decision making",
+   "summary": "Groups spend most of their time on facts everyone already knows. The fact that would change the decision often sits with one person and never gets a fair hearing. Researchers call this a hidden profile: the best option is only visible when everyone's separate pieces are combined.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "Hiring: in a UK study, 56 groups of four chose among three job candidates, with key facts split between members. About 62 percent of people first preferred a weaker candidate. The more time a group spent on the best candidate, the more likely it was to pick that person in the end.",
+      "Medicine: three-person teams of physicians diagnosed two test cases. Facts all three knew came up more often and earlier. Bringing out facts only one doctor held improved accuracy.",
+      "The big picture: a review of 65 studies found groups facing a hidden profile were eight times less likely to find the right answer than groups where everyone had all the facts."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Before your next group decision, ask each person to write down one fact they think nobody else has. Read those out first.",
+      "Collect facts before opinions. Hold off on \"I like option A\" until every option has been described.",
+      "After the group picks, imagine the choice has failed and list why. Then choose again. In one experiment, 10 of 33 groups switched to the best option this way, compared with none of the 26 control groups."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your team agrees on a new supplier in five minutes, and everyone gives the same two reasons. What should you ask?",
+    "a": "Ask what each person knows about the suppliers that has not been said yet. Fast agreement on the same reasons may only mean everyone shares the same facts, not that all the facts are on the table."
+   },
+   "source": {
+    "name": "British Journal of Social Psychology, Group member voice in decision-making with a hidden profile (Nicholson et al., 2021)",
+    "url": "https://kar.kent.ac.uk/id/document/3226970"
+   }
+  },
+  {
+   "id": "research-ideas-2026-12-28-3",
+   "deck": "ideas",
+   "date": "2026-12-28",
+   "createdAt": 1798458446328,
+   "title": "Hot-theme funds arrive late",
+   "topic": "Money and investing",
+   "summary": "Funds built around an exciting theme tend to launch when the hype is near its peak and the stocks are already expensive. A study of US exchange-traded funds found these specialized funds trailed badly in the five years after launch. Broad funds did not show that problem.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "The study: researchers looked at 1,086 US ETFs from 1993 to 2019. Specialized funds lost about 6 percent of value a year after adjusting for risk, while broad funds were roughly flat.",
+      "Work from home: the theme peaked around March 2020. Related ETFs came out about a year later, after the stocks had already run up.",
+      "Who buys: large institutions mostly avoided specialized ETFs, while customers of the trading app Robinhood favored them."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "List any theme funds you own. For each, write the launch date, the yearly fee and the top five holdings.",
+      "Compare that fee and price-to-earnings ratio with a broad market fund. Ask what you are paying extra for.",
+      "Write a personal rule for exciting new funds, such as waiting 90 days and reading the holdings list before deciding."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "A new fund tracks a technology that has been in the headlines all year, and its stocks have doubled. Why might the theme come true and the fund still disappoint?",
+    "a": "The good news may already be in the price. If you buy after the excitement, the companies must beat very high hopes for you to do well. This is an average pattern, not a prediction for any one fund, and it is general information, not personal advice."
+   },
+   "source": {
+    "name": "Ohio State News, on Competition for Attention in the ETF Space (Review of Financial Studies)",
+    "url": "https://news.osu.edu/node/13158"
+   }
+  },
+  {
+   "id": "research-parenting-2026-12-28-1",
+   "deck": "parenting",
+   "date": "2026-12-28",
+   "createdAt": 1798458448328,
+   "title": "Give the wait a job",
+   "topic": "Tantrums",
+   "summary": "Many meltdowns start with waiting: for dinner, for a turn, for you to finish a call. Giving her words to ask for help and something to do while she waits makes the wait easier.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "Penn State researchers followed 120 children from 18 months to age 4. In one task, children waited 8 minutes to open a gift. Those with stronger early language showed less anger at 4. Children who calmly sought their mother's support at 3 also showed less anger later. By 4, some passed the time by making up stories or counting aloud. At 3 she still needs you to supply the idea."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"Waiting is hard. You can ask me, 'Is it time yet?'\"",
+      "\"I need to stir the pot. Your job is to count the spoons. Then it's your turn.\"",
+      "\"You waited and you sang a song! That helped.\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Play the surprise wait. Hide a small toy under a bowl and say you will open it together after one song. Ask, \"What could we do while we wait?\" Sing or guess what is inside. Lift the bowl when the song ends. Next round, let her hide something and make you wait."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of only saying \"be patient,\" give her one thing to do with her hands or voice.",
+      "Instead of handing over a phone for every wait, try a song, a guessing game or a small job first.",
+      "Instead of saying \"one minute\" and taking ten, use an end she can see, like \"when this song is over.\""
+     ]
+    },
+    {
+     "label": "When to check with her pediatrician",
+     "text": "Tantrums are common at 3 and usually ease with time. Bring it up if she hurts herself or others, if tantrums worry you, or if she has trouble using words or being understood."
+    }
+   ],
+   "quiz": {
+    "q": "Dinner is five minutes away and she starts to whine. What two things can you give her?",
+    "a": "Words and a job. For example: \"You can ask me if it's ready. While we wait, please put a napkin on each plate.\" The words let her ask calmly, and the job fills the wait."
+   },
+   "source": {
+    "name": "Society for Research in Child Development, via EurekAlert, on Penn State study of toddler language and anger",
+    "url": "https://www.eurekalert.org/news-releases/599940"
+   }
+  },
+  {
+   "id": "research-parenting-2026-12-28-2",
+   "deck": "parenting",
+   "date": "2026-12-28",
+   "createdAt": 1798458447328,
+   "title": "Say yummy, not healthy",
+   "topic": "Healthy eating",
+   "summary": "Telling a preschooler that a food will make her strong or smart can make her eat less of it. In a set of experiments, children ate more when the food was called tasty or when nobody mentioned a benefit. Let the food be food.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "Researchers at the University of Chicago and Northwestern read children ages 3 to 5 a picture story about a girl who eats a snack. In one test, children who heard the crackers were healthy ate about 3. Those who heard they were yummy ate about 7, and those who heard no reason ate 9. Carrots showed the same pattern when children were told they help with reading or counting. The idea is that if food is good for something else, young children guess it must not taste good."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"These carrots are crunchy and sweet. I love that sound.\"",
+      "\"Mmm, warm and soft. What does yours feel like?\"",
+      "\"Here are the peas.\" (Then talk about her day.)"
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Play crunch reporter. Put out three foods you have, such as cucumber, toast and apple slices. Take turns biting and describing the sound: loud, quiet, squeaky. She can touch, smell or just listen. Vote on the loudest food."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of \"eat it, it's good for you,\" describe the taste, color or crunch.",
+      "Instead of promising it will make her big and strong, put it on the table and enjoy your own.",
+      "Instead of overselling a food she doubts, be honest: \"It's a little sour. I like it with cheese.\""
+     ]
+    },
+    {
+     "label": "When to check with her pediatrician",
+     "text": "Ask if she is losing weight, gags or chokes often, or eats so few foods that it worries you."
+    }
+   ],
+   "quiz": {
+    "q": "She asks, \"Why are you eating broccoli?\" What is a good answer?",
+    "a": "Something about enjoying it: \"I like the little trees, and they taste good with butter.\" A health reason is true, but at this age it can work against you."
+   },
+   "source": {
+    "name": "Chicago Booth Review, How to Get Children to Eat Healthy Food",
+    "url": "https://www.chicagobooth.edu/review/how-to-get-children-to-eat-healthy-food"
+   }
+  },
+  {
+   "id": "research-parenting-2026-12-28-3",
+   "deck": "parenting",
+   "date": "2026-12-28",
+   "createdAt": 1798458446328,
+   "title": "Dim the last hour",
+   "topic": "Too much TV time",
+   "summary": "Make the hour before bed low light and screen free. Young children's bodies are very sensitive to evening light, which holds back melatonin, the hormone that helps signal sleep. Moving TV earlier is a simple first step that does not need a fight over total minutes.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "University of Colorado Boulder researchers studied 36 healthy children ages 3 to 5. Light in the hour before bed cut melatonin by 70 to 99 percent. Even dim light lowered it by 78 percent on average. In most children it had not bounced back 50 minutes after the light went off. The study used a light panel, not a TV, but the team advises turning off screens and lowering lights at least an hour before bed."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"The TV is going to sleep now. Let's help the house get sleepy too.\"",
+      "\"Do you want to turn off the big light or the little light?\"",
+      "\"Screens are done. It's cozy time. You pick the book.\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Do a sleepy house walk. About an hour before bed, go room to room together. She switches off lights and whispers \"good night, kitchen\" while you close the curtains. End in her room with one soft lamp and a book."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of using a show to wind down, move it earlier, before dinner or bath, and end the day with books.",
+      "Instead of a sudden switch-off, tell her the last show is coming and what happens next.",
+      "Instead of worrying about one bright, late night, go back to the usual plan the next evening."
+     ]
+    },
+    {
+     "label": "When to check with her pediatrician",
+     "text": "Ask if she often takes a very long time to fall asleep, snores most nights, or seems very tired in the day."
+    }
+   ],
+   "quiz": {
+    "q": "Bedtime is 8:00 and she usually watches a show at 7:15. What small change fits this idea?",
+    "a": "Move the show so it ends by 7:00, then lower the lights and do bath and books. She keeps the show, and her body gets a darker hour to get ready for sleep."
+   },
+   "source": {
+    "name": "University of Colorado Boulder Today, on evening light and melatonin in preschoolers",
+    "url": "https://www.colorado.edu/today/node/47449"
+   }
   }
  ]
 }
