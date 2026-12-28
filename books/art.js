@@ -3,8 +3,8 @@
    Around the motif, small tiles are laid out from a seed, so each book looks different but always the same way.
    To add a motif, add a line "  name: () => ..." below. tools/add_book.py reads the names from this file. */
 const Bauhaus = (() => {
-// black, white and grays only; the letters are tones, dark to light: K B G R S P Y W
-const K='#111111',B='#454545',G='#5f5f5f',R='#7d7d7d',S='#a6a6a6',P='#bcbcbc',Y='#d8d8d8',W='#fafafa';
+// a mild, muted palette: charcoal, clay, dusty blue, sand, cream, sage, blush, mist
+const K='#4b5058',R='#c69483',B='#748da3',Y='#e3cd9f',W='#f5f0e6',G='#8fa793',P='#e5cdc1',S='#b7c8cf';
 const c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
 const o=(x,y,r,s,w=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${s}" stroke-width="${w}"/>`;
 const r=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
