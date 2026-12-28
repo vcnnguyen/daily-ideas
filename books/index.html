@@ -16,7 +16,7 @@
 <style>
 @font-face{font-family:Jost;font-weight:100 900;src:url(fonts/jost.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Literata;font-weight:200 900;src:url(fonts/literata.woff2) format("woff2");font-display:swap}
-:root{color-scheme:dark;--cloth:#1f4fa0;--on:#fff;--mark:#1f4fa0;--room:#141416;--ink:#e9e6df;--soft:#a3a19c;--glow:#f0b323;
+:root{color-scheme:dark;--cloth:#333333;--on:#fff;--mark:#333333;--room:#141416;--ink:#e9e6df;--soft:#a3a19c;--glow:#f0b323;
  --paper:#fff;--pink:#17171a;--mute:#5d5d62;--rule:#17171a2e}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%;margin:0}
@@ -104,7 +104,7 @@ footer button:disabled{opacity:.3}
 {
 const $=i=>document.getElementById(i),B=document.body,RATIO=1.52;
 // cover color, its lettering, and the accent used on white pages
-const COLOR={blue:['#1f4fa0','#fff','#1f4fa0'],red:['#d4382a','#fff','#c22f22'],yellow:['#f0b323','#17171a','#17171a'],cream:['#f3ecdc','#17171a','#c22f22'],green:['#2a7a68','#fff','#226656'],pink:['#eab0a2','#17171a','#1f4fa0']};
+const COLOR={blue:['#333333','#fff','#333333'],red:['#505050','#fff','#505050'],yellow:['#d8d8d8','#17171a','#17171a'],cream:['#f5f5f5','#17171a','#17171a'],green:['#6c6c6c','#fff','#5a5a5a'],pink:['#b8b8b8','#17171a','#3d3d3d']}; // cloth names from the book files, shown as grays
 const tint=(n,b)=>{const q=COLOR[b.cloth]||COLOR.blue;['--cloth','--on','--mark'].forEach((k,i)=>n.style.setProperty(k,q[i]))};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let type=3.7,list=[],book=null,pages=[],flip=null,wide=false,cur=0,stand=null,starts={},busy=0;
