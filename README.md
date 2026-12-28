@@ -5,8 +5,8 @@ Static site for GitHub Pages. No login needed.
 
 - `index.html` is the whole app.
 - `lessons.json` holds every lesson. The morning researcher adds three per deck each day with `python3 tools/add_lessons.py <files>`, then commits and pushes.
-- `g/` holds the artwork: coloured stained glass, drawn in code. Redraw with `node tools/art/render.js [names]` (scenes and their colours are in `tools/art/motifs.js`).
-- `w/` holds the earlier watercolor paintings, no longer shown. To go back, change `g/` to `w/` in the `art` function in `index.html`.
+- `s/` holds the artwork: pale shapes with one plant, 48 pictures per deck, drawn in code. Redraw with `node tools/art/render.js`.
+- `w/` holds the earlier watercolor paintings, no longer shown.
 - Progress (saved, learned, reviews) lives in each browser's local storage. `progress-seed.json` is only used the first time a browser opens the app.
 
 ## Daily Book (`books/`)
