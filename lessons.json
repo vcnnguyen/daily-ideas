@@ -6081,6 +6081,375 @@
     "url": "https://www.colorado.edu/today/node/47449"
    },
    "art": "moon"
+  },
+  {
+   "id": "research-ai-2026-12-29-1",
+   "deck": "ai",
+   "date": "2026-12-29",
+   "createdAt": 1798544552009,
+   "title": "Give your agents a shared task board",
+   "topic": "Multi-agent orchestration",
+   "summary": "Instead of routing every message through the orchestrator, let agents coordinate through a small database. They post tasks, claim them, record finished work and read each other's notes. The orchestrator sets direction and moves people around.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "In November, Anthropic described 1,000 agents on an early Claude Fable 5.2 completing a formal proof of Fermat's Last Theorem in 28.7 hours. They had no messaging tools, only Git and a shared Postgres database. In the first 10 minutes the lead agent made five tables: orders, assignments, notes, subtasks and finished work. By hour 5.6, 73 helpers had written 756 tasks themselves. Your team is far smaller, but the pattern fixes a common problem: an orchestrator that becomes the bottleneck and loses track of state."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Create three tables in your existing database: subtasks (owner, status, result), notes and landed. Claim a task inside a transaction so the first agent to claim it owns it.",
+      "Tell each agent its loop: read notes, claim one task, do it, check it, log it, then post an update. If a task is too big, split it into new rows.",
+      "Have your code, not the agent, stamp every row with the agent's identity. Set a short query timeout and a write size limit. Anthropic used 5 seconds per statement."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Giving up too early. Agents in the run judged 47 of 60 goals infeasible, yet 54 were proved. Have the lead recheck early \"too hard\" verdicts.",
+      "Sharing one machine or one set of files. Give each agent its own workspace and merge through a separate step."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your orchestrator relays every update between six agents, and work stalls whenever it is busy. What do you change?",
+    "a": "Move the state into a shared table where agents claim open tasks themselves. The orchestrator then sets priorities and reviews results instead of passing messages."
+   },
+   "source": {
+    "name": "claude.dev Blog, Safely scaling multi-agent teams with Claude Fable 5.2 (November 9, 2026)",
+    "url": "https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/"
+   },
+   "art": "beehive"
+  },
+  {
+   "id": "research-ai-2026-12-29-2",
+   "deck": "ai",
+   "date": "2026-12-29",
+   "createdAt": 1798544551009,
+   "title": "Route approvals by risk, learned from outcomes",
+   "topic": "Agent reliability",
+   "summary": "Asking a human to approve every agent action does not scale. Sort actions by how costly a mistake would be, and use your own history of refunds, reversals and complaints to check that the sorting works.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "Anthropic's code review team hit this when merged changes grew more than 12 times in 23 weeks. A complex decision tree flagged too many safe changes. A simpler classifier worked better: describe the product, where the risks are and where mistakes are expensive, then ask a model whether a change needs a person. By early November, 96 percent of changes went in with one human or fewer, while reverts fell from 4.9 to 1.6 per 1,000 between June and October. The same idea fits refunds, price changes and ad spend."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Export the last few months of agent actions. Mark the ones that later went wrong: reversed, refunded in error, or complained about. Use those outcomes as your labels, not opinions.",
+      "Write a one-page risk brief and have a model label each past action \"needs a person\" or \"safe.\" Tune on half and test on the other half.",
+      "Run it without acting on it for a week. Then let only the clearly safe group through, with an alert if errors rise. Always keep a person on money movement above your limit, customer data and logins."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Letting the agent edit the policy that judges it. Keep the rules where the agent cannot write.",
+      "Using one policy for everything. A rule tuned for support replies will be too strict or too loose for pricing."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your classifier catches every bad action but also flags 60 percent of the safe ones. Is it ready?",
+    "a": "No. Recall is good but precision is poor, so you will be flooded and start approving without looking. Simplify the rule, describe the real risks better and test on held-out history."
+   },
+   "source": {
+    "name": "claude.dev Blog, Our PRs doubled every 45 days. Here's how code review kept up (December 8, 2026)",
+    "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/"
+   },
+   "art": "gate"
+  },
+  {
+   "id": "research-ai-2026-12-29-3",
+   "deck": "ai",
+   "date": "2026-12-29",
+   "createdAt": 1798544550009,
+   "title": "Test what must always be true",
+   "topic": "Agent reliability and evaluation",
+   "summary": "A property test states a rule that should never break, then generates thousands of inputs trying to break it. It is a strong check on code your agents write or call, because it does not rely on the agent imagining its own edge cases.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "The Claude Code team recommends three kinds of checks for agent-written code: end-to-end tests, property tests and differential tests, which compare a new system with the old one. Agents can now write these cheaply, and once written they run as ordinary software with few extra tokens. For a store, useful rules are easy to name: stock never goes below zero, a retried refund pays out once, and a discounted price never drops under your floor."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "List three rules for one tool your agents call, such as refunds, pricing or inventory. Good types: a limit that never breaks, or running twice equals running once.",
+      "Ask Claude Code to write property tests for them with Hypothesis (Python) or fast-check (JavaScript). Run them against a test copy, never your live store.",
+      "When a test finds a failing input, fix the cause and keep that input as a permanent test. Add a hook that runs the suite when Claude finishes."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Letting the agent skip a failing test or rerun it until it passes. If it still fails after three tries, bring in a person.",
+      "Testing only the code and never the full flow. Keep at least one end-to-end test, such as cart to confirmation page."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your refund tool sometimes times out and the agent retries. Which property should you test?",
+    "a": "Idempotency: calling it twice with the same request must have the same result as calling it once. Generate many retry patterns and check that the customer is refunded only once."
+   },
+   "source": {
+    "name": "claude.dev Blog, How the Claude Code team thinks about verification (November 16, 2026)",
+    "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/"
+   },
+   "art": "dice"
+  },
+  {
+   "id": "research-ideas-2026-12-29-1",
+   "deck": "ideas",
+   "date": "2026-12-29",
+   "createdAt": 1798544552009,
+   "title": "Show what it costs you to make",
+   "topic": "Business and ecommerce",
+   "summary": "Most sellers hide their costs. Research from Harvard Business School found that voluntarily showing an itemized cost breakdown can lift sales, because sharing something private makes a brand more likable. It works best when your markup is in line with the market.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "A university dining service posted the cost of each part of its chicken noodle soup. The share of customers who bought it rose from 2.3 to 2.8 percent, a 21 percent relative gain.",
+      "An online leather goods store showed production costs on some wallet colors but left two out by mistake. The cost graphic was associated with 22 percent higher daily sales over 92 days.",
+      "Everlane, the clothing brand, built its image partly on publishing the variable production costs of its products along with details about its factories."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Pick one product with a normal markup and list its real variable costs: materials, making, shipping and duties. Check that no supplier contract forbids sharing them.",
+      "Add a simple itemized cost graphic to that product page only. Itemize it, because in one lab test showing just the total did not help.",
+      "Compare its sales with a similar product for a month. If the graphic does not help, take it down."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "You sell a gadget at a far higher markup than rivals with the same costs. Should you publish the cost breakdown?",
+    "a": "Probably not. In the lab, the effect reversed when shoppers were shown that the markup was high compared with the market. Cost transparency suits products with fair, normal markups."
+   },
+   "source": {
+    "name": "INFORMS, via EurekAlert, on Lifting the Veil: The Benefits of Cost Transparency (Mohan, Buell and John, Marketing Science, 2020)",
+    "url": "https://www.eurekalert.org/news-releases/700424"
+   },
+   "art": "receipt"
+  },
+  {
+   "id": "research-ideas-2026-12-29-2",
+   "deck": "ideas",
+   "date": "2026-12-29",
+   "createdAt": 1798544551009,
+   "title": "Set kill criteria before you start",
+   "topic": "Psychology and decision making",
+   "summary": "Kill criteria are the conditions, written in advance, under which you will stop a project. Decision expert Annie Duke says the best ones pair a state with a date: if we are not at X by this day, we quit. Deciding early matters because people tend to explain away bad signals once they are invested.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "Mountaineering: Everest climbers set a turnaround time before the summit push, such as 1:00 PM. Past that time they are meant to head down even if the top is close, because descending in the dark is dangerous.",
+      "Technology: Wharton describes a company that ran a premortem on a new aviation analytics system. Imagining why it might fail made its kill criteria clearer before launch.",
+      "Sales: Duke describes teams that write down warning signs in advance. If a prospect's first meeting is only about price, with no interest in the product, they drop the lead."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Choose one live bet, such as a new product or ad channel. Write one sentence: \"If we have not reached ___ by ___, we stop.\"",
+      "Share it with someone who will hold you to it, and put the date on both calendars.",
+      "When the date comes, credit what you learned as well as the result. If only finishing gets praise, nobody will want to stop."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Which is the better kill criterion: \"Stop if the ads are not working\" or \"Stop if cost per order is above $30 on January 31\"?",
+    "a": "The second. It has a state you can measure and a date. The first leaves room to argue for one more week every week."
+   },
+   "source": {
+    "name": "Wharton Executive Education, Nano Tool for Leaders on goals and knowing when to quit (May 2023), with examples from Annie Duke's interviews on her book Quit",
+    "url": "https://executiveeducation.wharton.upenn.edu/wp-content/uploads/2023/05/NanoTool-2023-05.pdf"
+   },
+   "art": "signpost"
+  },
+  {
+   "id": "research-ideas-2026-12-29-3",
+   "deck": "ideas",
+   "date": "2026-12-29",
+   "createdAt": 1798544550009,
+   "title": "Turn a losing investment into a tax break",
+   "topic": "Money and investing",
+   "summary": "Tax-loss harvesting means selling an investment that is below what you paid, then using the loss to reduce taxes. In the US, losses can offset any amount of capital gains, plus up to $3,000 of ordinary income a year. The trap is the wash sale rule: buy the same thing within 30 days before or after, and the loss is disallowed for now.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "A study of the 500 largest US companies from 1926 to 2018 found harvesting added about 1.08 percent a year before trading costs. Following the wash sale rule cut that to 0.82 percent.",
+      "University at Buffalo and University of Washington researchers found investors swapped about $106 billion between nearly identical ETFs in 2022 alone. The IRS has not clearly said whether such swaps pass the rule.",
+      "Vanguard's sample case: a $30,000 loss wipes out a $25,000 gain, $3,000 offsets income and $2,000 carries forward. Its estimated tax savings are about $4,800."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Check your taxable accounts for holdings below cost. This does not apply inside an IRA or 401(k). Vanguard says trades must settle by year end, so act early or plan for next year.",
+      "Turn off automatic dividend reinvestment for anything you may sell, and check your spouse's accounts and your IRAs. Purchases there count too.",
+      "Ask a tax professional whether it helps you. It does little if you have few gains or are in a low bracket."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "You sell a fund at a loss on December 30 and buy it back on January 10. Can you claim the loss this year?",
+    "a": "No. The 30-day window crosses the calendar year, so this is a wash sale. In a taxable account the loss is usually added to the cost of the new shares, so it is delayed."
+   },
+   "source": {
+    "name": "Vanguard, Tax-loss harvesting: offset gains with losses",
+    "url": "https://investor.vanguard.com/investor-resources-education/taxes/offset-gains-loss-harvesting"
+   },
+   "art": "scales"
+  },
+  {
+   "id": "research-parenting-2026-12-29-1",
+   "deck": "parenting",
+   "date": "2026-12-29",
+   "createdAt": 1798544552009,
+   "title": "Build a calm-down kit that is not a screen",
+   "topic": "Tantrums and too much TV time",
+   "summary": "A phone or show can stop a meltdown fast, but it does not give her practice at calming down. Swap it, most of the time, for a few simple tools her body and words can use.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "Michigan Medicine researchers followed 422 children ages 3 to 5 for six months. Frequent use of devices to calm them was linked with bigger emotional swings later, most clearly in boys and in children who were already very active or intense. This shows a link, not proof of cause, and using a screen now and then is realistic. At 3, she is still learning to match feelings with words, and movement, touch and music can help her settle."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"You are so mad the show is over. I'm right here.\"",
+      "\"Do you want a big squeeze or ten jumps?\"",
+      "\"Hands are not for hitting me. You can hit this pillow.\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "While she is calm, build the kit together. Find a box and add a favorite book, a soft toy and a pillow. Then play pretend: the teddy is upset. Ask, \"How does Teddy feel? What could help?\" Let her try each tool on Teddy, then on herself. Put the box where she can reach it."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of handing over a phone at the first cry, name the feeling and offer one thing from the box.",
+      "Instead of teaching the tools mid-meltdown, practice when she is happy.",
+      "Instead of banning screens in a panic, set a timer, choose shows with a clear end and turn off autoplay."
+     ]
+    },
+    {
+     "label": "When to check with her pediatrician",
+     "text": "Bring it up if meltdowns often end with her hurting herself or others, if they are getting longer or more frequent, or if they worry you."
+    }
+   ],
+   "quiz": {
+    "q": "She melts down in the kitchen and you have five minutes to finish dinner. What could you try before the phone?",
+    "a": "Name the feeling, then offer two body-based choices, such as a squeeze or jumping. This gives her practice at calming, which a video does not."
+   },
+   "source": {
+    "name": "Michigan Medicine, Frequently using digital devices to soothe young children may backfire",
+    "url": "https://www.michiganmedicine.org/health-tech/frequently-using-digital-devices-to-soothe-young-children-may-backfire"
+   },
+   "art": "bearsplay"
+  },
+  {
+   "id": "research-parenting-2026-12-29-2",
+   "deck": "parenting",
+   "date": "2026-12-29",
+   "createdAt": 1798544551009,
+   "title": "Put a flavored dip next to the vegetables",
+   "topic": "Healthy eating",
+   "summary": "A small bowl of flavored dip can make a vegetable feel safer to try. It gets her to the first taste, and tasting is how children learn to like a food.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "Penn State researchers offered vegetables to 34 children ages 3 to 5. With a flavored dip, 64 percent rated the vegetable \"yummy,\" compared with 31 percent for the vegetable alone. Refusals fell from 18 to 6 percent. Pizza and ranch flavors were the favorites. The study was small and paid for by a spice company institute, so treat it as a cheap thing to try. Dipping also lets her control the bite and practice feeding herself."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"Here are two dips. Which one should the pepper swim in?\"",
+      "\"You can dip it, lick it or leave it on your plate.\"",
+      "\"Mine is crunchy with ranch. What does yours taste like?\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Run a dip lab. Put plain yogurt in two small bowls. Let her stir a pinch of mild herbs into one and a little tomato sauce into the other. Serve with soft-cooked carrot sticks, green beans or squash cut into small pieces. Taste together and let her pick the winner."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of a full plate of vegetables, start with two or three small pieces.",
+      "Instead of scolding her for only licking the dip, stay relaxed and offer it again another day.",
+      "Instead of hard raw carrots or celery, which are choking risks under 4, cook them until soft. Have her sit while eating and stay with her."
+     ]
+    },
+    {
+     "label": "When to check with her pediatrician",
+     "text": "Ask if she eats very few foods, drops whole food groups, gags or chokes often, or if you are worried about her growth. If she has a food allergy, check dip labels first."
+    }
+   ],
+   "quiz": {
+    "q": "She licks the ranch off a green bean and puts the bean down. Was dinner a failure?",
+    "a": "No. She touched and tasted something near a vegetable without pressure. Keep offering small amounts, since repeated tastes are what build liking."
+   },
+   "source": {
+    "name": "Penn State, Dip, dip, hooray: Kids eat more veggies with flavored dips",
+    "url": "https://www.psu.edu/news/research/story/dip-dip-hooray-kids-eat-more-veggies-flavored-dips"
+   },
+   "art": "carrot"
+  },
+  {
+   "id": "research-parenting-2026-12-29-3",
+   "deck": "parenting",
+   "date": "2026-12-29",
+   "createdAt": 1798544550009,
+   "title": "Count to ten before you help",
+   "topic": "Self-feeding and building character",
+   "summary": "When she struggles with a spoon or a zipper, finishing it for her is quicker. Waiting a little, then giving a hint, teaches her that hard things are worth trying.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "University of Pennsylvania researchers gave 90 children ages 4 and 5 puzzles to work on. When an adult took over, children gave up sooner on the next hard task than children who were taught or left to work. She is a bit younger than those children, so keep the challenge small. Researcher Julia Leonard suggests counting to 10 and asking whether the child could do it with more time or a hint."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"That pea is tricky. I'll wait while you try.\"",
+      "\"Want a hint? Try holding the bowl with your other hand.\"",
+      "\"You kept trying and you got it on the spoon!\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Play the scoop challenge. Give her a spoon, a bowl of cooked rice or thick yogurt and an empty bowl. Ask her to move five scoops across. Count to 10 in your head before you say anything. If she is stuck, give one hint with words, then one with your finger. Let her do the last scoop."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of taking the spoon to speed things up, start dinner ten minutes earlier so there is time to be slow.",
+      "Instead of letting her get very upset, step in if the task is truly too hard, and do only the hard part.",
+      "Instead of saying \"let me do it,\" ask \"what could you try next?\""
+     ]
+    },
+    {
+     "label": "When to check with her pediatrician",
+     "text": "Bring it up if she cannot use a fork by age 3, has trouble chewing or swallowing, or has lost a skill she used to have. Asking early is a normal, helpful step."
+    }
+   ],
+   "quiz": {
+    "q": "She is stuck on her jacket zipper and you are not in a rush. What are your first two moves?",
+    "a": "Wait about 10 seconds, then offer a hint such as \"hold the bottom still.\" Taking over ends the practice. A hint keeps the win hers."
+   },
+   "source": {
+    "name": "Penn Today, Children persist less when parents take over (Leonard and colleagues, Child Development)",
+    "url": "https://penntoday.upenn.edu/news/children-persist-less-when-parents-take-over"
+   },
+   "art": "spoon"
   }
  ]
 }
