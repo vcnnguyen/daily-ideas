@@ -107,6 +107,33 @@
    "topic": "Business and ecommerce",
    "cloth": "pink",
    "art": "boat"
+  },
+  {
+   "id": "2026-12-29-1",
+   "date": "2026-12-29",
+   "title": "The Seven Principles for Making Marriage Work",
+   "author": "John Gottman and Nan Silver",
+   "topic": "Relationships",
+   "cloth": "pink",
+   "art": "pair"
+  },
+  {
+   "id": "2026-12-29-2",
+   "date": "2026-12-29",
+   "title": "The Simple Path to Wealth",
+   "author": "JL Collins",
+   "topic": "Money and investing",
+   "cloth": "blue",
+   "art": "key"
+  },
+  {
+   "id": "2026-12-29-3",
+   "date": "2026-12-29",
+   "title": "Exercised",
+   "author": "Daniel E. Lieberman",
+   "topic": "Health and habits",
+   "cloth": "red",
+   "art": "mountain"
   }
  ]
 }
