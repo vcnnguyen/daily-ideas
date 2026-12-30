@@ -6450,6 +6450,371 @@
     "url": "https://penntoday.upenn.edu/news/children-persist-less-when-parents-take-over"
    },
    "art": "spoon"
+  },
+  {
+   "id": "research-ai-2026-12-30-1",
+   "deck": "ai",
+   "date": "2026-12-30",
+   "createdAt": 1798631248542,
+   "title": "Count turns, not token prices",
+   "topic": "Cost and speed",
+   "summary": "What an agent task costs depends mostly on how many turns it takes, because each turn sends the whole conversation again. Output tokens, including thinking, come next. Cutting wasted turns can save more than hunting for a cheaper model.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "A September claude.dev post by Addy Osmani works through the math with Opus 5.5 prices. A 40-turn task averaging 70,000 tokens of context, with 90% served from cache, costs about $1.62 in input. The same task in 25 turns costs about $1.02. Output adds up too: 60,000 output tokens cost about $1.20, and one output token costs about 100 times as much as one cached input token. These are worked examples, not measurements of your agents."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Log four numbers per finished task for each ecommerce agent: turns, output tokens, cache read share and total cost. Sort by turns and open the longest run.",
+      "In that run, mark every wasted turn, such as a repeated lookup, a failed call or a single-item fetch. Fix the top cause, for example by returning order, customer and shipping status from one tool.",
+      "Give the agent a check it can run early, such as validating a price change before writing it. Then compare 10 tasks before and after."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Raising effort everywhere. It adds thinking to every turn, so it pays off only when it prevents retries. Test it per task type.",
+      "Breaking the cache mid-task. Long pauses, model switches and connecting or disconnecting MCP servers can all cause cache misses. Make those changes between tasks."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Agent A uses a cheaper model but takes 60 turns. Agent B costs twice as much per token but takes 20 turns with a similar context size. Which is likely cheaper on input?",
+    "a": "Agent B. It sends about a third of the tokens at twice the price, so roughly two thirds of the input cost. Check output tokens and cache share too, then judge by cost per finished task."
+   },
+   "source": {
+    "name": "claude.dev Blog, What a task costs on Opus 5.5",
+    "url": "https://claude.dev/blog/what-a-task-costs-on-opus-5-5/"
+   },
+   "art": "receipt"
+  },
+  {
+   "id": "research-ai-2026-12-30-2",
+   "deck": "ai",
+   "date": "2026-12-30",
+   "createdAt": 1798631247542,
+   "title": "Three tries, then escalate",
+   "topic": "Agent reliability",
+   "summary": "Give each agent a small, fixed number of attempts per problem. When they run out, it stops and hands you a short report of what it tried. Repeated failure usually means the approach is wrong, not that it needs one more try.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "A November claude.dev post describes how Claude Code's PR tools do this. For any single issue, the agent pushes at most three fixes, then reports what it tried and escalates to the author. The whole watch also has an end date, up to seven days. The same shape fits store agents that retry a listing, a refund or a supplier sync all night."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Pick one agent that loops. Have your code, not the prompt, count attempts per issue, using a key such as order ID plus error type. Stop at three.",
+      "Define the handoff your orchestrator receives: the goal, each attempt and its result, the best guess at the cause, and the one decision it needs from you.",
+      "Turn repeats into rules. The post suggests a comment should show up on at least two PRs before it becomes a rule, and a person approves it. Do the same with escalations: seen twice, draft a rule, you approve."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Counting attempts per session. A restart resets the count and the loop goes on. Store the count with the issue.",
+      "Escalating with only \"failed after 3 tries.\" You then redo the investigation. Require the list of what was tried."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your listing agent has failed three times on the same image error. Why not allow a fourth try with higher effort?",
+    "a": "Three misses suggest the approach or an assumption is wrong, so another try mostly adds cost. A report of the attempts lets you or the orchestrator change the approach."
+   },
+   "source": {
+    "name": "claude.dev Blog, The work after you open a PR",
+    "url": "https://claude.dev/blog/the-work-after-you-open-a-pr/"
+   },
+   "art": "barrier"
+  },
+  {
+   "id": "research-ai-2026-12-30-3",
+   "deck": "ai",
+   "date": "2026-12-30",
+   "createdAt": 1798631246542,
+   "title": "Fix the silent empty reply",
+   "topic": "Tool use and agent reliability",
+   "summary": "Sometimes an agent runs a tool, then ends its turn with almost nothing: a normal end_turn stop reason and no content. A common cause is your own loop adding extra text right after the tool result.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "Nothing errors, so your orchestrator may record the job as done. Claude's docs say these empty replies usually happen when text blocks follow a tool_result in the same message, or when you send Claude's finished reply back unchanged. Resending the same request does not help. This is a core loop skill, and it matters more with every agent you add."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Search your agent loop for places that append text after tool results, such as \"Now continue\" or a status note. Send the tool results alone in that user message.",
+      "Add a check: if stop_reason is end_turn and the content is empty, log it as its own failure type and never as success. As a last resort, send a continuation prompt in a new user message.",
+      "Write one handler that covers every stop reason you can get, including tool_use, max_tokens, pause_turn, refusal and model_context_window_exceeded. Send unknown values to an alert."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Retrying the empty response as is. Fix the message shape first, then continue with a new user message if you still need to.",
+      "Running a tool call cut off by max_tokens. Its input may be incomplete, so retry with a higher limit before executing anything."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your inventory agent calls a tool, gets the result, then ends with no text. The API returned no error. Where do you look first?",
+    "a": "The user message that carried the tool result. If your code added text after the tool_result block, remove it. That pattern can lead Claude to end its turn early."
+   },
+   "source": {
+    "name": "Claude Platform Docs, Handling stop reasons",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+   },
+   "art": "puzzle"
+  },
+  {
+   "id": "research-ideas-2026-12-30-1",
+   "deck": "ideas",
+   "date": "2026-12-30",
+   "createdAt": 1798631248542,
+   "title": "The forgotten subscriber",
+   "topic": "Business and ecommerce",
+   "summary": "Part of subscription revenue comes from people who meant to cancel and never got around to it. Researchers call this inattention. It looks like loyalty on a dashboard, but it can vanish the moment something makes the customer look.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "Payment card study: economists from Stanford and Texas A&M looked at 10 popular subscriptions. When a customer's card was replaced and billing details had to be updated, cancellations were about four times higher. They estimate inattention lifts seller revenue by 14% to more than 200%, depending on the service.",
+      "Netflix: in 2020 it began asking members who had not watched for a year or more whether they wanted to stay, and canceled those who did not reply. This was less than half a percent of its members.",
+      "Amazon: in 2025 it agreed to pay $2.5 billion to settle FTC claims about unclear Prime sign-ups and hard cancellation. It admitted no wrongdoing."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "If you sell anything on repeat, count the active subscribers who have not used, opened or logged in to anything for 90 days. Treat that revenue as fragile in your forecast.",
+      "Send those quiet customers one honest email with three buttons: keep, pause or cancel. Track who comes back to life.",
+      "Audit yourself. Go through one month of card statements and ask of each charge, \"Would I sign up again today?\" Cancel every no."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your subscription has very low churn, but a third of members never log in. Why is that a warning sign?",
+    "a": "Low churn may be inattention, not loyalty. An expired card or a reminder could trigger a wave of cancellations. Usage tells you more about real demand than renewals do."
+   },
+   "source": {
+    "name": "Stanford Institute for Economic Policy Research, on Selling Subscriptions (Einav, Klopack and Mahoney)",
+    "url": "https://siepr.stanford.edu/news/gauging-subscription-economy-boon-companies"
+   },
+   "art": "calendar"
+  },
+  {
+   "id": "research-ideas-2026-12-30-2",
+   "deck": "ideas",
+   "date": "2026-12-30",
+   "createdAt": 1798631247542,
+   "title": "Ask for advice, not feedback",
+   "topic": "Psychology and decision making",
+   "summary": "Changing one word can get you more useful input. \"Feedback\" makes people grade what you already did, so they turn vague and polite. \"Advice\" makes them picture what you could do next, so they get specific.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "Job letters: in one study, 200 people reviewed a job application letter. Those asked for advice named 34% more areas to improve and 56% more ways to improve than those asked for feedback.",
+      "Performance reviews: in a field experiment with 360-degree reviews, people answered more concretely when the question asked for advice.",
+      "Executive education: students asked to give their instructors advice more often explained what worked and what did not than students asked for feedback."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Rewrite one customer survey question. Swap \"Any feedback on your order?\" for \"What advice would you give us to make your next order better?\"",
+      "Send a product page or ad to someone you trust and ask, \"What is one thing you would change to make this sell better?\"",
+      "Keep the word feedback for looking back. The researchers say advice may work less well for reviewing past actions, and beginners may find a lot of critical advice discouraging."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "You want a supplier to tell you how to be a better client. Which question works better: \"Do you have any feedback for us?\" or \"What advice would you give us?\" Why?",
+    "a": "The advice question. It points them at the future, so they are more likely to suggest concrete changes instead of a polite \"all good.\""
+   },
+   "source": {
+    "name": "Harvard Business School Working Knowledge, Want Better Performance Reviews? Change This One Word",
+    "url": "https://www.library.hbs.edu/working-knowledge/want-better-performance-reviews-change-this-one-word"
+   },
+   "art": "speech"
+  },
+  {
+   "id": "research-ideas-2026-12-30-3",
+   "deck": "ideas",
+   "date": "2026-12-30",
+   "createdAt": 1798631246542,
+   "title": "Bond duration",
+   "topic": "Money and investing",
+   "summary": "Duration is one number that tells you how hard a bond or bond fund may swing when interest rates move. For each 1 percentage point rise in rates, expect the price to fall by roughly the duration, in percent. It works in reverse when rates fall.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "Long-term Treasuries, 2022: a popular fund holding Treasuries of 20 years or more was down 26.4% by mid-September as rates rose. The US government's credit was not the problem. Long duration was.",
+      "The broad bond market, 2022: Vanguard's total bond market fund was down about 12% over the same stretch, while ultrashort funds held up best.",
+      "Silicon Valley Bank, 2023: it had put much of its deposit money into long-term bonds when rates were low. It reported a $1.8 billion loss on selling securities, and customers pulled more than $40 billion the next day."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Find the duration of any bond fund you own. FINRA says to check the fund's fact sheet, under headings like Key Facts or Portfolio Data.",
+      "Multiply that number by 2. That is the rough percent drop if rates rose 2 points. Ask whether you could live with it.",
+      "Match money to time. Compare the duration with when you need the cash, such as a tax bill or inventory order. Low duration still carries other risks, including credit and inflation risk."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Fund A has a duration of 2 and Fund B has a duration of 15. Rates rise 1 point. About how much does each price move?",
+    "a": "Fund A falls about 2% and Fund B about 15%. Interest income offsets some of that over time. This is a rule of thumb and general education, not personal advice."
+   },
+   "source": {
+    "name": "FINRA, Brush Up on Bonds: Interest Rate Changes and Duration",
+    "url": "https://www.finra.org/investors/insights/bonds-interest-rate-changes-duration"
+   },
+   "art": "seesaw"
+  },
+  {
+   "id": "research-parenting-2026-12-30-1",
+   "deck": "parenting",
+   "date": "2026-12-30",
+   "createdAt": 1798631248542,
+   "title": "Fewer words at the peak",
+   "topic": "Tantrums",
+   "summary": "Tantrums have a rhythm. Screaming and yelling usually come first, then whining and crying take over as she looks for comfort. Say very little during the loud part, and save the talking and hugging for the softer part.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "Researchers recorded toddlers ages 2 to 3 at home with small microphones in their clothes and sorted about 2,400 sounds from 20 tantrums. Most began with screaming, a sign of high anger, and often shifted to whining and crying. The team's early advice is that short, simple statements work better than questions. In the middle of big anger, a question is one more thing to process."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"You're mad. I'm right here.\"",
+      "\"It's time to get in the car.\" (not \"Would you like to get in the car?\")",
+      "Once she softens: \"That was hard. Want a hug?\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Play Loud Bear, Soft Bear with a stuffed animal. Make the bear roar and stomp while you both sit still and whisper, \"I'm right here.\" Then the bear gets sniffly and she gives it a hug. Swap so she plays the bear. She practices the whole arc, from storm to comfort, while everyone is calm."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of asking \"What's wrong? What do you want?\" while she screams, say one short sentence and wait.",
+      "Instead of explaining the rule at the loudest moment, keep the limit and explain it in one line later.",
+      "Instead of walking off when the crying turns sad, move closer. That is often when she wants you."
+     ]
+    },
+    {
+     "label": "When to check with her pediatrician",
+     "text": "Tantrums are common at this age. Call if they are getting worse, if she hurts herself or others, if she holds her breath or passes out, or if you feel unsure how to handle them. Asking is a normal part of care."
+    }
+   ],
+   "quiz": {
+    "q": "She is screaming because the tablet went away. What do you say now, and what do you save for later?",
+    "a": "Now: one short line, such as \"You're mad. I'm right here.\" Later, when she shifts to sad crying: a hug and a one-line reason. She can take in more once the anger passes."
+   },
+   "source": {
+    "name": "UConn Today, Kids' Temper Tantrums Encompass a Range of Emotions (Green, Potegal and colleagues, Emotion)",
+    "url": "https://today.uconn.edu/?p=49386"
+   },
+   "art": "umbrella"
+  },
+  {
+   "id": "research-parenting-2026-12-30-2",
+   "deck": "parenting",
+   "date": "2026-12-30",
+   "createdAt": 1798631247542,
+   "title": "Turn off autoplay",
+   "topic": "Too much TV time",
+   "summary": "When the next video starts by itself, stopping becomes a fight against the app. Turn autoplay off and each video has a real ending. That gives her a small chance to practice stopping on her own.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "University of Washington researchers gave 24 families with children ages 3 to 5 a video app for three weeks. Kids picked a short playlist, then the app ended it in different ways. When it kept playing recommended videos, children kept watching longer after the planned end. Autoplay also frustrated parents and gave kids fewer chances to decide to put the device down. The study was small, but the fix is free."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"Pick two videos. After two, we are all done.\"",
+      "\"The video ended. You can press the off button!\"",
+      "\"You turned it off yourself. What should we play now?\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "First, turn off autoplay in the settings of each video app she uses, and in her profile if she has one. Then do a practice run. She picks one short video and one toy to play with after. Set the toy beside the screen where she can see it. When the video ends, she presses off and you both start playing right away."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of relying on her to resist the next video, remove it by switching autoplay off.",
+      "Instead of picking the stopping point halfway through, let her choose the videos before you press play.",
+      "Instead of ending with only \"no more,\" point to the toy she already chose."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "She chose two videos, and the app starts a third by itself. What is the better long-term fix: a firmer warning or a settings change?",
+    "a": "The settings change. With autoplay off, the video really ends, so she can practice stopping. A warning asks her to beat a design built to keep playing."
+   },
+   "source": {
+    "name": "University of Washington, Coco's Videos (Hiniker and colleagues), study of preschoolers and video endings",
+    "url": "https://faculty.washington.edu/alexisr/CocosVideos.pdf"
+   },
+   "art": "tvset"
+  },
+  {
+   "id": "research-parenting-2026-12-30-3",
+   "deck": "parenting",
+   "date": "2026-12-30",
+   "createdAt": 1798631246542,
+   "title": "Be the happy eater",
+   "topic": "Healthy eating",
+   "summary": "Children read faces to decide what is good to eat. Sit down, eat the same vegetable you want her to try, and let your face show you like it. No speech needed.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "In three small experiments, preschoolers from about age 3 to 6 saw photos of people with a bowl and spoon and chose whom they would like to eat with. They preferred people with happy faces over unhappy ones, and the preference grew with age. In a separate study of 111 children ages 4 to 6, those who watched adults enjoy raw broccoli on video tasted and ate more of it than children who saw a video without food. It is a nudge, not magic: happy faces did not clearly beat neutral ones there."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"Mmm, crunchy. I like this one.\"",
+      "\"There's some on your plate if you want to crunch with me.\"",
+      "\"You touched it and smelled it. That's exploring!\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Hold a crunch concert. Put out two vegetables she can chew safely, such as thin cucumber slices and thin strips of bell pepper, one plate for each of you. You go first: take a bite, smile, and make the loudest crunch you can. Invite her to crunch, lick or just listen. Stay seated together the whole time."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of serving her vegetables while you eat something else, put the same food on your plate.",
+      "Instead of making a face at a food you dislike, stay neutral or let someone who likes it go first.",
+      "Instead of saying \"See, Daddy ate it, now you,\" enjoy yours and let her decide."
+     ]
+    },
+    {
+     "label": "When to check with her pediatrician",
+     "text": "Check in if she eats very few foods and the list is shrinking, gags or chokes often, or you are worried about her growth. For most preschoolers, being wary of new foods is a normal phase."
+    }
+   ],
+   "quiz": {
+    "q": "You want her to try peppers. What do you do in the first minute of dinner?",
+    "a": "Eat some yourself with a relaxed, happy face, and leave a little on her plate without asking her to try it. She gets to see that it is safe and good before deciding."
+   },
+   "source": {
+    "name": "Frazier and colleagues, preschoolers' food choices and the people they see eating, Developmental Science, via PubMed Central",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3261590"
+   },
+   "art": "carrot"
   }
  ]
 }
