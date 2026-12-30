@@ -134,6 +134,33 @@
    "topic": "Health and habits",
    "cloth": "red",
    "art": "mountain"
+  },
+  {
+   "id": "2026-12-30-1",
+   "date": "2026-12-30",
+   "title": "How to Talk So Little Kids Will Listen",
+   "author": "Joanna Faber and Julie King",
+   "topic": "Parenting",
+   "cloth": "yellow",
+   "art": "blocks"
+  },
+  {
+   "id": "2026-12-30-2",
+   "date": "2026-12-30",
+   "title": "The Art of Gathering",
+   "author": "Priya Parker",
+   "topic": "Communication",
+   "cloth": "red",
+   "art": "bowl"
+  },
+  {
+   "id": "2026-12-30-3",
+   "date": "2026-12-30",
+   "title": "Endurance",
+   "author": "Alfred Lansing",
+   "topic": "History and biography",
+   "cloth": "blue",
+   "art": "wave"
   }
  ]
 }
