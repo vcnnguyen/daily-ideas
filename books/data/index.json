@@ -161,6 +161,33 @@
    "topic": "History and biography",
    "cloth": "blue",
    "art": "wave"
+  },
+  {
+   "id": "2026-12-31-1",
+   "date": "2026-12-31",
+   "title": "Thinking in Bets",
+   "author": "Annie Duke",
+   "topic": "Psychology and thinking",
+   "cloth": "yellow",
+   "art": "scales"
+  },
+  {
+   "id": "2026-12-31-2",
+   "date": "2026-12-31",
+   "title": "The Creative Habit",
+   "author": "Twyla Tharp",
+   "topic": "Creativity and learning",
+   "cloth": "pink",
+   "art": "drawers"
+  },
+  {
+   "id": "2026-12-31-3",
+   "date": "2026-12-31",
+   "title": "How to Live",
+   "author": "Sarah Bakewell",
+   "topic": "Philosophy for daily life",
+   "cloth": "green",
+   "art": "eye"
   }
  ]
 }
