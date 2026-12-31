@@ -6815,6 +6815,375 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3261590"
    },
    "art": "carrot"
+  },
+  {
+   "id": "research-ai-2026-12-31-1",
+   "deck": "ai",
+   "date": "2026-12-31",
+   "createdAt": 1798717623527,
+   "title": "Run it cheap, then retry only the failures",
+   "topic": "Cost and speed",
+   "summary": "You don't have to pick one effort level for every task. Run everything at low effort, check the results with code, and rerun only the failures at high effort. In Anthropic's November test on a set of coding tasks, this passed more tasks for less money than running everything at high.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "With Opus 5.5, low effort plus high-effort retries passed about 97% of tasks at about $0.17 each. Running every task at high passed 95.3% at $0.29. The catch is that you need an automatic check, because without one you cannot tell which runs failed. It was one benchmark on an older model, so measure it on your own work."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Pick one high-volume agent whose output code can check, such as product tagging or order data extraction. Write the check first: required fields, valid categories, totals that add up.",
+      "Run 50 past tasks two ways: all at high effort, and low effort with failures rerun at high. Record pass rate and total cost per finished task, retries included.",
+      "If the two-step path wins, put the rule in your orchestrator's code, not in a prompt. Log how often each agent escalates, and review it when the rate climbs."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Letting the agent grade itself as pass or fail. Use a script or a separate check, or weak answers will slip through at the cheap level.",
+      "Retrying a task that already did something real, such as sending a refund. Use this pattern on drafts and data, and apply the action only after the check passes."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your ad copy agent has no automatic quality check. Is low-then-high a good fit?",
+    "a": "Not yet. The method depends on spotting failures automatically. Add a check you trust first, such as banned claims, length and required product facts, or keep one effort level."
+   },
+   "source": {
+    "name": "claude.dev Blog, Which Claude model should you build with? (November 9, 2026)",
+    "url": "https://claude.dev/blog/which-claude-model-should-you-build-with/"
+   },
+   "art": "steppingstones"
+  },
+  {
+   "id": "research-ai-2026-12-31-2",
+   "deck": "ai",
+   "date": "2026-12-31",
+   "createdAt": 1798717563527,
+   "title": "Give each always-on agent an inbox",
+   "topic": "Multi-agent orchestration",
+   "summary": "An always-on agent sleeps most of the time and wakes for short runs. Anthropic's November guide says webhooks, timers and messages should not call the agent directly. They should write to a durable inbox, usually a database table, and one worker reads from it.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "When a new order, a timer and your own message each start the agent directly, you get competing runs and changes that overwrite each other. If the agent crashes, the event is lost. With an inbox, the event is still there, so a new worker can pick it up and try again."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Pick your busiest agent and list everything that can wake it. Create one events table with a source ID, type, payload, status and time.",
+      "Point each webhook at a small handler that saves the event and replies right away. Use the source ID to drop duplicates, and leave the slow checks for the run itself.",
+      "Allow one active worker per inbox. Then kill it in the middle of a test event and confirm that the next worker finishes the job without doing it twice."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Letting a timer start a run directly. Have the scheduler add an event to the inbox, so every wake-up follows the same path.",
+      "Copying order or stock data into the agent's memory. Save a pointer and look it up again, because the copy will go out of date."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Two webhooks arrive within a second, and your stock agent runs twice and overwrites its own update. What fixes this?",
+    "a": "Send both events to one inbox and allow a single active worker. The second event waits, joins the current run or starts the next one, so two runs never edit the same data at once."
+   },
+   "source": {
+    "name": "Claude Resources, Building always-on agents (November 13, 2026)",
+    "url": "https://claude.com/resources/articles/building-always-on-agents"
+   },
+   "art": "envelope"
+  },
+  {
+   "id": "research-ai-2026-12-31-3",
+   "deck": "ai",
+   "date": "2026-12-31",
+   "createdAt": 1798717503527,
+   "title": "Make reviewer agents vote",
+   "topic": "Agent reliability and evaluation",
+   "summary": "One reviewer agent can bury you in false alarms. Anthropic's Claude Code team has several agents hunt for bugs, then a separate group votes on each finding. Only findings with enough agreement get posted. The same pattern works for agents that check listings, refunds or ads.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "When agents act on review comments, noise costs money: each small complaint can trigger another fix and another review. The team also controls how long reviews drag on. In its October post, the average number of reviews needed to pass fell from 2.08 to 1.32 after changes such as checking only what was new after the first few passes."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Take one checking agent and split it in two steps. First, two or three finders list problems with evidence. Then fresh voters see each finding and answer real or not real. Keep only the ones most voters confirm.",
+      "For 30 findings, record what happened: fixed, wrong, intentional or did not matter. That gives you a noise rate to improve.",
+      "Cap the loop at three rounds. After that, have the reviewer question the whole approach or send it to you."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Letting finders vote on their own findings. Use a separate group with fresh context, so a wrong idea does not confirm itself.",
+      "Testing only on bad examples. Also run the reviewer on work you know is clean, and count how often it invents a problem."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your listing reviewer flags 20 issues a day and you ignore 15. What do you change first?",
+    "a": "Add a separate voting step so that only confirmed findings reach you, and log why the 15 were ignored. Those labels show whether the noise is wrong findings or things that do not matter."
+   },
+   "source": {
+    "name": "claude.dev Blog, How the Claude Code team does code review (October 15, 2026)",
+    "url": "https://claude.dev/blog/solving-code-review-at-anthropic/"
+   },
+   "art": "scales"
+  },
+  {
+   "id": "research-ideas-2026-12-31-1",
+   "deck": "ideas",
+   "date": "2026-12-31",
+   "createdAt": 1798717623527,
+   "title": "The \"new version\" shortcut",
+   "topic": "Business and ecommerce",
+   "summary": "People tend to pick products labeled updated or revised, even when nothing got better. Researchers from Harvard, Texas A&M and the University of Chicago found that the label makes shoppers assume improvement instead of checking for it. It is a useful signal when your change is real, and a trap when you are the buyer.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "Selfie sticks: about 15% of people chose a 16-inch stick over a 24-inch one. When the shorter stick was labeled newer, about 31% chose it. Nothing else changed.",
+      "Gummy candy: people tasted two gummies, one of them labeled as updated at random. They said the updated one tasted better.",
+      "Video games: players told they had version 5 enjoyed the game more and noticed fewer bugs than players told the same game was version 2."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "List the real improvements you made to your products this year. Pick one and say exactly what changed near the top of its page, such as thicker strap or longer cable.",
+      "Search your store for the words new, updated and improved. Remove any you cannot back up with a specific change. The researchers advise against the label when nothing of substance changed.",
+      "Before your next upgrade purchase, write down what the new version does that the old one does not. If you cannot name anything you would use, compare the older model's price."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Why would a shopper in a hurry be more likely to choose the updated version?",
+    "a": "With little time, people lean on a shortcut: updated must mean better. In the research, less time to evaluate made people more likely to pick the newer option, while people who knew the category well looked at the actual features."
+   },
+   "source": {
+    "name": "Harvard Business School Working Knowledge, Latest Isn't Always Greatest (2022, reporting a working paper)",
+    "url": "https://www.library.hbs.edu/working-knowledge/latest-isnt-always-greatest-why-products-updates-capture-consumers"
+   },
+   "art": "tags"
+  },
+  {
+   "id": "research-ideas-2026-12-31-2",
+   "deck": "ideas",
+   "date": "2026-12-31",
+   "createdAt": 1798717563527,
+   "title": "Temptation bundling",
+   "topic": "Psychology and decision making",
+   "summary": "Pair something you want to do with something you should do, and only allow the fun part during the useful part. In a gym experiment, people who could hear gripping audiobooks only at the gym went more often at first. The boost faded over the weeks, so plan to restart it.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "The gym study: 226 university gym members were split into groups. Those whose audiobooks were locked at the gym started out visiting about 51% more often than the control group.",
+      "The do-it-yourself version: another group was only encouraged to save audiobooks for the gym. They started about 29% higher, but that result was weaker statistically. A real lock beat good intentions.",
+      "Katy Milkman, the Wharton professor who led the study: she let herself listen to novels like The Hunger Games only while exercising, and began going to the gym five days a week."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Choose one task you keep putting off, such as bookkeeping. Match it with one treat, such as a favorite podcast or a good coffee, that you will have only during that task.",
+      "Make the limit real. Keep the podcast app on one device that stays at your desk, or buy the coffee only on the way to the task.",
+      "Put a restart date on your calendar for two weeks from now, and another right after your next trip. In the study the effect faded, particularly after the Thanksgiving break."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your podcast and bookkeeping bundle worked for three weeks, then stopped after a holiday. Did the idea fail?",
+    "a": "Not really. The study saw the same pattern: a strong start, then fading, especially after a break. Treat it as a starter you relaunch, with a fresh treat and a new start date."
+   },
+   "source": {
+    "name": "Management Science, Holding the Hunger Games Hostage at the Gym (Milkman, Minson and Volpp, via PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4381662/"
+   },
+   "art": "dumbbell"
+  },
+  {
+   "id": "research-ideas-2026-12-31-3",
+   "deck": "ideas",
+   "date": "2026-12-31",
+   "createdAt": 1798717503527,
+   "title": "The cash sweep gap",
+   "topic": "Money and investing",
+   "summary": "Cash sitting in a brokerage account is usually moved, or swept, into a default program. Many firms default to a bank sweep, which often pays less than a money market fund. FINRA says the gap can reach as much as 5 percentage points when rates are high.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "Wells Fargo Advisors: in January 2025 two of its units agreed to pay $35 million in SEC penalties over cash sweep policies for advisory clients. They did not admit or deny the findings.",
+      "Merrill Lynch: it agreed to pay $25 million in the same action, also without admitting or denying. The SEC said the gap between the bank sweeps and other options at times reached almost 4 percent.",
+      "Schwab's robo-adviser: in 2022 Schwab units agreed to pay $187 million. The SEC said they did not disclose that the cash portion would lower client returns in most market conditions. They neither admitted nor denied it."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Open your latest brokerage statement. Find how much cash you hold, the name of the sweep program and the rate it pays.",
+      "Ask your broker which other options you have and what each pays. Then do the math: on $10,000, a 4 point gap is about $400 a year.",
+      "Compare protection as well as yield. Bank sweeps have FDIC insurance up to the limits. Money market funds do not, though SIPC may cover them if the brokerage fails, not if they lose value. This is general information, not personal advice."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your broker sweeps cash into a bank account at a low rate. Are you stuck with it?",
+    "a": "Usually not. FINRA says you can move cash to a better option even if you were enrolled in the default automatically. Compare rates, fees and whether you need FDIC insurance first."
+   },
+   "source": {
+    "name": "FINRA, Don't Lose Interest: Managing Cash in Your Brokerage Account",
+    "url": "https://www.finra.org/investors/insights/managing-cash-in-brokerage-account"
+   },
+   "art": "drawers"
+  },
+  {
+   "id": "research-parenting-2026-12-31-1",
+   "deck": "parenting",
+   "date": "2026-12-31",
+   "createdAt": 1798717623527,
+   "title": "Serve three vegetables, not one",
+   "topic": "Healthy eating",
+   "summary": "A choice of vegetables can get more of them eaten than a single one. In a Penn State study of 61 children aged 3 to 5, snacks with three types of vegetable or fruit led kids to take some more often and eat more. The skill is offering a small mix and letting her serve herself.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "At 3, she likes to decide things for herself. A mix gives her a real choice where every answer is a good one. In the study, children took some food from 94% of the mixed snacks and 70% of the single ones. They ate about 3.6 pieces of mixed vegetables, against 1.1 to 2.6 pieces when just one kind was served."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"We have cucumber, pepper and tomato. Which ones are going on your plate?\"",
+      "\"You can use the tongs and pick your own.\"",
+      "\"You picked red and green! You can have more if you want.\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Make a snack rainbow. Set out three vegetables in small bowls, such as cucumber, soft cooked carrot and tomato. Cut them small, and quarter grape tomatoes lengthwise to lower the choking risk. Give her a spoon or small tongs and let her fill her own plate, then sit and eat some with her. She practices serving and feeding herself at the same time."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of making three big portions, put out two or three small pieces of each. The study found that variety also left more uneaten food.",
+      "Instead of asking her to try all three, let her pick only one if she wants. The choice is what you are offering.",
+      "Instead of putting fruit beside the vegetables every time, try a vegetable-only snack sometimes. Children in the study ate far more fruit than vegetables."
+     ]
+    },
+    {
+     "label": "When to check with her pediatrician",
+     "text": "Check in if she often gags or chokes, is losing weight, or avoids whole food groups. Her pediatrician can look at her growth and eating together."
+    }
+   ],
+   "quiz": {
+    "q": "You usually serve only cucumber and she ignores it. What small change fits the research?",
+    "a": "Offer cucumber plus two other vegetables and let her serve herself. In the study, mixed snacks made children more likely to take some and raised how much they ate."
+   },
+   "source": {
+    "name": "Penn State study of vegetable and fruit variety at preschool snacks (via PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3743731"
+   },
+   "art": "carrot"
+  },
+  {
+   "id": "research-parenting-2026-12-31-2",
+   "deck": "parenting",
+   "date": "2026-12-31",
+   "createdAt": 1798717563527,
+   "title": "Park your phone for ten minutes",
+   "topic": "Screen time and the dad growing",
+   "summary": "Family screen habits include the grown-up's phone. The American Academy of Pediatrics suggests regular tech-free times and places, because phone use can crowd out the talk and play that build her language. Start with ten minutes a day, not a perfect record.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "She learns through back and forth: she points, you answer, she tries again. In one study, 2-year-olds learned a new word when a parent taught it without a break, but not when a 30-second phone call cut in, though they heard the word about as often. A short stretch with no interruptions gives her that full loop."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"My phone is going to sleep in the basket. Now it's our time.\"",
+      "\"I need to answer one message. Then I'm coming right back to you.\"",
+      "\"I'm back. Show me what you were building.\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Make a phone bed. Let her decorate a small box or basket and tuck your phone in with a dish towel. Set a kitchen timer for ten minutes and let her choose a game with no screen, such as blocks or pat-a-cake. Follow her lead until it rings, then let her wake the phone up."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of trying to quit your phone all day, protect one time and one place, such as dinner at the table.",
+      "Instead of half listening while you scroll, tell her you need a minute, set a timer and come back when it rings.",
+      "Instead of blaming yourself for past phone time, start with tonight. Most parents get interrupted, and coming back to her counts."
+     ]
+    },
+    {
+     "label": "When to check with her pediatrician",
+     "text": "If she uses few words, is hard to understand most of the time, or you have any worry about her talking or hearing, ask at any time. You do not need to wait for a checkup."
+    }
+   ],
+   "quiz": {
+    "q": "You must send a work text while playing together. What is the best way to do it?",
+    "a": "Say what you are doing, keep it short and tell her you are coming back. Then return fully. A clear pause protects the back and forth better than playing while half reading the screen."
+   },
+   "source": {
+    "name": "HealthyChildren.org (AAP), Parents of Young Children: Why Your Screen Time Matters, Too",
+    "url": "https://www.healthychildren.org/English/family-life/Media/Pages/Parents-of-Young-Children-Put-Down-Your-Smartphones.aspx"
+   },
+   "art": "phone"
+  },
+  {
+   "id": "research-parenting-2026-12-31-3",
+   "deck": "parenting",
+   "date": "2026-12-31",
+   "createdAt": 1798717503527,
+   "title": "Let her play with it before she eats it",
+   "topic": "Healthy eating and games",
+   "summary": "Touching, smelling and listening to a vegetable during play can make a child more willing to taste it later. In a nursery study of 92 children aged 1 to 3, those who did this daily for four weeks touched and tasted more of those vegetables at a later meal. Play comes first, with no eating required.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "A strange food on the plate asks her to accept a new look, smell and feel all at once. Play lets her meet those one at a time, with nothing to refuse. The study was with children aged 12 to 36 months, so she is at or just past the top of that range. Expect more curiosity, not a sudden love of beets."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"This is for playing, not for eating. What does it feel like?\"",
+      "\"Snap it by your ear. What sound does it make?\"",
+      "\"That's the pepper you played with! You can touch it or taste it.\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Play vegetable detective. Put two vegetables she rarely eats in a pillowcase, such as a whole bell pepper and a stick of celery. She reaches in, feels one and guesses. Then smell it, tap it and snap it together. Stay with her, since raw pieces can be a choking risk. Serve one of them in a small, safe size later this week."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of ending the game with \"now take a bite\", end it with \"thanks for helping me\". Pressure turns play back into a test.",
+      "Instead of playing with one food and serving another, serve the same one. The gains were for the vegetables children had handled.",
+      "Instead of doing it once, repeat it in short bursts. The study ran every day for four weeks."
+     ]
+    },
+    {
+     "label": "When to check with her pediatrician",
+     "text": "Mention it if she is very upset by touching many textures, gags often, eats only a very short list of foods, or if meals are a constant worry."
+    }
+   ],
+   "quiz": {
+    "q": "She loved squishing a tomato today. Tonight she won't taste one. Should you count the game as a failure?",
+    "a": "No. The study used daily play over four weeks, so one round is just a start. Keep playing with tomatoes, keep offering a small piece and let her decide about tasting."
+   },
+   "source": {
+    "name": "Appetite, Exposure to foods' non-taste sensory properties: a nursery intervention (2015, via PubMed)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25218879/"
+   },
+   "art": "broccoli"
   }
  ]
 }
