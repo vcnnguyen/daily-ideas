@@ -188,6 +188,33 @@
    "topic": "Philosophy for daily life",
    "cloth": "green",
    "art": "eye"
+  },
+  {
+   "id": "2027-01-01-1",
+   "date": "2027-01-01",
+   "title": "Good Habits, Bad Habits",
+   "author": "Wendy Wood",
+   "topic": "Health and habits",
+   "cloth": "blue",
+   "art": "steps"
+  },
+  {
+   "id": "2027-01-01-2",
+   "date": "2027-01-01",
+   "title": "The Mom Test",
+   "author": "Rob Fitzpatrick",
+   "topic": "Business and ecommerce",
+   "cloth": "red",
+   "art": "cup"
+  },
+  {
+   "id": "2027-01-01-3",
+   "date": "2027-01-01",
+   "title": "Why We Remember",
+   "author": "Charan Ranganath",
+   "topic": "Science",
+   "cloth": "cream",
+   "art": "head"
   }
  ]
 }
