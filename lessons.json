@@ -7184,6 +7184,367 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/25218879/"
    },
    "art": "broccoli"
+  },
+  {
+   "id": "research-ai-2027-01-01-1",
+   "deck": "ai",
+   "date": "2027-01-01",
+   "createdAt": 1798804048043,
+   "title": "Test your monitor with planted failures",
+   "topic": "Agent reliability and evaluation",
+   "summary": "An agent that watches other agents can miss most of what matters while looking busy. In December, METR published a test of Anthropic's internal agent monitoring. It planted realistic bad actions in the pipeline and counted how many reached a human. Very few did, so plant your own and measure.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "In one round, 781 attacks were planted and human reviewers flagged 5. Detection was only part of the problem. Across the tests, of 568 attacks the first monitor caught, 417 were lost when flagged items were batched, summarized and merged into one report. An orchestrator that condenses worker reports into a daily summary can lose a serious problem the same way."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Write 10 fake incidents that fit your business, such as a refund above the limit, a price set to zero, or a worker claiming a step it never ran. Put them in a copy of your logs, never in live systems.",
+      "Run your orchestrator's normal review on that copy. For each one, record whether it was flagged, whether it survived into the summary you read, and how long that took.",
+      "Add a code path around the summary: anything over a fixed money or risk limit alerts you directly. Rerun the same 10 after each prompt or model change."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Judging a monitor by how many flags it raises. Count how many planted problems reach you, and how many false alarms come with them.",
+      "Letting a worker label its own risk. METR found monitoring that trusted settings supplied by the client. Have your code work out risk from the action itself."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your monitor flags 9 of 10 planted problems, but your daily summary shows 2. What do you fix first?",
+    "a": "The summary step. Detection is working, but the merge drops the findings. Send high-risk flags straight to you in code, and use the summary only for the rest."
+   },
+   "source": {
+    "name": "METR, Independent Assessment of Anthropic's Agent Control and Monitoring Systems (December 22, 2026)",
+    "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+   },
+   "art": "lighthouse"
+  },
+  {
+   "id": "research-ai-2027-01-01-2",
+   "deck": "ai",
+   "date": "2027-01-01",
+   "createdAt": 1798804047043,
+   "title": "Put a dollar cap on each agent session",
+   "topic": "Cost and speed",
+   "summary": "Claude Managed Agents, in beta, lets you set a hard spending cap when you create a session. When the session's list-price cost reaches the cap, it pauses and keeps its history and sandbox. Raise the cap and the work picks up where it stopped.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "A looping agent can spend all night. A session budget is enforced by the platform, so it does not depend on the agent noticing. One cap covers every thread in a multi-agent session, plus advisor calls, web searches and running time. It differs from a task budget, which is counted in tokens and only helps the model pace itself."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Look up what one normal run of your busiest agent costs, then pick a cap with some headroom, such as three times that. Amounts are whole cents in a string, so \"125\" means $1.25.",
+      "Set the budget when the session is created. You cannot add one later to a session that started without it. If you use deployments, set it there so every run gets its own cap.",
+      "Have your orchestrator watch for the stop reason budget_reached. It should report what was finished and ask you before raising the cap."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Treating the cap as exact to the cent. It is checked between model requests, so the request that crosses it still finishes.",
+      "Thinking a deployment budget limits the month. It limits each run, so 100 runs can each spend up to the cap. Track the total separately."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "A multi-agent session has a $5 cap and four workers. Can each worker spend $5?",
+    "a": "No. All threads share the one session cap, and there are no per-thread caps. If one worker burns most of it, the others pause too, so split risky work into its own session."
+   },
+   "source": {
+    "name": "Claude Platform Docs, Session budgets",
+    "url": "https://platform.claude.com/docs/en/managed-agents/budgets"
+   },
+   "art": "piggy"
+  },
+  {
+   "id": "research-ai-2027-01-01-3",
+   "deck": "ai",
+   "date": "2027-01-01",
+   "createdAt": 1798804046043,
+   "title": "Find retiring models before they break an agent",
+   "topic": "Agent reliability",
+   "summary": "Every Claude model eventually retires, and after that date requests to it fail. Claude Opus 4.5 retires on the Claude API on January 22, 2027, three weeks from today. A short audit now tells you whether any agent, subagent or forgotten script still calls it.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "Anthropic gives at least 60 days' notice for public models and emails customers with active deployments. That helps only if someone reads the email. Once a model retires, the Messages API returns a 404 not_found_error. An agent that runs once a month could break without you noticing for weeks."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "On the Usage page in Claude Console, click Export. The CSV shows usage by API key and model. Look for claude-opus-4-5-20251101 and for any model you did not expect.",
+      "Search your code, prompts and scheduled jobs for model names. Move them into one config file so a switch is a single edit, and include fallback models, which rarely run.",
+      "Run your usual test tasks on the replacement before you switch, then add a monthly job that compares your config with the deprecations page and alerts you."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Retrying a 404 for a retired model. It will never succeed. Have the orchestrator stop that agent and alert you.",
+      "Changing only the model name. Newer models can reject old settings or behave differently, so read the migration guide and rerun your tests first."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your usage export shows no Opus 4.5 calls this month. Are you safe?",
+    "a": "Not fully. Rare jobs and fallback models may not have run in that period. Search the code and config too, and export a longer date range."
+   },
+   "source": {
+    "name": "Claude Platform Docs, Model deprecations",
+    "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+   },
+   "art": "calendar"
+  },
+  {
+   "id": "research-ideas-2027-01-01-1",
+   "deck": "ideas",
+   "date": "2027-01-01",
+   "createdAt": 1798804048043,
+   "title": "Emergency reserves for goals",
+   "topic": "Psychology and decision making",
+   "summary": "Set a hard goal, then give yourself a small number of emergency skips you would rather not use. Research by Marissa Sharif and Suzanne Shu found that this beat both a strict goal and an easier one. The skip stops one bad day from feeling like failure, and calling it an emergency makes you slow to spend it.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "Fitness: in a month-long step challenge with over 270 students and staff, groups with emergency skips hit their goals up to 40% more often than groups with a plain easy or hard goal.",
+      "Bouncing back: in the same challenge, people with two weekly skips returned to their goal the day after a miss 55% of the time. With a strict seven-day goal, it was 37%.",
+      "Dieting: 100 people chose between three points plans. 46% picked a strict limit plus two emergency points, 29% picked the easy limit and 25% the strict one."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Take one New Year goal and write it as a hard target plus two skips a week. Example: review ad spend every day, with two emergency skips.",
+      "Each time you want to skip, ask out loud: is this an emergency? Mark every skip on a calendar so you can see what is left.",
+      "Set one team or business goal the same way, such as same-day replies to customers with two emergency exceptions a month that someone must log."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Five days a week and seven days with two emergency skips allow the same misses. Why does the second work better?",
+    "a": "The target stays at seven, so you keep aiming high. The skips feel costly to use, and a miss counts as using a reserve instead of failing, so you are more likely to get back on track."
+   },
+   "source": {
+    "name": "UCLA Anderson Review, article on emergency reserves (research by Sharif and Shu)",
+    "url": "https://anderson-review.ucla.edu/emergency-reserves/"
+   },
+   "art": "stampcard"
+  },
+  {
+   "id": "research-ideas-2027-01-01-2",
+   "deck": "ideas",
+   "date": "2027-01-01",
+   "createdAt": 1798804047043,
+   "title": "Pseudo-sets: people want to finish the group",
+   "topic": "Business and ecommerce",
+   "summary": "When separate things are shown as parts of one set, people push to complete it, even if the grouping is arbitrary. Kate Barasz and three Harvard Business School researchers call this pseudo-set framing. Stopping partway feels unfinished, so the frame changes behavior without changing the options.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "Charity: in 2016, over 7,000 Canadian Red Cross donors saw one of three near-identical sites. Calling six aid items a survival kit that filled in as you gave led four to seven times as many people to donate all six.",
+      "Beer: people in an online study were shown one to three bottles. Shown loose, most wanted no more or enough to make six. Shown inside a four-pack, most wanted just enough to fill the four slots.",
+      "Gambles: in lab studies, framing choices as a set led people to take more risk to finish it, even when they were told the grouping was arbitrary."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Find three or four products your customers truly use together. Show them as one named kit with a slot for each item, and test it against a plain related products row.",
+      "Apply it to a task you avoid. Group four small jobs, such as four supplier emails, into one set with four boxes and finish the set.",
+      "When a store tells you that you are one item from completing something, ask: would I buy this piece on its own? If not, leave the set unfinished."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "A shopper has two of the four items in your travel kit. What makes them want the other two?",
+    "a": "The kit frame sets a finish line at four, so two feels incomplete. Shown as separate products, the same two items could feel like enough. Use it only where the full set really helps the buyer."
+   },
+   "source": {
+    "name": "BusinessMirror, article by Kate Barasz on positioning products as a set",
+    "url": "https://businessmirror.com.ph/if-you-position-products-as-a-set-people-are-more-likely-to-buy-them-all/"
+   },
+   "art": "puzzle"
+  },
+  {
+   "id": "research-ideas-2027-01-01-3",
+   "deck": "ideas",
+   "date": "2027-01-01",
+   "createdAt": 1798804046043,
+   "title": "Lottery-ticket stocks",
+   "topic": "Money and investing",
+   "summary": "Some stocks attract buyers the way lottery tickets do: cheap, wild, and with a small chance of a huge win. Finance professor Alok Kumar defined them as stocks under $5 with high volatility and a history of extreme gains. Investors who bought them typically earned 2 to 3 percent less than others.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "Investor accounts: Kumar studied the trades and demographics of about 70,000 anonymous investors. Buyers of these stocks resembled typical state lottery players.",
+      "Hard times: lottery-type stocks were bought more in areas with high unemployment and during economic downturns, when a big win feels most needed.",
+      "Horse racing: in research summarized by Alpha Architect, extreme longshots paid back about $0.39 per $1 bet, while favorites paid back about $0.95. People overpay for the tiny chance of a big payoff there too."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Scan your holdings for the three signs: a very low price, big swings, and a past spike that made you notice it. Write down why you own each match.",
+      "Before any exciting buy, write the most likely outcome beside the best one. If only the best one makes you want it, treat it as a bet.",
+      "If you enjoy these bets, decide on a small amount you could lose completely and keep it in a separate account from long-term money. This is general education, not personal advice."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Why can a stock with a real chance of a 10x gain still be a poor buy on average?",
+    "a": "Because many people love that small chance and pay too much for it. Once the price is bid up, the rare big win no longer makes up for the many losses."
+   },
+   "source": {
+    "name": "UT Austin News, Investors Who Gamble in the Stock Market (study by Alok Kumar)",
+    "url": "https://news.utexas.edu/2009/02/26/investors-who-gamble-in-the-stock-market-have-same-characteristics-as-lottery-players-study-shows"
+   },
+   "art": "dice"
+  },
+  {
+   "id": "research-parenting-2027-01-01-1",
+   "deck": "parenting",
+   "date": "2027-01-01",
+   "createdAt": 1798804048043,
+   "title": "Solve it together in four steps",
+   "topic": "Tantrums and guidance",
+   "summary": "Many fights start because she wants something reasonable in a place or way that does not work. Zero to Three suggests a short routine for ages 2 to 3: state the problem, ask a question, offer two solutions you can accept, then redirect. She practices solving problems while your limit stays in place.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "She has strong wants, but often cannot think of another option alone. Around age 3 she can also follow a simple reason. The question gets her thinking and the two options keep it manageable. Use it before things boil over, or after she has calmed down. In the middle of a tantrum, help her get calm first."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"You want to draw on the wall, but walls are not for drawing. Where else could you draw?\"",
+      "\"You can draw on paper or on this big box. Which one?\"",
+      "\"You found a good place to draw. That solved our problem.\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Play Teddy Has a Problem. Teddy wants to throw blocks, but blocks can hurt. Ask her, \"What else could Teddy throw?\" Offer two ideas if she is stuck, such as socks or a pillow, then try her pick together. Do two more: Teddy wants to jump on the sofa, and Teddy wants a toy that Bunny has. Let her be the one who helps."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of starting the steps while she is screaming, stay close and quiet. Save the talk for when she is calm.",
+      "Instead of an open question with no help, have two acceptable answers ready.",
+      "Instead of giving in if she refuses both, hold the limit kindly: \"The crayons will rest until we agree on a place.\""
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "She wants to pour water on the kitchen floor. How would you use the four steps?",
+    "a": "Say the problem: \"You want to pour, but the floor gets slippery.\" Ask, \"Where could we pour?\" Offer the sink or the bathtub. Then help her start there. The limit holds and she gets a way to do what she wanted."
+   },
+   "source": {
+    "name": "Zero to Three, Tips on Helping Your Child Learn to Cooperate",
+    "url": "https://zerotothree.org/resources/222-tips-on-helping-your-child-learn-to-cooperate"
+   },
+   "art": "signpost"
+  },
+  {
+   "id": "research-parenting-2027-01-01-2",
+   "deck": "parenting",
+   "date": "2027-01-01",
+   "createdAt": 1798804047043,
+   "title": "Make water and milk the normal drinks",
+   "topic": "Healthy eating",
+   "summary": "Drinks are one of the easier parts of her diet to shape, because you decide what is in the house. HealthyChildren.org says plain water and plain milk are the best choices for young children. At ages 2 to 3, 100% juice should stay at 4 ounces a day or less, and whole fruit is better.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "Young children get used to the tastes they meet often. Early sweet drinks can make them prefer sweet and turn down water. For ages 2 to 5 the guide lists about 1 to 5 cups of water a day and 2 to 3 cups of low-fat or skim milk. So the skill is to set the menu, then let her choose within it."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"Milk or water with dinner? You pick.\"",
+      "\"Juice is not on the menu tonight. You can have water in the blue cup or the green cup.\"",
+      "\"You poured your own water! Cheers!\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Open a water bar. Put out a small jug of water, two of her cups and a few thin slices of orange or cucumber. Let her choose a cup, drop in a slice and pour with your hand nearby. Name it together, such as orange water. Clink cups and both drink."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of calling juice bad, serve a small cup at times you choose and offer whole fruit more often.",
+      "Instead of chocolate or strawberry milk to get milk in, offer plain milk in a cup she likes. Flavored milk adds sugar.",
+      "Instead of buying toddler milk or diet drinks as a healthier swap, stay with water and plain milk. The guide advises against both."
+     ]
+    },
+    {
+     "label": "When to check with her pediatrician",
+     "text": "Ask before swapping cow's milk for a plant-based milk, since most are not nutritionally equal, with fortified soy as the main exception. Also ask if she refuses milk, drinks far more milk than the guide lists, or seems unusually thirsty."
+    }
+   ],
+   "quiz": {
+    "q": "She asks for juice at every meal. What is a calm first step?",
+    "a": "Decide when juice is served, keep it to 4 ounces a day or less, and offer a choice between water and milk the rest of the time. She still gets to choose, and you have set the options."
+   },
+   "source": {
+    "name": "HealthyChildren.org (AAP), Recommended Drinks for Young Children Ages 0-5",
+    "url": "https://healthychildren.org/English/healthy-living/nutrition/Pages/Recommended-Drinks-for-Young-Children-Ages-0-5.aspx"
+   },
+   "art": "jug"
+  },
+  {
+   "id": "research-parenting-2027-01-01-3",
+   "deck": "parenting",
+   "date": "2027-01-01",
+   "createdAt": 1798804046043,
+   "title": "Talk it up while it happens",
+   "topic": "How to talk to her",
+   "summary": "The way you talk during an outing shapes what she remembers of it. In a study of 60 preschoolers aged about 3 to 5, an adult who asked what, where and why questions during a pretend camping trip helped children recall more, even three weeks later. The skill is to ask, link to her life, and praise what she says.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "She is learning to turn events into stories, and your questions show her which parts matter. In the study, the richer style used open questions, links to things the child already knew, and specific praise. The plainer style used yes or no questions and comments like \"cool.\" Talking about it the next day also nearly doubled the features children named that day, though that boost had faded by three weeks."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"What do you think we need to pack for our trip?\"",
+      "\"This pan is like the one we use for pancakes. What should we cook?\"",
+      "\"Tell me what we did on our camping trip. Yes, we caught a fish! Where did we find it?\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Go camping in the living room. Pack a bag together with a blanket, a pan and some play food. Walk to the pond, which is a blue towel, and fish for socks with a spoon. Then cook and eat at the campsite. Ask a few what and where questions as you go. Tomorrow at breakfast, ask her to tell you about the trip."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of a string of questions, ask one, wait, and build on her answer.",
+      "Instead of correcting her version, add a detail: \"Yes, and then the fish fell in the pan!\"",
+      "Instead of only asking \"Did you have fun?\", try \"What did you do first?\" It gives her more to say."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "You are at the grocery store together. Which helps her remember it more: \"Isn't this fun?\" or \"Where do the apples we eat at home come from in here?\"",
+    "a": "The second. It is an open question and links the trip to something she knows. Those were two of the habits that helped children remember more in the study."
+   },
+   "source": {
+    "name": "Journal of Cognition and Development, Elaborative Talk During and After an Event (via PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4238227"
+   },
+   "art": "speech"
   }
  ]
 }
