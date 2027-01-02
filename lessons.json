@@ -7545,6 +7545,372 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4238227"
    },
    "art": "speech"
+  },
+  {
+   "id": "research-ai-2027-01-02-1",
+   "deck": "ai",
+   "date": "2027-01-02",
+   "createdAt": 1798890419266,
+   "title": "Know what your stop button misses",
+   "topic": "Agent reliability",
+   "summary": "In December, Anthropic added a pause for agents on self-hosted Claude Managed Agents. One request interrupts running sessions and refuses new work. The most useful part of the docs is the list of things a pause does not stop, and it is a good checklist for any agent system.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "Stopping the agent is not the same as stopping its effects. According to the docs, tool calls already sent can still finish, background processes can keep running, and a coordinator that uses the paused agent is not paused itself. After you unpause, scheduled jobs start again and an interrupted call may run a second time. For a store, that could mean a repeated refund or price change."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Write a stop list for your riskiest agent: its loop, queued jobs, schedules, background scripts, the orchestrator that calls it, and its API keys. Note how you would stop each one.",
+      "Add one paused flag that your tool code checks right before every write, such as a refund, price change or ad spend. Have the orchestrator check it before handing out work.",
+      "Run a drill in a test store. Pause mid-task, time how long until the last write lands, then unpause and check that nothing runs twice. Give each write a unique ID so repeats are ignored."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Pausing a worker but not its orchestrator. Stop every agent that can call the worker or do the same job.",
+      "Unpausing as soon as the cause is fixed. First check which last actions went through, clear old queued work, and review the schedules."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "You pause your pricing agent, but a price changes 20 seconds later. Name two likely causes.",
+    "a": "A tool call was already on its way when you paused, or something outside the agent made the change, such as a queued job, a background script or the orchestrator. A check in the write tool itself catches most of these."
+   },
+   "source": {
+    "name": "Claude Platform Docs, Pause an agent on your server",
+    "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent"
+   },
+   "art": "barrier"
+  },
+  {
+   "id": "research-ai-2027-01-02-2",
+   "deck": "ai",
+   "date": "2027-01-02",
+   "createdAt": 1798890418266,
+   "title": "Block a tool by its inputs",
+   "topic": "Tool use and MCP",
+   "summary": "Since version 2.1.352 on December 17, Claude Code settings can deny or ask about an MCP tool based on one input value. You can keep a tool available and still block the risky calls. A rule looks like mcp__github__create_pull_request(repo:acme-private*).",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "All or nothing tool access forces a bad choice: too much power or constant approvals. Input rules are checked by Claude Code, not left to the model's judgment. For a store agent, you could ask before any update where the status is \"live\" and let drafts pass."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Run one tool call with claude -p, adding --output-format stream-json --verbose. Read the tool_use block to get the exact tool name, input names and values.",
+      "Add one deny rule and one ask rule to your settings file for your riskiest MCP tool, such as a live store ID or a \"live\" status.",
+      "Test three calls: one that should pass, one that should be blocked, and one that leaves the input out. Then run claude doctor to catch rules that were skipped."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Assuming a missing input is blocked. If the model leaves the input out, the rule does not match. Make that input required in your tool, or check it on the server.",
+      "Putting an input in an allow rule. For MCP tools, that matches nothing. Allow the whole tool, then narrow it with deny and ask rules, which are checked first."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "You deny update_price when store is \"main\". The agent calls it without a store, and your server defaults to main. What happens?",
+    "a": "The rule does not match, because the input was left out, so it will not stop the call. Make store a required input on your server and remove the default."
+   },
+   "source": {
+    "name": "Claude Code Docs, Configure permissions",
+    "url": "https://code.claude.com/docs/en/permissions"
+   },
+   "art": "gate"
+  },
+  {
+   "id": "research-ai-2027-01-02-3",
+   "deck": "ai",
+   "date": "2027-01-02",
+   "createdAt": 1798890417266,
+   "title": "Memory is a hint, not a rule",
+   "topic": "Context and memory management",
+   "summary": "Claude Code changed how it treats auto memory in December. Since version 2.1.348, the MEMORY.md file is no longer presented as instructions to follow exactly. Notes belong in memory, strict rules belong in CLAUDE.md, and anything that must never happen belongs in a hook or permission.",
+   "sections": [
+    {
+     "label": "Why it matters",
+     "text": "Agents write their own memory, so it can hold stale or wrong lessons. There is also a size trap. Only the first 200 lines or 25KB of MEMORY.md load at the start of a session, and the rest is dropped. A rule saved on line 240 may never be seen. Even CLAUDE.md is context, with no guarantee of strict compliance."
+    },
+    {
+     "label": "Try it this week",
+     "items": [
+      "Open each agent's memory and sort every line into three groups: a fact that may change, a standing instruction, or a hard limit.",
+      "Move standing instructions to CLAUDE.md and aim for under 200 lines there. Turn each hard limit, such as a refund cap, into a PreToolUse hook or a check in the tool.",
+      "Trim MEMORY.md to one line per entry, with details in topic files. Run /status, which since version 2.1.354 warns when the file is over its limit."
+     ]
+    },
+    {
+     "label": "Common mistakes",
+     "items": [
+      "Telling an agent \"remember to never do this\" and calling it safe. That saves a note. Use code for limits that matter.",
+      "Splitting a long CLAUDE.md into imported files to save context. Imports load with the main file, so the cost stays. Use path-scoped rules or cut the text."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your ads agent saved \"never spend over $200 a day\" in memory, then spent $260. What is the right fix?",
+    "a": "Put the cap in code, such as a hook or a check in the ad tool that rejects spending past $200. Memory is background context the model weighs, so rewording the note will not make it a limit."
+   },
+   "source": {
+    "name": "Claude Code Docs, How Claude remembers your project",
+    "url": "https://code.claude.com/docs/en/memory"
+   },
+   "art": "drawers"
+  },
+  {
+   "id": "research-ideas-2027-01-02-1",
+   "deck": "ideas",
+   "date": "2027-01-02",
+   "createdAt": 1798890419266,
+   "title": "The presenter's paradox",
+   "topic": "Business and ecommerce",
+   "summary": "Adding a small extra to a strong offer can make the whole thing look worse. Across seven studies, Kimberlee Weaver, Stephen Garcia and Norbert Schwarz found that sellers add up the pieces, while buyers average them. A weak item pulls the average down.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "Gifts: a luxury cashmere sweater alone seemed more generous than the same sweater plus a $10 gift card. Givers expected the opposite.",
+      "Product bundles: in a test with an MP3 player package, people acting as the seller spent more to make the package look valuable. Buyers saw the bigger package as worth less.",
+      "Penalties: a $750 littering fine plus two hours of community service was judged less severe than the $750 fine alone."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Open your best-selling bundle page. Find the weakest item or bonus in it and test a version without it against the current one.",
+      "Cut one product page to its strongest three selling points. Remove the merely okay ones, such as a minor feature at the bottom of the list.",
+      "Before you send a pitch, proposal or ad, read it as the buyer and ask: what does the average of these points feel like? Delete whatever lowers it."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "You sell a $120 knife set and want to add a free $3 sponge. What might happen, and why?",
+    "a": "The offer may look less valuable, even though buyers get more. They tend to judge the overall impression, so a cheap item dilutes a premium one. Test it, or give the sponge as a surprise in the box instead of listing it."
+   },
+   "source": {
+    "name": "University of Chicago Press Journals via EurekAlert, release on The Presenter's Paradox (Journal of Consumer Research, 2012)",
+    "url": "https://www.eurekalert.org/news-releases/863693"
+   },
+   "art": "gift"
+  },
+  {
+   "id": "research-ideas-2027-01-02-2",
+   "deck": "ideas",
+   "date": "2027-01-02",
+   "createdAt": 1798890418266,
+   "title": "The minimum payment anchor",
+   "topic": "Money and investing",
+   "summary": "The minimum payment on a card bill does more than set a floor. It can act as an anchor, a number that pulls your own choice toward it. Economists Benjamin Keys and Jialan Wang found that some people who could pay more stay near the minimum because of that number.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "Real card accounts: Keys and Wang found that about 29% of accounts pay at or near the minimum in most months. They estimate that at least about 10% of all accounts are anchored to it.",
+      "A lender's rule change: when one card issuer lowered its minimum, 12% to 15% of accounts cut their payments too.",
+      "A US law: since the CARD Act, bills also show the payment that clears the debt in three years. Fewer than 1% of accounts adopted that amount, so adding a better number did not fix much."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Before opening your next card or loan bill, write down what you can afford to pay. Then look at the minimum.",
+      "Set autopay to the full balance. If that is not possible, pick a fixed amount well above the minimum so the bill's number never decides for you.",
+      "Look for anchors you accept in your business, such as a suggested ad budget or a supplier's usual order size. Work out your own number first for one of them."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "Your card minimum drops from $80 to $50. You were paying $150. What is the smart move, and what is the trap?",
+    "a": "Keep paying $150 or more. The trap is letting the lower number make a smaller payment feel normal. Your debt and interest rate have not improved, only the anchor moved."
+   },
+   "source": {
+    "name": "National Bureau of Economic Research, Minimum Payments and Debt Paydown in Consumer Credit Cards (Keys and Wang)",
+    "url": "https://www.nber.org/papers/w22742.pdf"
+   },
+   "art": "card"
+  },
+  {
+   "id": "research-ideas-2027-01-02-3",
+   "deck": "ideas",
+   "date": "2027-01-02",
+   "createdAt": 1798890417266,
+   "title": "The liking gap",
+   "topic": "Psychology and decision making",
+   "summary": "After talking with someone new, people usually think the other person liked them less than they really did. Erica Boothby, Margaret Clark and colleagues found this in five studies. A harsh inner voice after the chat can make you miss good signals and skip a useful follow-up.",
+   "sections": [
+    {
+     "label": "3 real examples",
+     "items": [
+      "Strangers in a lab: after five-minute chats, people rated their liking for their partner 5.82 out of 7, but guessed the partner's liking for them was only 5.17.",
+      "Public workshops in the UK: 100 adults talked with a stranger. They underestimated how interesting their partner found them, and the chat went better than they had predicted.",
+      "Yale roommates: first-year students living together underestimated how much suite mates liked them for most of the school year. The gap was gone by May."
+     ]
+    },
+    {
+     "label": "3 ways to use it this week",
+     "items": [
+      "Message one person you met recently and assumed was not interested, such as a supplier, a fellow founder or another parent. Suggest one specific next step.",
+      "After your next first call, write down two things the other person did that showed interest, such as a question or a laugh, before you review your own mistakes.",
+      "When you enjoy meeting someone, tell them so. They are probably underestimating how much you liked them too."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "You leave a first supplier call thinking, \"They were not impressed with me.\" How should the liking gap change your next step?",
+    "a": "Treat that feeling as weak evidence, because people tend to guess too low after first conversations. Follow up anyway and judge by what they do, such as whether they reply or agree to a next call."
+   },
+   "source": {
+    "name": "Psychological Science, The Liking Gap in Conversations (Boothby, Cooney, Sandstrom and Clark), hosted by Wharton",
+    "url": "https://faculty.wharton.upenn.edu/wp-content/uploads/2020/05/The-Liking-Gap-in-Conversations.pdf"
+   },
+   "art": "speech"
+  },
+  {
+   "id": "research-parenting-2027-01-02-1",
+   "deck": "parenting",
+   "date": "2027-01-02",
+   "createdAt": 1798890419266,
+   "title": "Let her serve herself",
+   "topic": "Healthy eating and self-feeding",
+   "summary": "Put food in a small bowl on the table and let her scoop her own portion. In a Penn State study of preschoolers, children ate about 25% more of a main dish when adults served a double portion. When they served themselves from the same large amount, they ate about what they ate with a normal portion.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "Three-year-olds want to do things themselves, and scooping is good practice for using a spoon. In the study, children under 4 served themselves close to the normal portion for their age. It was small, with about 30 children eating macaroni and cheese, so treat it as a helpful clue. It does not promise she will pick vegetables."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"You are the server tonight. One scoop of peas or two?\"",
+      "\"Start small. You can always have more.\"",
+      "\"You put that on your plate all by yourself.\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Play Restaurant at dinner. Put two or three foods in small bowls with short, easy spoons. She scoops some for you first, then for herself. Keep hot dishes out of reach and let the food cool before she serves. Put a towel under her plate so spills are no big deal."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of filling her plate for her, offer a small bowl and a small spoon so a big scoop is still a reasonable amount.",
+      "Instead of correcting a tiny scoop, say, \"Okay, there is more if you want it.\"",
+      "Instead of taking over when she spills, hold the bowl steady and let her finish."
+     ]
+    },
+    {
+     "label": "When to check with her pediatrician",
+     "text": "Ask if she is losing weight, often gags, coughs or chokes while eating, accepts only a very few foods, or has real trouble using a spoon."
+    }
+   ],
+   "quiz": {
+    "q": "She puts one spoon of rice and no carrots on her plate. What do you do?",
+    "a": "Accept it, and keep the carrots on the table within reach. Eat some yourself and let her scoop more later if she wants. The goal is practice choosing and serving, without pressure."
+   },
+   "source": {
+    "name": "American Journal of Clinical Nutrition, 2003 study of portion size and self-served portions (Orlet Fisher, Rolls and Birch), PubMed Central",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/pmid/12716667"
+   },
+   "art": "spoon"
+  },
+  {
+   "id": "research-parenting-2027-01-02-2",
+   "deck": "parenting",
+   "date": "2027-01-02",
+   "createdAt": 1798890418266,
+   "title": "Time-out: short, calm and rare",
+   "topic": "Tantrums and discipline",
+   "summary": "Time-out means a few boring minutes away from attention. The CDC suggests saving it for dangerous or harmful behavior, breaking a family rule, or ignoring a direction after one warning. For a child who is simply overwhelmed, the CDC says staying close with a time-in may work better.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "Your attention is a powerful reward for her, so a brief pause from it sends a clear message. A 3-year-old also has a short sense of time, so the CDC guide is one minute per year of age: about three minutes. One short reason, given right away, is easier for her to connect to what she did."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"If you hit again, you will go to time-out.\" Then wait about five seconds.",
+      "\"You hit. Hitting hurts. Time-out.\"",
+      "\"Time-out is done. We use gentle hands.\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Practice while everyone is happy. Pick a safe, dull spot with no toys or TV, such as a sturdy chair in the hallway. Let Teddy go first: give the warning, sit him down, count slowly to ten, then welcome him back. Let her try it, then swap roles so she leads you through it. Finish with a hug."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of using it for whining or tears, redirect her or sit with her.",
+      "Instead of a lecture on the way, give one short sentence and then stay quiet nearby.",
+      "Instead of a warning you will not carry out, only say it when you are ready to do it.",
+      "Instead of staying cross afterward, notice the next good thing she does and praise it."
+     ]
+    }
+   ],
+   "quiz": {
+    "q": "She is sobbing on the floor because the blue cup is dirty. She has not hurt anyone. Is this a time-out moment?",
+    "a": "No. She is upset, not breaking a safety rule. Stay close, name the feeling in a few words and help her settle. Save time-out for things like hitting after a clear warning."
+   },
+   "source": {
+    "name": "CDC Essentials for Parenting Toddlers and Preschoolers, How to Use Time-Out",
+    "url": "https://www.cdc.gov/parenting-toddlers/time-out/steps.html"
+   },
+   "art": "chair"
+  },
+  {
+   "id": "research-parenting-2027-01-02-3",
+   "deck": "parenting",
+   "date": "2027-01-02",
+   "createdAt": 1798890417266,
+   "title": "Pick shows without food ads",
+   "topic": "Too much TV time and healthy eating",
+   "summary": "What plays between the shows matters too. Dartmouth researchers surveyed 548 parents of preschoolers. Children with moderate or high exposure to fast-food TV ads were about 30% more likely to have eaten that food in the past week, even after counting total TV time and the parents' own habits.",
+   "sections": [
+    {
+     "label": "Why it works at her age",
+     "text": "Children under 6 cannot reliably tell an ad from the show, so a commercial feels like more fun information. She cannot argue with it the way you can. The study shows a link, not proof that ads cause eating, but choosing ad-free shows is an easy step. One of the researchers suggested channels without fast-food ads."
+    },
+    {
+     "label": "Exact words to say",
+     "items": [
+      "\"That was a commercial. It wants us to buy something. Our show is different.\"",
+      "\"It looks fun! Tonight we are having chicken and rice.\"",
+      "\"Pick one: the animal show or the train show.\""
+     ]
+    },
+    {
+     "label": "10-minute activity for tonight",
+     "text": "Make a show menu. Together, choose three shows you can play without ads, such as library DVDs, public TV or downloaded episodes. Draw a simple picture for each on paper and tape it near the TV. From now on she points to one picture, you play that one, and then the TV goes off."
+    },
+    {
+     "label": "What not to do",
+     "items": [
+      "Instead of leaving a channel running, start one chosen episode and turn the TV off when it ends.",
+      "Instead of a long talk about bad food, name the ad in one sentence and move on.",
+      "Instead of treating an ad request as misbehavior, say, \"You saw that on TV,\" and tell her what is for dinner."
+     ]
+    },
+    {
+     "label": "When to check with her pediatrician",
+     "text": "Bring it up at a checkup if screens often replace sleep, meals or active play, or if you are worried about her eating or growth."
+    }
+   ],
+   "quiz": {
+    "q": "She sees a burger ad and begs for one. What is a calm answer that also teaches something?",
+    "a": "Try: \"That was a commercial. It wants us to buy burgers. Tonight we have pasta.\" You name the ad, accept the wish and keep the plan. Next time, pick an ad-free show so it comes up less often."
+   },
+   "source": {
+    "name": "Geisel School of Medicine at Dartmouth, news on fast-food ads and preschoolers (Public Health Nutrition study)",
+    "url": "https://geiselmed.dartmouth.edu/news/2017/dartmouth-research-finds-link-between-fast-food-ads-and-fast-food-consumption-among-pre-school-children/"
+   },
+   "art": "tvset"
   }
  ]
 }
