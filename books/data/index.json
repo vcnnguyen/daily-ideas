@@ -215,6 +215,33 @@
    "topic": "Science",
    "cloth": "cream",
    "art": "head"
+  },
+  {
+   "id": "2027-01-02-1",
+   "date": "2027-01-02",
+   "title": "Die with Zero",
+   "author": "Bill Perkins",
+   "topic": "Money and investing",
+   "cloth": "yellow",
+   "art": "suitcase"
+  },
+  {
+   "id": "2027-01-02-2",
+   "date": "2027-01-02",
+   "title": "The Good Life",
+   "author": "Robert Waldinger and Marc Schulz",
+   "topic": "Relationships",
+   "cloth": "pink",
+   "art": "heart"
+  },
+  {
+   "id": "2027-01-02-3",
+   "date": "2027-01-02",
+   "title": "Longitude",
+   "author": "Dava Sobel",
+   "topic": "History and biography",
+   "cloth": "green",
+   "art": "clock"
   }
  ]
 }
